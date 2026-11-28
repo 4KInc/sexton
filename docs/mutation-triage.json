@@ -1,0 +1,590 @@
+{
+  "src/engine/csv.ts:139:BlockStatement:{}": {
+    "kind": "open",
+    "note": "Builds the text of the rejection for an unexpected exception. No test makes the code throw, so none reads this text."
+  },
+  "src/engine/csv.ts:140:ObjectLiteral:{}": {
+    "kind": "open",
+    "note": "Builds the text of the rejection for an unexpected exception. No test makes the code throw, so none reads this text."
+  },
+  "src/engine/csv.ts:140:StringLiteral:``": {
+    "kind": "open",
+    "note": "Builds the text of the rejection for an unexpected exception. No test makes the code throw, so none reads this text."
+  },
+  "src/engine/csv.ts:28:ConditionalExpression:true": {
+    "kind": "equivalent",
+    "note": "A row whose first field is empty and which has one field has no comma and no other text, so \"fields.length === 1\" and raw.trim() add nothing to the other tests."
+  },
+  "src/engine/csv.ts:28:MethodExpression:raw": {
+    "kind": "equivalent",
+    "note": "A row whose first field is empty and which has one field has no comma and no other text, so \"fields.length === 1\" and raw.trim() add nothing to the other tests."
+  },
+  "src/engine/csv.ts:122:EqualityOperator:item.line <= current.line": {
+    "kind": "equivalent",
+    "note": "Two candidates never share a line number."
+  },
+  "src/engine/csv.ts:136:EqualityOperator:a.reason <= b.reason": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the CSV reader and rejection sort are checked on a few inputs only."
+  },
+  "src/engine/csv.ts:136:ConditionalExpression:false": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the CSV reader and rejection sort are checked on a few inputs only."
+  },
+  "src/engine/csv.ts:136:ConditionalExpression:true": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the CSV reader and rejection sort are checked on a few inputs only."
+  },
+  "src/engine/csv.ts:136:EqualityOperator:a.reason >= b.reason": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the CSV reader and rejection sort are checked on a few inputs only."
+  },
+  "src/engine/csv.ts:56:BooleanLiteral:true": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the CSV reader and rejection sort are checked on a few inputs only."
+  },
+  "src/engine/csv.ts:65:ConditionalExpression:true": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the CSV reader and rejection sort are checked on a few inputs only."
+  },
+  "src/engine/csv.ts:71:BooleanLiteral:true": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the CSV reader and rejection sort are checked on a few inputs only."
+  },
+  "src/engine/csv.ts:75:ConditionalExpression:true": {
+    "kind": "equivalent",
+    "note": "At rowStart = text.length the row is empty and the blank-row test skips it."
+  },
+  "src/engine/csv.ts:75:EqualityOperator:rowStart <= text.length": {
+    "kind": "equivalent",
+    "note": "At rowStart = text.length the row is empty and the blank-row test skips it."
+  },
+  "src/engine/engine.ts:68:BlockStatement:{}": {
+    "kind": "open",
+    "note": "A defensive catch around code that does not throw on any input the tests can build. No test makes it run."
+  },
+  "src/engine/engine.ts:69:StringLiteral:``": {
+    "kind": "open",
+    "note": "A defensive catch around code that does not throw on any input the tests can build. No test makes it run."
+  },
+  "src/engine/engine.ts:70:ArrayDeclaration:[]": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests."
+  },
+  "src/engine/engine.ts:70:ObjectLiteral:{}": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests."
+  },
+  "src/engine/engine.ts:37:ObjectLiteral:{}": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests."
+  },
+  "src/engine/engine.ts:54:ArrayDeclaration:[\"Stryker was here\"]": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests."
+  },
+  "src/engine/gp.ts:39:StringLiteral:\"Stryker was here!\"": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the GP parser messages and tie-break are not pinned."
+  },
+  "src/engine/gp.ts:52:StringLiteral:\"\"": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the GP parser messages and tie-break are not pinned."
+  },
+  "src/engine/gp.ts:89:BlockStatement:{}": {
+    "kind": "open",
+    "note": "A defensive catch around code that does not throw on any input the tests can build. No test makes it run."
+  },
+  "src/engine/gp.ts:90:ObjectLiteral:{}": {
+    "kind": "open",
+    "note": "A defensive catch around code that does not throw on any input the tests can build. No test makes it run."
+  },
+  "src/engine/gp.ts:101:BlockStatement:{}": {
+    "kind": "open",
+    "note": "A defensive catch around code that does not throw on any input the tests can build. No test makes it run."
+  },
+  "src/engine/gp.ts:102:ObjectLiteral:{}": {
+    "kind": "open",
+    "note": "A defensive catch around code that does not throw on any input the tests can build. No test makes it run."
+  },
+  "src/engine/gp.ts:102:ArrayDeclaration:[\"Stryker was here\"]": {
+    "kind": "open",
+    "note": "A defensive catch around code that does not throw on any input the tests can build. No test makes it run."
+  },
+  "src/engine/gp.ts:102:ArrayDeclaration:[]": {
+    "kind": "open",
+    "note": "A defensive catch around code that does not throw on any input the tests can build. No test makes it run."
+  },
+  "src/engine/gp.ts:72:ArrayDeclaration:[\"Stryker was here\"]": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the GP parser messages and tie-break are not pinned."
+  },
+  "src/engine/gp.ts:72:StringLiteral:\"\"": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the GP parser messages and tie-break are not pinned."
+  },
+  "src/engine/gp.ts:97:EqualityOperator:a.epoch >= b.epoch": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the GP parser messages and tie-break are not pinned."
+  },
+  "src/engine/gp.ts:97:EqualityOperator:a.raw <= b.raw": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the GP parser messages and tie-break are not pinned."
+  },
+  "src/engine/gp.ts:39:MethodExpression:row.fields[col[name]!] ?? ''": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the GP parser messages and tie-break are not pinned."
+  },
+  "src/engine/gp.ts:52:ConditionalExpression:false": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the GP parser messages and tie-break are not pinned."
+  },
+  "src/engine/gp.ts:72:ConditionalExpression:false": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the GP parser messages and tie-break are not pinned."
+  },
+  "src/engine/gpz-table.ts:125:BlockStatement:{}": {
+    "kind": "open",
+    "note": "A defensive catch around code that does not throw on any input the tests can build. No test makes it run."
+  },
+  "src/engine/gpz-table.ts:126:ObjectLiteral:{}": {
+    "kind": "open",
+    "note": "A defensive catch around code that does not throw on any input the tests can build. No test makes it run."
+  },
+  "src/engine/gpz-table.ts:132:BlockStatement:{}": {
+    "kind": "open",
+    "note": "A defensive catch around code that does not throw on any input the tests can build. No test makes it run."
+  },
+  "src/engine/gpz-table.ts:133:ObjectLiteral:{}": {
+    "kind": "open",
+    "note": "A defensive catch around code that does not throw on any input the tests can build. No test makes it run."
+  },
+  "src/engine/gpz-table.ts:133:ArrayDeclaration:[\"Stryker was here\"]": {
+    "kind": "open",
+    "note": "A defensive catch around code that does not throw on any input the tests can build. No test makes it run."
+  },
+  "src/engine/gpz-table.ts:133:ArrayDeclaration:[]": {
+    "kind": "open",
+    "note": "A defensive catch around code that does not throw on any input the tests can build. No test makes it run."
+  },
+  "src/engine/gpz-table.ts:26:ArrayDeclaration:[\"Stryker was here\"]": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the status-table scan is checked on a few inputs, not on a tag at the very start, an unclosed tag, or identical duplicate rows."
+  },
+  "src/engine/gpz-table.ts:130:EqualityOperator:a.raw <= b.raw": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the status-table scan is checked on a few inputs, not on a tag at the very start, an unclosed tag, or identical duplicate rows."
+  },
+  "src/engine/gpz-table.ts:33:EqualityOperator:i <= html.length": {
+    "kind": "equivalent",
+    "note": "At i = html.length, indexOf finds no \"<\" and the loop ends with the same text."
+  },
+  "src/engine/gpz-table.ts:35:ConditionalExpression:true": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the status-table scan is checked on a few inputs, not on a tag at the very start, an unclosed tag, or identical duplicate rows."
+  },
+  "src/engine/gpz-table.ts:35:EqualityOperator:open <= 0": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the status-table scan is checked on a few inputs, not on a tag at the very start, an unclosed tag, or identical duplicate rows."
+  },
+  "src/engine/gpz-table.ts:36:MethodExpression:html": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the status-table scan is checked on a few inputs, not on a tag at the very start, an unclosed tag, or identical duplicate rows."
+  },
+  "src/engine/gpz-table.ts:39:MethodExpression:html": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the status-table scan is checked on a few inputs, not on a tag at the very start, an unclosed tag, or identical duplicate rows."
+  },
+  "src/engine/gpz-table.ts:40:StringLiteral:\"\"": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the status-table scan is checked on a few inputs, not on a tag at the very start, an unclosed tag, or identical duplicate rows."
+  },
+  "src/engine/gpz-table.ts:41:ConditionalExpression:true": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the status-table scan is checked on a few inputs, not on a tag at the very start, an unclosed tag, or identical duplicate rows."
+  },
+  "src/engine/gpz-table.ts:41:ConditionalExpression:false": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the status-table scan is checked on a few inputs, not on a tag at the very start, an unclosed tag, or identical duplicate rows."
+  },
+  "src/engine/gpz-table.ts:41:EqualityOperator:close <= 0": {
+    "kind": "equivalent",
+    "note": "close is the index of \">\" after a \"<\", so it is at least 1."
+  },
+  "src/engine/gpz-table.ts:41:EqualityOperator:close >= 0": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the status-table scan is checked on a few inputs, not on a tag at the very start, an unclosed tag, or identical duplicate rows."
+  },
+  "src/engine/gpz-table.ts:42:ArithmeticOperator:close - 1": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the status-table scan is checked on a few inputs, not on a tag at the very start, an unclosed tag, or identical duplicate rows."
+  },
+  "src/engine/gpz-table.ts:44:MethodExpression:out.replace(/&nbsp;/g, ' ').replace(/\\s+/g, ' ')": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the status-table scan is checked on a few inputs, not on a tag at the very start, an unclosed tag, or identical duplicate rows."
+  },
+  "src/engine/gpz-table.ts:44:StringLiteral:\"\"": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the status-table scan is checked on a few inputs, not on a tag at the very start, an unclosed tag, or identical duplicate rows."
+  },
+  "src/engine/gpz-table.ts:44:Regex:/\\s/g": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the status-table scan is checked on a few inputs, not on a tag at the very start, an unclosed tag, or identical duplicate rows."
+  },
+  "src/engine/gpz-table.ts:53:EqualityOperator:i <= chunk.length": {
+    "kind": "equivalent",
+    "note": "At i = chunk.length, indexOf finds no tag and the loop ends the same way."
+  },
+  "src/engine/gpz-table.ts:57:ConditionalExpression:true": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the status-table scan is checked on a few inputs, not on a tag at the very start, an unclosed tag, or identical duplicate rows."
+  },
+  "src/engine/gpz-table.ts:57:StringLiteral:\"\"": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the status-table scan is checked on a few inputs, not on a tag at the very start, an unclosed tag, or identical duplicate rows."
+  },
+  "src/engine/gpz-table.ts:62:ConditionalExpression:false": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the status-table scan is checked on a few inputs, not on a tag at the very start, an unclosed tag, or identical duplicate rows."
+  },
+  "src/engine/gpz-table.ts:62:EqualityOperator:gt <= 0": {
+    "kind": "equivalent",
+    "note": "gt is the index of \">\" after a tag start, so it is at least 1."
+  },
+  "src/engine/gpz-table.ts:64:EqualityOperator:end <= 0": {
+    "kind": "equivalent",
+    "note": "end is found after gt, so it is at least 2."
+  },
+  "src/engine/gpz-table.ts:75:ConditionalExpression:false": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the status-table scan is checked on a few inputs, not on a tag at the very start, an unclosed tag, or identical duplicate rows."
+  },
+  "src/engine/gpz-table.ts:76:EqualityOperator:headEnd <= 0": {
+    "kind": "equivalent",
+    "note": "\"</thead>\" cannot start where \"<thead\" starts, so headEnd is at least 1."
+  },
+  "src/engine/gpz-table.ts:84:StringLiteral:\"\"": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the status-table scan is checked on a few inputs, not on a tag at the very start, an unclosed tag, or identical duplicate rows."
+  },
+  "src/engine/gpz-table.ts:85:EqualityOperator:bodyStart <= 0": {
+    "kind": "equivalent",
+    "note": "bodyStart is searched from headEnd, which is at least 1."
+  },
+  "src/engine/gpz-table.ts:85:ConditionalExpression:false": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the status-table scan is checked on a few inputs, not on a tag at the very start, an unclosed tag, or identical duplicate rows."
+  },
+  "src/engine/gpz-table.ts:86:EqualityOperator:bodyEnd <= 0": {
+    "kind": "equivalent",
+    "note": "bodyEnd is found after bodyStart, so it is at least 1."
+  },
+  "src/engine/gpz-table.ts:98:ConditionalExpression:true": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the status-table scan is checked on a few inputs, not on a tag at the very start, an unclosed tag, or identical duplicate rows."
+  },
+  "src/engine/gpz-table.ts:98:EqualityOperator:k + 1 <= starts.length": {
+    "kind": "equivalent",
+    "note": "For the last row starts[k + 1] is undefined, and slice(start, undefined) reads to the end, as body.length does."
+  },
+  "src/engine/gpz-table.ts:98:ArithmeticOperator:k - 1": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the status-table scan is checked on a few inputs, not on a tag at the very start, an unclosed tag, or identical duplicate rows."
+  },
+  "src/engine/gpz-table.ts:101:EqualityOperator:p <= absolute": {
+    "kind": "equivalent",
+    "note": "html[absolute] is the \"<\" of a row tag, never a newline, so counting it changes nothing."
+  },
+  "src/engine/gpz-table.ts:103:MethodExpression:body.slice(start, end)": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the status-table scan is checked on a few inputs, not on a tag at the very start, an unclosed tag, or identical duplicate rows."
+  },
+  "src/engine/merge.ts:168:StringLiteral:\"Stryker was here!\"": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the object-type lookup, the designator pattern and the name and designator fallbacks are not pinned."
+  },
+  "src/engine/merge.ts:174:StringLiteral:\"Stryker was here!\"": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the object-type lookup, the designator pattern and the name and designator fallbacks are not pinned."
+  },
+  "src/engine/merge.ts:56:ConditionalExpression:true": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the object-type lookup, the designator pattern and the name and designator fallbacks are not pinned."
+  },
+  "src/engine/merge.ts:56:ConditionalExpression:false": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the object-type lookup, the designator pattern and the name and designator fallbacks are not pinned."
+  },
+  "src/engine/merge.ts:56:EqualityOperator:kind !== 'living payload'": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the object-type lookup, the designator pattern and the name and designator fallbacks are not pinned."
+  },
+  "src/engine/merge.ts:56:StringLiteral:\"\"": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the object-type lookup, the designator pattern and the name and designator fallbacks are not pinned."
+  },
+  "src/engine/merge.ts:57:ConditionalExpression:true": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the object-type lookup, the designator pattern and the name and designator fallbacks are not pinned."
+  },
+  "src/engine/merge.ts:57:ConditionalExpression:false": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the object-type lookup, the designator pattern and the name and designator fallbacks are not pinned."
+  },
+  "src/engine/merge.ts:57:EqualityOperator:kind !== 'rocket body'": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the object-type lookup, the designator pattern and the name and designator fallbacks are not pinned."
+  },
+  "src/engine/merge.ts:57:StringLiteral:\"\"": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the object-type lookup, the designator pattern and the name and designator fallbacks are not pinned."
+  },
+  "src/engine/merge.ts:58:ConditionalExpression:true": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the object-type lookup, the designator pattern and the name and designator fallbacks are not pinned."
+  },
+  "src/engine/merge.ts:58:ConditionalExpression:false": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the object-type lookup, the designator pattern and the name and designator fallbacks are not pinned."
+  },
+  "src/engine/merge.ts:58:EqualityOperator:kind !== 'debris'": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the object-type lookup, the designator pattern and the name and designator fallbacks are not pinned."
+  },
+  "src/engine/merge.ts:58:StringLiteral:\"\"": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the object-type lookup, the designator pattern and the name and designator fallbacks are not pinned."
+  },
+  "src/engine/merge.ts:72:ConditionalExpression:true": {
+    "kind": "equivalent",
+    "note": "The perigee is never above the apogee, so a failing apogee test is already caught by the perigee test."
+  },
+  "src/engine/merge.ts:79:Regex:/^(\\d{4})-\\d{3}[A-Z]*/": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the object-type lookup, the designator pattern and the name and designator fallbacks are not pinned."
+  },
+  "src/engine/merge.ts:79:Regex:/(\\d{4})-\\d{3}[A-Z]*$/": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the object-type lookup, the designator pattern and the name and designator fallbacks are not pinned."
+  },
+  "src/engine/merge.ts:75:ConditionalExpression:true": {
+    "kind": "equivalent",
+    "note": "The perigee is never above the apogee, so a failing upper perigee test is already caught by the apogee test."
+  },
+  "src/engine/merge.ts:79:Regex:/^(\\d{4})-\\d{3}[A-Z]$/": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the object-type lookup, the designator pattern and the name and designator fallbacks are not pinned."
+  },
+  "src/engine/merge.ts:93:ConditionalExpression:false": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the object-type lookup, the designator pattern and the name and designator fallbacks are not pinned."
+  },
+  "src/engine/merge.ts:168:OptionalChaining:g.intlDes": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the object-type lookup, the designator pattern and the name and designator fallbacks are not pinned."
+  },
+  "src/engine/merge.ts:174:OptionalChaining:g.name": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the object-type lookup, the designator pattern and the name and designator fallbacks are not pinned."
+  },
+  "src/engine/parish.ts:111:ConditionalExpression:true": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests. The report calls these mutants not covered, although the group list is built in test/parish.test.ts; the reason is not known."
+  },
+  "src/engine/parish.ts:111:ConditionalExpression:false": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests. The report calls these mutants not covered, although the group list is built in test/parish.test.ts; the reason is not known."
+  },
+  "src/engine/parish.ts:111:EqualityOperator:a.key <= b.key": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests. The report calls these mutants not covered, although the group list is built in test/parish.test.ts; the reason is not known."
+  },
+  "src/engine/parish.ts:111:EqualityOperator:a.key >= b.key": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests. The report calls these mutants not covered, although the group list is built in test/parish.test.ts; the reason is not known."
+  },
+  "src/engine/parish.ts:111:UnaryOperator:+1": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests. The report calls these mutants not covered, although the group list is built in test/parish.test.ts; the reason is not known."
+  },
+  "src/engine/parish.ts:24:ConditionalExpression:false": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: a group of one kind with a record of the other, ties in the epoch range and the group order are not pinned."
+  },
+  "src/engine/parish.ts:23:ConditionalExpression:true": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: a group of one kind with a record of the other, ties in the epoch range and the group order are not pinned."
+  },
+  "src/engine/parish.ts:95:ConditionalExpression:false": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: a group of one kind with a record of the other, ties in the epoch range and the group order are not pinned."
+  },
+  "src/engine/parish.ts:95:EqualityOperator:e <= first": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: a group of one kind with a record of the other, ties in the epoch range and the group order are not pinned."
+  },
+  "src/engine/parish.ts:96:EqualityOperator:e >= last": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: a group of one kind with a record of the other, ties in the epoch range and the group order are not pinned."
+  },
+  "src/engine/parish.ts:100:LogicalOperator:first === null && last === null": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: a group of one kind with a record of the other, ties in the epoch range and the group order are not pinned."
+  },
+  "src/engine/parish.ts:100:ConditionalExpression:false": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: a group of one kind with a record of the other, ties in the epoch range and the group order are not pinned."
+  },
+  "src/engine/parish.ts:14:StringLiteral:\"\"": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: a group of one kind with a record of the other, ties in the epoch range and the group order are not pinned."
+  },
+  "src/engine/parish.ts:111:EqualityOperator:x <= y": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests. The report calls these mutants not covered, although the group list is built in test/parish.test.ts; the reason is not known."
+  },
+  "src/engine/parish.ts:111:EqualityOperator:x >= y": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests. The report calls these mutants not covered, although the group list is built in test/parish.test.ts; the reason is not known."
+  },
+  "src/engine/parish.ts:123:ConditionalExpression:false": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: a group of one kind with a record of the other, ties in the epoch range and the group order are not pinned."
+  },
+  "src/engine/satcat.ts:55:StringLiteral:\"Stryker was here!\"": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the SATCAT parser messages, bounds and tie-break are not pinned."
+  },
+  "src/engine/satcat.ts:76:StringLiteral:\"\"": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the SATCAT parser messages, bounds and tie-break are not pinned."
+  },
+  "src/engine/satcat.ts:128:BlockStatement:{}": {
+    "kind": "open",
+    "note": "A defensive catch around code that does not throw on any input the tests can build. No test makes it run."
+  },
+  "src/engine/satcat.ts:129:ObjectLiteral:{}": {
+    "kind": "open",
+    "note": "A defensive catch around code that does not throw on any input the tests can build. No test makes it run."
+  },
+  "src/engine/satcat.ts:135:BlockStatement:{}": {
+    "kind": "open",
+    "note": "A defensive catch around code that does not throw on any input the tests can build. No test makes it run."
+  },
+  "src/engine/satcat.ts:136:ObjectLiteral:{}": {
+    "kind": "open",
+    "note": "A defensive catch around code that does not throw on any input the tests can build. No test makes it run."
+  },
+  "src/engine/satcat.ts:136:ArrayDeclaration:[\"Stryker was here\"]": {
+    "kind": "open",
+    "note": "A defensive catch around code that does not throw on any input the tests can build. No test makes it run."
+  },
+  "src/engine/satcat.ts:136:ArrayDeclaration:[]": {
+    "kind": "open",
+    "note": "A defensive catch around code that does not throw on any input the tests can build. No test makes it run."
+  },
+  "src/engine/satcat.ts:105:BlockStatement:{}": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the SATCAT parser messages, bounds and tie-break are not pinned."
+  },
+  "src/engine/satcat.ts:106:StringLiteral:\"\"": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the SATCAT parser messages, bounds and tie-break are not pinned."
+  },
+  "src/engine/satcat.ts:106:ArrayDeclaration:[\"Stryker was here\"]": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the SATCAT parser messages, bounds and tie-break are not pinned."
+  },
+  "src/engine/satcat.ts:55:MethodExpression:row.fields[col[name]!] ?? ''": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the SATCAT parser messages, bounds and tie-break are not pinned."
+  },
+  "src/engine/satcat.ts:76:ConditionalExpression:false": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the SATCAT parser messages, bounds and tie-break are not pinned."
+  },
+  "src/engine/satcat.ts:80:EqualityOperator:e <= 1": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the SATCAT parser messages, bounds and tie-break are not pinned."
+  },
+  "src/engine/satcat.ts:80:ConditionalExpression:true": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the SATCAT parser messages, bounds and tie-break are not pinned."
+  },
+  "src/engine/satcat.ts:105:ConditionalExpression:false": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the SATCAT parser messages, bounds and tie-break are not pinned."
+  },
+  "src/engine/satcat.ts:133:EqualityOperator:a.raw <= b.raw": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the SATCAT parser messages, bounds and tie-break are not pinned."
+  },
+  "src/engine/causes.ts:61:ConditionalExpression:true": {
+    "kind": "equivalent",
+    "note": "A record with no verdict has no verdict word, so it is not \"unquiet\" without the check on the verdict."
+  },
+  "src/engine/causes.ts:18:MethodExpression:l": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: a cause line with leading space is not tried."
+  },
+  "src/engine/causes.ts:21:MethodExpression:lines[i]!": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: a cause line with leading space is not tried."
+  },
+  "src/engine/causes.ts:23:Regex:/^Cause category:\\s*(.+)/": {
+    "kind": "equivalent",
+    "note": "The line is already trimmed and split on line breaks, so the pattern end \"$\" adds nothing."
+  },
+  "src/engine/causes.ts:25:MethodExpression:m[1]!": {
+    "kind": "equivalent",
+    "note": "The line is trimmed, and \"\\s*\" takes leading space, so m[1] has no space to trim."
+  },
+  "src/engine/causes.ts:37:ConditionalExpression:true": {
+    "kind": "equivalent",
+    "note": "A record with no verdict has no era, and undefined is not null, so the filter drops it without the check on the verdict."
+  },
+  "src/engine/headline.ts:90:ArithmeticOperator:r.qKm + u": {
+    "kind": "equivalent",
+    "note": "The lower bound counts buried only; \"buried\" needs a high perigee, and q is not below p, so q ± u never decides fallen there."
+  },
+  "src/engine/headline.ts:91:ArithmeticOperator:r.qKm - u": {
+    "kind": "equivalent",
+    "note": "The upper bound counts buried or uncertain, which need a high perigee. q is not below p, so q ± u never turns them into fallen."
+  },
+  "src/engine/operator-coverage.ts:7:ConditionalExpression:true": {
+    "kind": "equivalent",
+    "note": "A record with no verdict has no era, and undefined is not null, so isPostRule is false without the check on the verdict."
+  },
+  "src/engine/values.ts:6:Regex:/^(\\d{4})-(\\d{2})-(\\d{2})T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)$/": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: a date-time with no fraction, and a number with spaces around it, are not tried."
+  },
+  "src/engine/values.ts:10:MethodExpression:text": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: a date-time with no fraction, and a number with spaces around it, are not tried."
+  },
+  "src/engine/values.ts:25:ConditionalExpression:false": {
+    "kind": "equivalent",
+    "note": "A month of 0 or 13 or more reads days[month - 1] as undefined, and \"day <= undefined\" is false, so it is rejected anyway."
+  },
+  "src/engine/values.ts:25:LogicalOperator:month < 1 && month > 12": {
+    "kind": "equivalent",
+    "note": "A month of 0 or 13 or more reads days[month - 1] as undefined, and \"day <= undefined\" is false, so it is rejected anyway."
+  },
+  "src/engine/census.ts:71:EqualityOperator:a <= b": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the order of the keys of the owner counts is not checked."
+  },
+  "src/engine/census.ts:71:ConditionalExpression:true": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the order of the keys of the owner counts is not checked."
+  },
+  "src/engine/census.ts:71:ConditionalExpression:false": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the order of the keys of the owner counts is not checked."
+  },
+  "src/engine/census.ts:71:EqualityOperator:a >= b": {
+    "kind": "open",
+    "note": "Real gap, not tested after the first 10 tests: the order of the keys of the owner counts is not checked."
+  }
+}

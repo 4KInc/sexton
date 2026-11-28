@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import * as fc from 'fast-check';
 import { classify, classifyOrbit, eraOf, iadcThresholdKm, isBorderline, marginsOf, yearsSinceLaunch } from '../src/engine/classify.ts';
 import { CONFIG } from '../src/engine/config.ts';
+import { PROPERTIES_OFF } from './setup/mode.ts';
 import { parseGp } from '../src/engine/gp.ts';
 import { parseGpzTable } from '../src/engine/gpz-table.ts';
 import { mergeSources } from '../src/engine/merge.ts';
@@ -91,10 +92,19 @@ describe('classifyOrbit: properties (design 7.2)', () => {
       fc.property(pArb, fc.double({ min: 0.0031, max: 0.9, noNaN: true }), (p, e) => v(p, e) !== 'buried'),
     );
   });
-  it('all six verdicts are reachable', () => {
+  it.skipIf(PROPERTIES_OFF)('property: random orbits reach all six verdicts', () => {
     const arb = fc.tuple(fc.integer({ min: -600, max: 800 }), fc.double({ min: 0, max: 600, noNaN: true }), fc.constantFrom(0.0001, 0.003, 0.0031, 0.02));
-    const seen = new Set(fc.sample(arb, 3000).map(([p, extra, e]) => classifyOrbit({ p, q: p + extra, e })));
+    const seen = new Set<string>();
+    fc.assert(
+      fc.property(arb, ([p, extra, e]) => {
+        seen.add(classifyOrbit({ p, q: p + extra, e }));
+        return true;
+      }),
+      { numRuns: 3000 },
+    );
     expect([...seen].sort()).toEqual(['buried', 'fallen', 'restless', 'shallow grave', 'uncertain', 'unquiet']);
+  });
+  it('all six verdicts are reachable', () => {
     // One fixed example per verdict.
     expect(classifyOrbit({ p: -300, q: -250, e: 0.001 })).toBe('fallen');
     expect(v(100)).toBe('unquiet');

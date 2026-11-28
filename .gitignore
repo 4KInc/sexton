@@ -4,3 +4,5 @@ dist/
 screenshots/
 playwright-report/
 test-results/
+reports/
+.stryker-tmp/

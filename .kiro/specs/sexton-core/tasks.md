@@ -255,14 +255,14 @@ Task 22, the final audit, was written before these. Each new page (tasks 24 and 
   - Test: the workflow has no push or pull_request trigger (as for the refresh workflow's test).
   - _Requirements: 15.7, 15.8_
 
-- [ ] 30. Mutation testing: spike
+- [x] 30. Mutation testing: spike (done 2026-11-28: GO. One fix needed, `tsconfigFile` pointed at a missing file, because Stryker core calls `ts.parseConfigFileTextToJson`, which TypeScript 7 lacks. `classify.ts`: 103 mutants, 100.00%. The `fc.assert` switch leaves one test running, an `fc.sample` test. See the journal, 2026-11-28)
   - The owner approved `@stryker-mutator/core` and `@stryker-mutator/vitest-runner` on 2026-11-27, dev only (design 13). They are pinned and in THIRD_PARTY.md.
   - Timebox: one attempt plus one fix (for example dropping the TypeScript checker plugin). If Stryker does not run against `src/engine/` with this TypeScript and Vitest after that, stop, record exactly what failed in the journal, and mark this task "attempted, not working". Do not patch around it.
   - Run Stryker on `src/engine/classify.ts` alone with the vitest runner. Try the `fc.assert` switch (design 13, option 2) and count property tests it does not switch off.
   - Record GO or NO-GO in the journal, with the first error if NO-GO. On NO-GO stop here and leave R16 open (R16.8).
   - _Requirements: 16.1, 16.6, 16.8_
 
-- [ ] 31. Mutation testing: run and report
+- [x] 31. Mutation testing: run and report (done 2026-11-28: `npm run mutate`, `docs/mutation-report.md`; all of `src/engine/` 78.18% to 89.99% after 10 new tests; 161 survivors remain, 26 equivalent and 121 open; see the journal)
   - `npm run mutate`: the three runs over `src/engine/` (design 13). Split the tests by the rule chosen in task 30, with a test that checks the rule.
   - `scripts/mutation-report.ts` writes `docs/mutation-report.md` from Stryker's JSON. `reports/` goes in `.gitignore`. The run is in neither `npm test` nor the deploy workflow.
   - Fill the survivor triage. For each real gap, add a test or leave it listed as open. Count each new test in the journal, and say which survivor it kills.
