@@ -281,8 +281,8 @@ describe('parish', () => {
     const out = parish(realPaths, 'Intelsat');
     expect(out.ok).toBe(true);
     expect(out.text).toContain('Operator (sourced): Intelsat. Snapshot set 2026-11-22.');
-    expect(out.text).toContain('- Unquiet: 2 of 2');
-    expect(out.text).toContain('- Buried: 0 of 2');
+    expect(out.text).toContain('- Unquiet: 2 of 4');
+    expect(out.text).toContain('- Buried: 2 of 4');
     expect(out.text).toContain('Data age: GP mean elements, epochs from');
     expect(out.text).toContain('Assumes C_R·A/m from 0.012 to 0.045 m²/kg and a mean-element uncertainty of ±25 km.');
     expect(out.text).toContain('operator Intelsat, source https://spaceflightnow.com/');

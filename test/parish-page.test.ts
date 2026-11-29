@@ -129,9 +129,9 @@ describe('every group page', () => {
     expect(text(parishPageHtml(real, 'owner', 'JPN'))).toContain('It may name a country or an organisation, and not the operator.');
     const op = parishPageHtml(real, 'operator', 'Intelsat');
     const page = parishOf(real.records, { kind: 'operator', key: 'Intelsat' });
-    expect(page.total).toBe(2);
-    expect(op.match(/rel="noopener noreferrer">Operator source</g)).toHaveLength(2);
-    expect(text(op)).toContain('2 retired payloads launched on or after 18 March 2002 are here because a source that was opened names this operator.');
+    expect(page.total).toBe(4);
+    expect(op.match(/rel="noopener noreferrer">Operator source</g)).toHaveLength(4);
+    expect(text(op)).toContain('4 retired payloads launched on or after 18 March 2002 are here because a source that was opened names this operator.');
   });
   it('the unknown owner has a page, titled "Owner not given", and a group with no payload gets one sentence and a link to the list', () => {
     // The 2026-11-22 register has no retired payload without an owner, so the page says so. A register with one gets the full page.
@@ -189,8 +189,8 @@ describe('the downloads', () => {
 });
 
 describe('the census coverage line', () => {
-  it('reads "Operator sourced for 19 of 131", with both numbers counted from the records', () => {
-    expect(text(operatorCoverageHtml(real.records))).toContain('Operator sourced for 19 of 131 retired payloads launched on or after 18 March 2002.');
+  it('reads "Operator sourced for 57 of 131", with both numbers counted from the records', () => {
+    expect(text(operatorCoverageHtml(real.records))).toContain('Operator sourced for 57 of 131 retired payloads launched on or after 18 March 2002.');
     expect(operatorCoverageHtml(real.records)).toContain('href="#/parish"');
     expect(hashFor('table', parseState(new URLSearchParams('operator=JAXA')))).toBe('#/table?operator=JAXA');
   });

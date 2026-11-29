@@ -2,6 +2,51 @@
   "schema": 1,
   "entries": [
     {
+      "norad": 27403,
+      "operator": "Intelsat",
+      "relation": "by implication, as stated at launch (2002)",
+      "sourceUrl": "https://nssdc.gsfc.nasa.gov/spacewarn/spx581.html",
+      "sourceTitle": "NASA NSSDCA, SPACEWARN Bulletin 581",
+      "quote": "Intelsat 903 is a geosynchronous communications spacecraft of the Intelsat consortium",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 27460,
+      "operator": "Eutelsat",
+      "relation": "by implication",
+      "sourceUrl": "https://www.nasdaq.com/press-release/update-on-eutelsat-5-west-b-status-2020-01-17",
+      "sourceTitle": "Nasdaq (Business Wire), \"Update on EUTELSAT 5 West B status\" (Eutelsat Communications release)",
+      "quote": "following the end of life in stable orbit of EUTELSAT 5 West A",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 27501,
+      "operator": "EchoStar Satellite Corporation",
+      "relation": "licensee (authorized to launch and operate), as stated at launch (2002)",
+      "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-02-1455A1.txt",
+      "sourceTitle": "FCC DA 02-1455, Order and Authorization (EchoStar Satellite Corporation, EchoStar VIII)",
+      "quote": "By this Order, we grant EchoStar Satellite Corporation (EchoStar) authority to launch and operate a new direct broadcast satellite (DBS), EchoStar VIII",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 27509,
+      "operator": "EUMETSAT",
+      "relation": "by implication",
+      "sourceUrl": "https://www.eumetsat.int/de/dienstaeltester-europaeischer-wettersatellit-sicher-im-friedhofsorbit-angekommen",
+      "sourceTitle": "EUMETSAT, \"Dienstältester europäischer Wettersatellit sicher im „Friedhofsorbit“ angekommen\" (page in German)",
+      "quote": "Der weltweit dienstälteste Wettersatellit im geostationären Orbit, Meteosat-8 von EUMETSAT",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 27525,
+      "operator": "ISRO",
+      "relation": "listed as owner",
+      "sourceUrl": "https://www.isro.gov.in/KALPANA-1.html",
+      "sourceTitle": "ISRO, KALPANA-1",
+      "quote": "स्वामी / Owner: ISRO",
+      "openedOn": "2026-11-28"
+    },
+    {
       "norad": 27528,
       "operator": "Hispasat",
       "relation": "by implication",
@@ -9,6 +54,15 @@
       "sourceTitle": "Hispasat, HispaSat 30W-6 (page in Spanish)",
       "quote": "El HispaSat 30W-6, se ubica en 30º Oeste y servirá de reemplazo al HispaSat 30W-4, aportando a HispaSat capacidad adicional en banda Ku para las regiones andina y brasileña.",
       "openedOn": "2026-11-27"
+    },
+    {
+      "norad": 27566,
+      "operator": "NASA",
+      "relation": "by implication",
+      "sourceUrl": "https://etd.gsfc.nasa.gov/etd-featured-stories/nasas-flight-dynamics-facility-completes-critical-end-of-mission-operations-for-tdrs-10/",
+      "sourceTitle": "NASA Goddard, \"NASA's Flight Dynamics Facility Completes Critical End-of-Mission Operations for TDRS-10\"",
+      "quote": "NASA’s Flight Dynamics Facility (FDF) successfully completed a challenging end-of-mission campaign for the Tracking and Data Relay Satellite (TDRS-10)",
+      "openedOn": "2026-11-28"
     },
     {
       "norad": 27714,
@@ -65,6 +119,123 @@
       "openedOn": "2026-11-27"
     },
     {
+      "norad": 28154,
+      "operator": "SES AMERICOM",
+      "relation": "by implication, as stated in 2004",
+      "sourceUrl": "https://www.spaceflightnow.com/atlas/av005/041214amc16.html",
+      "sourceTitle": "Spaceflight Now, Atlas Launch Report, \"The AMC 16 satellite\" (Lockheed Martin release)",
+      "quote": "to expand SES AMERICOM's world-wide fleet of satellites … AMC 10 and AMC 11 were successfully launched on Atlas 2AS vehicles from Cape Canaveral in February and May 2004",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 28234,
+      "operator": "RSCC (Russian Satellite Communications Company)",
+      "relation": "by implication",
+      "sourceUrl": "https://spacenews.com/sudden-external-impact-disables-russian-satellite-owners-moving-craft-graveyard-orbit/",
+      "sourceTitle": "SpaceNews, \"\\\"Sudden External Impact\\\" Disables Russian Satellite\"",
+      "quote": "RSCC’s Express-AM11 telecommunications spacecraft",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 28238,
+      "operator": "DIRECTV",
+      "relation": "customer, as stated at launch (2004)",
+      "sourceUrl": "https://spacenews.com/sea-launch-prepares-for-liftoff-of-directv-7s-satellite-on-may-4/",
+      "sourceTitle": "SpaceNews, \"Sea Launch Prepares for Liftoff of DIRECTV 7S Satellite on May 4\" (Sea Launch release)",
+      "quote": "the launch of the DIRECTV 7S broadcast satellite for DIRECTV Inc.",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 28252,
+      "operator": "SES AMERICOM",
+      "relation": "by implication, as stated in 2004",
+      "sourceUrl": "https://www.spaceflightnow.com/atlas/av005/041214amc16.html",
+      "sourceTitle": "Spaceflight Now, Atlas Launch Report, \"The AMC 16 satellite\" (Lockheed Martin release)",
+      "quote": "to expand SES AMERICOM's world-wide fleet of satellites … AMC 10 and AMC 11 were successfully launched on Atlas 2AS vehicles from Cape Canaveral in February and May 2004",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 28393,
+      "operator": "Hispasat",
+      "relation": "operator",
+      "sourceUrl": "https://www.hispasat.com/es/sala-de-prensa/notas-de-prensa/archivo-2017/277/el-amazonas-1-acaba-su-vida-util-y-es-llevado-a-la-orbita-cementerio",
+      "sourceTitle": "Hispasat, \"El Amazonas 1 acaba su vida útil y es llevado a la órbita cementerio\" (page in Spanish)",
+      "quote": "HispaSat, el operador español de comunicaciones por satélite, ha finalizado hoy el proceso de reorbitado del satélite Amazonas 1.",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 28417,
+      "operator": "ISRO",
+      "relation": "listed as owner",
+      "sourceUrl": "https://www.isro.gov.in/EDUSAT.html",
+      "sourceTitle": "ISRO, EDUSAT (GSAT-3)",
+      "quote": "स्वामी / Owner: ISRO",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 28451,
+      "operator": "CMA (China Meteorological Administration)",
+      "relation": "listed as space agency",
+      "sourceUrl": "https://space.oscar.wmo.int/satellites/view/fy_2c",
+      "sourceTitle": "WMO OSCAR, Satellite: FY-2C",
+      "quote": "Space agency CMA",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 28472,
+      "operator": "SES AMERICOM",
+      "relation": "customer, as stated at launch (2004)",
+      "sourceUrl": "https://www.spaceflightnow.com/atlas/av005/041214amc16.html",
+      "sourceTitle": "Spaceflight Now, Atlas Launch Report, \"The AMC 16 satellite\" (Lockheed Martin release)",
+      "quote": "The AMC 16 telecommunications satellite, designed and built by Lockheed Martin for SES AMERICOM of Princeton, NJ",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 28626,
+      "operator": "XM Satellite Radio",
+      "relation": "by implication, as stated at launch (2005)",
+      "sourceUrl": "https://spacenews.com/sea-launch-successfully-delivers-xm-3-to-orbit/",
+      "sourceTitle": "SpaceNews, \"Sea Launch Successfully Delivers XM-3 to Orbit\" (Sea Launch release)",
+      "quote": "Sea Launch Company today successfully delivered XM Satellite Radio’s XM-3 satellite to orbit",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 28644,
+      "operator": "DIRECTV",
+      "relation": "by implication, as stated at launch (2005)",
+      "sourceUrl": "https://www.globalsecurity.org/space/library/news/2005/space-050426-boeing01.htm",
+      "sourceTitle": "GlobalSecurity.org, \"Sea Launch Successfully Delivers Spaceway to Orbit\" (reprint of Sea Launch release)",
+      "quote": "Sea Launch Company today successfully delivered DIRECTV's Spaceway F1 satellite to orbit",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 28884,
+      "operator": "Intelsat",
+      "relation": "operator",
+      "sourceUrl": "https://www.satellitetoday.com/connectivity/2010/07/01/zombiesats-attack-more-brains-needed/",
+      "sourceTitle": "Via Satellite, \"Zombiesats Attack! (More Brains Needed)\"",
+      "quote": "the Orbital Sciences-built, Intelsat-owned-and-operated Galaxy 15 satellite",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 28903,
+      "operator": "DIRECTV",
+      "relation": "customer, as stated in 2006",
+      "sourceUrl": "https://www.globalsecurity.org/space/library/news/2006/space-060419-boeing01.htm",
+      "sourceTitle": "GlobalSecurity.org, \"Boeing Delivers Satellite to DIRECTV Following Successful On-Orbit Testing\" (reprint of Boeing release)",
+      "quote": "Boeing [NYSE:BA] today announced the handover of the Spaceway F2 satellite to DIRECTV, Inc.",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 28911,
+      "operator": "ISRO",
+      "relation": "listed as owner",
+      "sourceUrl": "https://www.isro.gov.in/INSAT_4A.html",
+      "sourceTitle": "ISRO, INSAT-4A",
+      "quote": "स्वामी / Owner: ISRO",
+      "openedOn": "2026-11-28"
+    },
+    {
       "norad": 29155,
       "operator": "NOAA",
       "relation": "operates it; U.S. Space Force mission",
@@ -72,6 +243,60 @@
       "sourceTitle": "University of Wisconsin CIMSS Satellite Blog, \"GOES-N to GOES-13, EWS-G1 and the Graveyard (Orbit)\"",
       "quote": "As it currently does with EWS-G1, NOAA will operate EWS-G2 on behalf of the Space Force",
       "openedOn": "2026-11-27"
+    },
+    {
+      "norad": 29163,
+      "operator": "Thaicom",
+      "relation": "operator",
+      "sourceUrl": "https://www.satellitetoday.com/connectivity/2020/02/27/thaicom-deorbits-thaicom-5/",
+      "sourceTitle": "Via Satellite, \"Thaicom DeOrbits Thaicom 5\"",
+      "quote": "Thaicom has migrated its customers from the Thaicom 5 satellite to Thaicom 6 and other satellites, the company announced Thursday.",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 29273,
+      "operator": "DGA (French defence procurement agency)",
+      "relation": "customer",
+      "sourceUrl": "https://www.globalsecurity.org/space/library/news/2006/space-060814-thales01.htm",
+      "sourceTitle": "GlobalSecurity.org, \"Successful launch of French military satellite Syracuse 3B, built by Alcatel Alenia Space\" (reprint of the builder's release)",
+      "quote": "The new-generation military communications satellite Syracuse 3B, built by Alcatel Alenia Space as prime contractor for French defense procurement agency DGA",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 29520,
+      "operator": "XM Satellite Radio",
+      "relation": "by implication, as stated at launch (2006)",
+      "sourceUrl": "https://spacenews.com/xm-radios-xm-4-satellite-successfully-delivered-to-transfer-orbit/",
+      "sourceTitle": "SpaceNews, \"XM Radio's XM-4 Satellite Successfully Delivered to Transfer Orbit\" (XM release)",
+      "quote": "XM Satellite Radio (NASDAQ: XMSR) today announced the successful launch of its XM-4 satellite.",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 29640,
+      "operator": "CMA (China Meteorological Administration)",
+      "relation": "listed as space agency",
+      "sourceUrl": "https://space.oscar.wmo.int/satellites/view/fy_2d",
+      "sourceTitle": "WMO OSCAR, Satellite: FY-2D",
+      "quote": "Space agency CMA",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 29643,
+      "operator": "WildBlue Communications",
+      "relation": "operator, as stated at launch (2006)",
+      "sourceUrl": "https://spacenews.com/5-for-5-for-ariane-5-in-2006-successful-launch-of-wildblue-1-and-amc-18/",
+      "sourceTitle": "SpaceNews, \"Successful launch of WildBlue-1 and AMC-18\" (Arianespace release)",
+      "quote": "it will enable operator WildBlue Communications to provide broadband Internet access for the contiguous United States",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 29644,
+      "operator": "SES AMERICOM",
+      "relation": "operator, as stated at launch (2006)",
+      "sourceUrl": "https://spacenews.com/5-for-5-for-ariane-5-in-2006-successful-launch-of-wildblue-1-and-amc-18/",
+      "sourceTitle": "SpaceNews, \"Successful launch of WildBlue-1 and AMC-18\" (Arianespace release)",
+      "quote": "The AMC-18 satellite will be operated by SES AMERICOM",
+      "openedOn": "2026-11-28"
     },
     {
       "norad": 29648,
@@ -83,6 +308,24 @@
       "openedOn": "2026-11-27"
     },
     {
+      "norad": 29656,
+      "operator": "JAXA",
+      "relation": "by implication",
+      "sourceUrl": "https://www.jaxa.jp/projects/sat/ets8/topics_j.html",
+      "sourceTitle": "JAXA, 技術試験衛星VIII型「きく8号」（ETS-VIII） トピックス一覧 (page in Japanese)",
+      "quote": "JAXAでは、東日本大震災における災害対策支援の一環として、技術試験衛星VIII型「きく8号」（ETS-VIII）を用いたブロードバンド環境を岩手県の大船渡市や大槌町に提供し",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 30793,
+      "operator": "ISRO",
+      "relation": "listed as owner",
+      "sourceUrl": "https://www.isro.gov.in/INSAT_4B.html",
+      "sourceTitle": "ISRO, INSAT-4B",
+      "quote": "स्वामी / Owner: ISRO",
+      "openedOn": "2026-11-28"
+    },
+    {
       "norad": 31395,
       "operator": "Nigerian Communications Satellite Ltd (NigComSat)",
       "relation": "operator",
@@ -90,6 +333,42 @@
       "sourceTitle": "Via Satellite, \"Report: Nigcomsat 1 Declared ‘Total Loss’\"",
       "quote": "T. Ahmed Rufai, CEO of Nigerian Communications Satellite Ltd. (Nigcomsat)",
       "openedOn": "2026-11-27"
+    },
+    {
+      "norad": 31862,
+      "operator": "DIRECTV",
+      "relation": "customer, as stated at launch (2007)",
+      "sourceUrl": "https://spacenews.com/boeing-built-directv-10-satellite-delivers-first-signals-from-space/",
+      "sourceTitle": "SpaceNews, \"Boeing-Built DIRECTV 10 Satellite Delivers First Signals from Space\" (Boeing release)",
+      "quote": "Once on-orbit testing is complete, we’ll hand over the satellite to DIRECTV, and they can put it into service",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 32018,
+      "operator": "Hughes Network Systems",
+      "relation": "operator, as stated at launch (2007)",
+      "sourceUrl": "https://newsroom.arianespace.com/arianespace-to-launch-spaceway-3/",
+      "sourceTitle": "Arianespace, \"Arianespace to launch SPACEWAY 3\"",
+      "quote": "Hughes Network Systems, LLC (Hughes) will operate the all Ka-band SPACEWAY 3 satellite",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 32050,
+      "operator": "ISRO",
+      "relation": "listed as owner",
+      "sourceUrl": "https://www.isro.gov.in/INSAT_4CR.html",
+      "sourceTitle": "ISRO, INSAT-4CR",
+      "quote": "स्वामी / Owner: ISRO",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 32387,
+      "operator": "RASCOMSTAR-QAF",
+      "relation": "operator, as stated at launch (2007)",
+      "sourceUrl": "https://newsroom.arianespace.com/sixth-successful-arianespace-mission-in-2007-rascom-qaf1-and-horizons-2-in-orbit/",
+      "sourceTitle": "Arianespace, \"Sixth successful Arianespace mission in 2007: RASCOM-QAF1 and Horizons-2 in orbit\"",
+      "quote": "Arianespace is particularly proud of launching the first pan-African satellite, RASCOM-QAF1. Operator RASCOMSTAR-QAF will use this satellite to offer a broad array of dedicated communications services to all of Africa",
+      "openedOn": "2026-11-28"
     },
     {
       "norad": 32478,
@@ -119,6 +398,33 @@
       "openedOn": "2026-11-27"
     },
     {
+      "norad": 33463,
+      "operator": "CMA (China Meteorological Administration)",
+      "relation": "listed as space agency",
+      "sourceUrl": "https://space.oscar.wmo.int/satellites/view/fy_2e",
+      "sourceTitle": "WMO OSCAR, Satellite: FY-2E",
+      "quote": "Space agency CMA",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 35812,
+      "operator": "Indosat",
+      "relation": "listed as owner, as stated in 2009",
+      "sourceUrl": "https://www.satellitetoday.com/connectivity/2009/11/23/chinese-state-inquiry-determines-cause-of-palapa-d-failure/",
+      "sourceTitle": "Via Satellite, \"Chinese State Inquiry Determines Cause of Palapa-D Failure\"",
+      "quote": "Palapa D is owned by Indonesian satellite communications company Indosat",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 36744,
+      "operator": "KMA (Korea Meteorological Administration)",
+      "relation": "operator",
+      "sourceUrl": "https://wmo.int/media/news-from-members/coms-retirement-information-korea-meteorological-administration",
+      "sourceTitle": "WMO, News from Members: Korea Meteorological Administration, COMS retirement information",
+      "quote": "The COMS, located at 128.2 °E and operated by KMA",
+      "openedOn": "2026-11-28"
+    },
+    {
       "norad": 37150,
       "operator": "China Satellite Communications Corp",
       "relation": "listed as owner",
@@ -126,6 +432,24 @@
       "sourceTitle": "Space.com (from SpaceNews), \"New Chinese Satellite Suffers Life-Shortening Leak\"",
       "quote": "Owned by China Satellite Communications Corp of Beijing",
       "openedOn": "2026-11-27"
+    },
+    {
+      "norad": 37602,
+      "operator": "Telesat",
+      "relation": "listed as owner, as stated in 2011",
+      "sourceUrl": "https://spacenews.com/inquiry-finds-cable-clip-blame-telstar-14r-deployment-failure/",
+      "sourceTitle": "SpaceNews, \"Inquiry Finds Cable Clip to Blame For Telstar 14R Deployment Failure\"",
+      "quote": "causing satellite owner Telesat of Canada to rely exclusively on the south array, which deployed normally, to operate Telstar 14R/Estrela do Sul 2.",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 37746,
+      "operator": "ISRO",
+      "relation": "listed as owner",
+      "sourceUrl": "https://www.isro.gov.in/GSAT_12.html",
+      "sourceTitle": "ISRO, GSAT-12",
+      "quote": "स्वामी / Owner: ISRO",
+      "openedOn": "2026-11-28"
     },
     {
       "norad": 37779,
@@ -144,6 +468,24 @@
       "sourceTitle": "SpaceNews, \"Spacecom Stock Tumbles Following Amos-5 Failure\"",
       "quote": "Satellite fleet operator Spacecom of Israel on Nov. 22 said its Amos-5 telecommunications satellite had abruptly ceased functioning",
       "openedOn": "2026-11-27"
+    },
+    {
+      "norad": 38049,
+      "operator": "CMA (China Meteorological Administration)",
+      "relation": "listed as space agency",
+      "sourceUrl": "https://space.oscar.wmo.int/satellites/view/fy_2f",
+      "sourceTitle": "WMO OSCAR, Satellite: FY-2F",
+      "quote": "Space agency CMA",
+      "openedOn": "2026-11-28"
+    },
+    {
+      "norad": 40547,
+      "operator": "ISRO",
+      "relation": "listed as owner",
+      "sourceUrl": "https://www.isro.gov.in/IRNSS_1D.html",
+      "sourceTitle": "ISRO, IRNSS-1D",
+      "quote": "स्वामी / Owner: ISRO",
+      "openedOn": "2026-11-28"
     },
     {
       "norad": 41308,

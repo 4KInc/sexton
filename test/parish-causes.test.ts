@@ -50,9 +50,9 @@ describe('cause counts on every group page', () => {
       cells.forEach((c, i) => expect(c).toMatch(new RegExp(` of ${parts[Math.floor(i / (CAUSE_CATEGORIES.length + 1))]!.total}$`)));
     }
   });
-  it('shows Intelsat as 2 of 2 failed in orbit or broke up', () => {
+  it('shows Intelsat as 2 of 4 failed in orbit or broke up', () => {
     const html = parishPageHtml(real, 'operator', 'Intelsat');
-    expect(html).toMatch(/data-parish-cause="failed in orbit or broke up before disposal">2 of 2</);
+    expect(html).toMatch(/data-parish-cause="failed in orbit or broke up before disposal">2 of 4</);
     expect(html).toContain('href="#/parish/owner/ITSO"');
   });
   it('shows ITSO with cause counts, mostly without a case file, and a link to the operator group', () => {
@@ -82,9 +82,9 @@ describe('the parish tool with the mapping', () => {
   it('Intelsat returns the operator block and the ITSO owner block, labelled', () => {
     const out = parish(paths, 'Intelsat');
     expect(out.ok).toBe(true);
-    expect(out.text).toContain('operator, sourced, launched on or after 18 March 2002: 2 of 2');
+    expect(out.text).toContain('operator, sourced, launched on or after 18 March 2002: 4 of 4');
     expect(out.text).toContain('SATCAT owner ITSO (country or organisation), all launch years: 60 of 60');
-    expect(out.text).toContain('- failed in orbit or broke up before disposal: 2 of 2');
+    expect(out.text).toContain('- failed in orbit or broke up before disposal: 2 of 4');
     expect(out.text).toContain('Part: launched on or after 18 March 2002: 7 retired payloads. By verdict:');
     expect(out.text).toContain('Part: launched before 18 March 2002 (no disposal rule then): 53 retired payloads. By verdict:');
     expect(out.text).toContain('- Unquiet: 2 of 7');
@@ -97,10 +97,10 @@ describe('the parish tool with the mapping', () => {
     expect(out.text).toContain('- cause not researched (case files cover the 36 story stones): 53 of 53');
   });
   it('ITSO returns both blocks too, and a kind returns one', () => {
-    expect(parish(paths, 'ITSO').text).toContain('operator, sourced, launched on or after 18 March 2002: 2 of 2');
+    expect(parish(paths, 'ITSO').text).toContain('operator, sourced, launched on or after 18 March 2002: 4 of 4');
     const one = parish(paths, 'Intelsat', 'operator').text;
     expect(one).not.toContain('SATCAT owner ITSO (country or organisation), all launch years');
-    expect(one).toContain('- failed in orbit or broke up before disposal: 2 of 2');
+    expect(one).toContain('- failed in orbit or broke up before disposal: 2 of 4');
   });
   it('puts a case file with no cause section in the not-researched row, and the label matches the 36 story stones', () => {
     const r = real.records.find((x) => x.norad === 15873)!;

@@ -88,8 +88,8 @@ describe('operator groups', () => {
 });
 
 describe('operatorCoverage', () => {
-  it('is 19 of 131 in the 2026-11-22 snapshot, both counted from the records', () => {
-    expect(operatorCoverage(real.records)).toEqual({ sourced: 19, of: 131 });
+  it('is 57 of 131 in the 2026-11-22 snapshot, both counted from the records', () => {
+    expect(operatorCoverage(real.records)).toEqual({ sourced: 57, of: 131 });
   });
   it('property: sourced never exceeds the post-rule retired payloads, and no other record has an operator field', () => {
     fc.assert(

@@ -57,12 +57,18 @@ describe('data/operators.json', () => {
   it('every entry has a source that was opened, an approved quote, a label and a date', () => {
     expect(operatorProblems(file.entries, postRule, methodology, review)).toEqual([]);
   });
-  it('19 of the 36 story stones have a sourced operator; the other 17 have none (null, "operator not sourced")', () => {
+  it('19 of the 36 story stones have a sourced operator (batch A); the other 17 have none (null, "operator not sourced"); batch B adds 38 that are not story stones', () => {
     const story = new Set(causeGroup(register.records).map((r) => r.norad));
     const sourced = file.entries.filter((e) => story.has(e.norad));
     expect(sourced).toHaveLength(19);
-    expect(file.entries).toHaveLength(19);
+    expect(file.entries).toHaveLength(57);
+    expect(file.entries.length - sourced.length).toBe(38);
     expect(story.size - sourced.length).toBe(17);
+  });
+  it('the 17 batch B rows whose source is dated to launch or to a year carry that year in the relation label, and no label names a later company', () => {
+    const dated = file.entries.filter((e) => /, as stated (in \d{4}|at launch \(\d{4}\))$/.test(e.relation));
+    expect(dated.map((e) => e.norad).sort((a, b) => a - b)).toEqual([27403, 27501, 28154, 28238, 28252, 28472, 28626, 28644, 28903, 29520, 29643, 29644, 31862, 32018, 32387, 35812, 37602]);
+    for (const e of dated) expect(e.relation).toMatch(/\b(19|20)\d{2}\b/);
   });
   it('no operator is a SATCAT owner code or a name copied from the satellite name', () => {
     const owners = new Set(register.records.map((r) => r.owner).filter((o): o is string => o !== null));

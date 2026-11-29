@@ -116,8 +116,8 @@ describe('installed in a folder outside the repository', () => {
       const explain = text(await client.callTool({ name: 'explain', arguments: { norad: 27516 } }));
       expect(explain, 'the case file is found through --cases').toContain('disposal reported by operator');
       const parish = text(await client.callTool({ name: 'parish', arguments: { name: 'Intelsat' } }));
-      expect(parish).toContain('Unquiet: 2 of 2');
-      expect(parish).toContain('failed in orbit or broke up before disposal: 2 of 2');
+      expect(parish).toContain('Unquiet: 2 of 4');
+      expect(parish).toContain('failed in orbit or broke up before disposal: 2 of 4');
       expect(parish).toContain('SATCAT owner ITSO (country or organisation), all launch years: 60 of 60');
     } finally {
       await client.close();

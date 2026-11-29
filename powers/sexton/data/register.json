@@ -28545,9 +28545,9 @@
         "yearsSinceLaunch": 24
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "Intelsat",
+      "operatorRelation": "by implication, as stated at launch (2002)",
+      "operatorSource": "https://nssdc.gsfc.nasa.gov/spacewarn/spx581.html"
     },
     {
       "norad": 27414,
@@ -28776,9 +28776,9 @@
         "yearsSinceLaunch": 24
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "Eutelsat",
+      "operatorRelation": "by implication",
+      "operatorSource": "https://www.nasdaq.com/press-release/update-on-eutelsat-5-west-b-status-2020-01-17"
     },
     {
       "norad": 27461,
@@ -28893,9 +28893,9 @@
         "yearsSinceLaunch": 24
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "EchoStar Satellite Corporation",
+      "operatorRelation": "licensee (authorized to launch and operate), as stated at launch (2002)",
+      "operatorSource": "https://docs.fcc.gov/public/attachments/DA-02-1455A1.txt"
     },
     {
       "norad": 27508,
@@ -28971,9 +28971,9 @@
         "yearsSinceLaunch": 24
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "EUMETSAT",
+      "operatorRelation": "by implication",
+      "operatorSource": "https://www.eumetsat.int/de/dienstaeltester-europaeischer-wettersatellit-sicher-im-friedhofsorbit-angekommen"
     },
     {
       "norad": 27513,
@@ -29079,9 +29079,9 @@
         "yearsSinceLaunch": 24
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "ISRO",
+      "operatorRelation": "listed as owner",
+      "operatorSource": "https://www.isro.gov.in/KALPANA-1.html"
     },
     {
       "norad": 27528,
@@ -29199,9 +29199,9 @@
         "yearsSinceLaunch": 23
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "NASA",
+      "operatorRelation": "by implication",
+      "operatorSource": "https://etd.gsfc.nasa.gov/etd-featured-stories/nasas-flight-dynamics-facility-completes-critical-end-of-mission-operations-for-tdrs-10/"
     },
     {
       "norad": 27603,
@@ -30490,9 +30490,9 @@
         "yearsSinceLaunch": 22
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "SES AMERICOM",
+      "operatorRelation": "by implication, as stated in 2004",
+      "operatorSource": "https://www.spaceflightnow.com/atlas/av005/041214amc16.html"
     },
     {
       "norad": 28156,
@@ -30761,9 +30761,9 @@
         "yearsSinceLaunch": 22
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "RSCC (Russian Satellite Communications Company)",
+      "operatorRelation": "by implication",
+      "operatorSource": "https://spacenews.com/sudden-external-impact-disables-russian-satellite-owners-moving-craft-graveyard-orbit/"
     },
     {
       "norad": 28238,
@@ -30800,9 +30800,9 @@
         "yearsSinceLaunch": 22
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "DIRECTV",
+      "operatorRelation": "customer, as stated at launch (2004)",
+      "operatorSource": "https://spacenews.com/sea-launch-prepares-for-liftoff-of-directv-7s-satellite-on-may-4/"
     },
     {
       "norad": 28240,
@@ -30867,9 +30867,9 @@
         "yearsSinceLaunch": 22
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "SES AMERICOM",
+      "operatorRelation": "by implication, as stated in 2004",
+      "operatorSource": "https://www.spaceflightnow.com/atlas/av005/041214amc16.html"
     },
     {
       "norad": 28256,
@@ -31031,9 +31031,9 @@
         "yearsSinceLaunch": 22
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "Hispasat",
+      "operatorRelation": "operator",
+      "operatorSource": "https://www.hispasat.com/es/sala-de-prensa/notas-de-prensa/archivo-2017/277/el-amazonas-1-acaba-su-vida-util-y-es-llevado-a-la-orbita-cementerio"
     },
     {
       "norad": 28417,
@@ -31070,9 +31070,9 @@
         "yearsSinceLaunch": 22
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "ISRO",
+      "operatorRelation": "listed as owner",
+      "operatorSource": "https://www.isro.gov.in/EDUSAT.html"
     },
     {
       "norad": 28446,
@@ -31138,9 +31138,9 @@
         "yearsSinceLaunch": 22
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "CMA (China Meteorological Administration)",
+      "operatorRelation": "listed as space agency",
+      "operatorSource": "https://space.oscar.wmo.int/satellites/view/fy_2c"
     },
     {
       "norad": 28463,
@@ -31244,9 +31244,9 @@
         "yearsSinceLaunch": 21
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "SES AMERICOM",
+      "operatorRelation": "customer, as stated at launch (2004)",
+      "operatorSource": "https://www.spaceflightnow.com/atlas/av005/041214amc16.html"
     },
     {
       "norad": 28491,
@@ -31417,9 +31417,9 @@
         "yearsSinceLaunch": 21
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "XM Satellite Radio",
+      "operatorRelation": "by implication, as stated at launch (2005)",
+      "operatorSource": "https://spacenews.com/sea-launch-successfully-delivers-xm-3-to-orbit/"
     },
     {
       "norad": 28628,
@@ -31591,9 +31591,9 @@
         "yearsSinceLaunch": 21
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "DIRECTV",
+      "operatorRelation": "by implication, as stated at launch (2005)",
+      "operatorSource": "https://www.globalsecurity.org/space/library/news/2005/space-050426-boeing01.htm"
     },
     {
       "norad": 28659,
@@ -31851,9 +31851,9 @@
         "yearsSinceLaunch": 21
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "Intelsat",
+      "operatorRelation": "operator",
+      "operatorSource": "https://www.satellitetoday.com/connectivity/2010/07/01/zombiesats-attack-more-brains-needed/"
     },
     {
       "norad": 28885,
@@ -31986,9 +31986,9 @@
         "yearsSinceLaunch": 21
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "DIRECTV",
+      "operatorRelation": "customer, as stated in 2006",
+      "operatorSource": "https://www.globalsecurity.org/space/library/news/2006/space-060419-boeing01.htm"
     },
     {
       "norad": 28911,
@@ -32025,9 +32025,9 @@
         "yearsSinceLaunch": 20
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "ISRO",
+      "operatorRelation": "listed as owner",
+      "operatorSource": "https://www.isro.gov.in/INSAT_4A.html"
     },
     {
       "norad": 28912,
@@ -32449,9 +32449,9 @@
         "yearsSinceLaunch": 20
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "Thaicom",
+      "operatorRelation": "operator",
+      "operatorSource": "https://www.satellitetoday.com/connectivity/2020/02/27/thaicom-deorbits-thaicom-5/"
     },
     {
       "norad": 29230,
@@ -32641,9 +32641,9 @@
         "yearsSinceLaunch": 20
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "DGA (French defence procurement agency)",
+      "operatorRelation": "customer",
+      "operatorSource": "https://www.globalsecurity.org/space/library/news/2006/space-060814-thales01.htm"
     },
     {
       "norad": 29349,
@@ -32806,9 +32806,9 @@
         "yearsSinceLaunch": 20
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "XM Satellite Radio",
+      "operatorRelation": "by implication, as stated at launch (2006)",
+      "operatorSource": "https://spacenews.com/xm-radios-xm-4-satellite-successfully-delivered-to-transfer-orbit/"
     },
     {
       "norad": 29526,
@@ -32874,9 +32874,9 @@
         "yearsSinceLaunch": 19
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "CMA (China Meteorological Administration)",
+      "operatorRelation": "listed as space agency",
+      "operatorSource": "https://space.oscar.wmo.int/satellites/view/fy_2d"
     },
     {
       "norad": 29642,
@@ -32940,9 +32940,9 @@
         "yearsSinceLaunch": 19
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "WildBlue Communications",
+      "operatorRelation": "operator, as stated at launch (2006)",
+      "operatorSource": "https://spacenews.com/5-for-5-for-ariane-5-in-2006-successful-launch-of-wildblue-1-and-amc-18/"
     },
     {
       "norad": 29644,
@@ -32979,9 +32979,9 @@
         "yearsSinceLaunch": 19
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "SES AMERICOM",
+      "operatorRelation": "operator, as stated at launch (2006)",
+      "operatorSource": "https://spacenews.com/5-for-5-for-ariane-5-in-2006-successful-launch-of-wildblue-1-and-amc-18/"
     },
     {
       "norad": 29648,
@@ -33059,9 +33059,9 @@
         "yearsSinceLaunch": 19
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "JAXA",
+      "operatorRelation": "by implication",
+      "operatorSource": "https://www.jaxa.jp/projects/sat/ets8/topics_j.html"
     },
     {
       "norad": 29676,
@@ -33192,9 +33192,9 @@
         "yearsSinceLaunch": 19
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "ISRO",
+      "operatorRelation": "listed as owner",
+      "operatorSource": "https://www.isro.gov.in/INSAT_4B.html"
     },
     {
       "norad": 30794,
@@ -33466,9 +33466,9 @@
         "yearsSinceLaunch": 19
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "DIRECTV",
+      "operatorRelation": "customer, as stated at launch (2007)",
+      "operatorSource": "https://spacenews.com/boeing-built-directv-10-satellite-delivers-first-signals-from-space/"
     },
     {
       "norad": 32018,
@@ -33505,9 +33505,9 @@
         "yearsSinceLaunch": 19
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "Hughes Network Systems",
+      "operatorRelation": "operator, as stated at launch (2007)",
+      "operatorSource": "https://newsroom.arianespace.com/arianespace-to-launch-spaceway-3/"
     },
     {
       "norad": 32019,
@@ -33583,9 +33583,9 @@
         "yearsSinceLaunch": 19
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "ISRO",
+      "operatorRelation": "listed as owner",
+      "operatorSource": "https://www.isro.gov.in/INSAT_4CR.html"
     },
     {
       "norad": 32252,
@@ -33855,9 +33855,9 @@
         "yearsSinceLaunch": 18
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "RASCOMSTAR-QAF",
+      "operatorRelation": "operator, as stated at launch (2007)",
+      "operatorSource": "https://newsroom.arianespace.com/sixth-successful-arianespace-mission-in-2007-rascom-qaf1-and-horizons-2-in-orbit/"
     },
     {
       "norad": 32388,
@@ -34953,9 +34953,9 @@
         "yearsSinceLaunch": 17
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "CMA (China Meteorological Administration)",
+      "operatorRelation": "listed as space agency",
+      "operatorSource": "https://space.oscar.wmo.int/satellites/view/fy_2e"
     },
     {
       "norad": 33465,
@@ -35825,9 +35825,9 @@
         "yearsSinceLaunch": 17
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "Indosat",
+      "operatorRelation": "listed as owner, as stated in 2009",
+      "operatorSource": "https://www.satellitetoday.com/connectivity/2009/11/23/chinese-state-inquiry-determines-cause-of-palapa-d-failure/"
     },
     {
       "norad": 35815,
@@ -36539,9 +36539,9 @@
       },
       "caseFile": true,
       "cause": "disposal reported by operator",
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "KMA (Korea Meteorological Administration)",
+      "operatorRelation": "operator",
+      "operatorSource": "https://wmo.int/media/news-from-members/coms-retirement-information-korea-meteorological-administration"
     },
     {
       "norad": 36745,
@@ -37387,9 +37387,9 @@
         "yearsSinceLaunch": 15
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "Telesat",
+      "operatorRelation": "listed as owner, as stated in 2011",
+      "operatorSource": "https://spacenews.com/inquiry-finds-cable-clip-blame-telstar-14r-deployment-failure/"
     },
     {
       "norad": 37605,
@@ -37551,9 +37551,9 @@
         "yearsSinceLaunch": 15
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "ISRO",
+      "operatorRelation": "listed as owner",
+      "operatorSource": "https://www.isro.gov.in/GSAT_12.html"
     },
     {
       "norad": 37748,
@@ -38215,9 +38215,9 @@
         "yearsSinceLaunch": 14
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "CMA (China Meteorological Administration)",
+      "operatorRelation": "listed as space agency",
+      "operatorSource": "https://space.oscar.wmo.int/satellites/view/fy_2f"
     },
     {
       "norad": 38070,
@@ -41971,9 +41971,9 @@
         "yearsSinceLaunch": 11
       },
       "caseFile": false,
-      "operator": null,
-      "operatorRelation": null,
-      "operatorSource": null
+      "operator": "ISRO",
+      "operatorRelation": "listed as owner",
+      "operatorSource": "https://www.isro.gov.in/IRNSS_1D.html"
     },
     {
       "norad": 40549,
