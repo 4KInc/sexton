@@ -3,7 +3,7 @@
 // with their plain technical meaning.
 import { CONFIG } from '../engine/config.ts';
 import type { Config } from '../engine/config.ts';
-import { inclinedDeg } from '../engine/inclination.ts';
+import { inclinedDeg, outsideBandFraction } from '../engine/inclination.ts';
 import type { CauseCategory } from '../engine/causes.ts';
 import type { SatRecord, VerdictName } from '../engine/types.ts';
 import { formatCount, formatSigned, MINUS } from './format.ts';
@@ -274,10 +274,15 @@ export function epitaphOf(r: Pick<SatRecord, 'cause' | 'verdict'>): string | nul
  * `long` is the sentence for the card, the ledger, the parish lists and the MCP replies. `short` is the one line on the tooltip.
  */
 const incl = (i: number): string => `i = ${i.toFixed(1)}\u00B0`;
+/** "about 65%", or "under 1%" when the share rounds to nothing. */
+const share = (i: number): string => {
+  const pct = Math.round(outsideBandFraction(i) * 100);
+  return pct < 1 ? 'under 1%' : `about ${pct}%`;
+};
+const BAND = `\u00B1${CONFIG.inclination.protectedLatitudeDeg}\u00B0`;
 export const INCLINED = {
-  long: (i: number): string =>
-    `Inclined orbit (${incl(i)}): the IADC protected region spans latitudes \u00B1${CONFIG.inclination.protectedLatitudeDeg}\u00B0, so this orbit passes through it only near the equator.`,
-  short: (i: number): string => `Inclined orbit (${incl(i)}): the protected region spans latitudes \u00B1${CONFIG.inclination.protectedLatitudeDeg}\u00B0.`,
+  long: (i: number): string => `Inclined orbit (${incl(i)}): outside the IADC latitude band (${BAND}) for ${share(i)} of each orbit.`,
+  short: (i: number): string => `Inclined orbit (${incl(i)}): ${share(i)} of each orbit beyond ${BAND} latitude.`,
 } as const;
 /** The full flag sentence for a record, or null when its inclination is not above the limit. */
 export const inclinedNote = (r: Pick<SatRecord, 'inclinationDeg'>): string | null => {

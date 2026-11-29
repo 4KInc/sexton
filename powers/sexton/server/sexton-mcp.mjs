@@ -21904,10 +21904,21 @@ var CONFIG = {
 	}
 };
 // src/engine/inclination.ts
+var RAD = Math.PI / 180;
 /** The inclination in degrees when it is above the flag limit, else null. */
 function inclinedDeg(r) {
 	const i = r.inclinationDeg;
 	return typeof i === "number" && Number.isFinite(i) && i > CONFIG.inclination.flagAboveDeg ? i : null;
+}
+/**
+* For a circular orbit of inclination i, the share of each orbit spent beyond the protected latitude band (±15°):
+* 1 − (2/π)·asin(sin 15° / sin i). It is 0 at or below 15°. The latitude is sin φ = sin i · sin u, with u growing evenly in time.
+*/
+function outsideBandFraction(iDeg) {
+	const band = CONFIG.inclination.protectedLatitudeDeg;
+	if (!(iDeg > band)) return 0;
+	const ratio = Math.min(1, Math.sin(band * RAD) / Math.abs(Math.sin(iDeg * RAD)));
+	return 1 - 2 / Math.PI * Math.asin(ratio);
 }
 /** 1914 -> "1,914", 110.4 -> "110.4". Takes a non-negative number. */
 function group(abs, decimals) {
@@ -22100,9 +22111,15 @@ function dataAge(record) {
 * `long` is the sentence for the card, the ledger, the parish lists and the MCP replies. `short` is the one line on the tooltip.
 */
 var incl = (i) => `i = ${i.toFixed(1)}\u00B0`;
+/** "about 65%", or "under 1%" when the share rounds to nothing. */
+var share = (i) => {
+	const pct = Math.round(outsideBandFraction(i) * 100);
+	return pct < 1 ? "under 1%" : `about ${pct}%`;
+};
+var BAND = `\u00B1${CONFIG.inclination.protectedLatitudeDeg}\u00B0`;
 var INCLINED = {
-	long: (i) => `Inclined orbit (${incl(i)}): the IADC protected region spans latitudes \u00B1${CONFIG.inclination.protectedLatitudeDeg}\u00B0, so this orbit passes through it only near the equator.`,
-	short: (i) => `Inclined orbit (${incl(i)}): the protected region spans latitudes \u00B1${CONFIG.inclination.protectedLatitudeDeg}\u00B0.`
+	long: (i) => `Inclined orbit (${incl(i)}): outside the IADC latitude band (${BAND}) for ${share(i)} of each orbit.`,
+	short: (i) => `Inclined orbit (${incl(i)}): ${share(i)} of each orbit beyond ${BAND} latitude.`
 };
 /** The full flag sentence for a record, or null when its inclination is not above the limit. */
 var inclinedNote = (r) => {

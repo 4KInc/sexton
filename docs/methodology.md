@@ -219,29 +219,37 @@ A real SATCAT status is never overridden. No operational payload in SATCAT was l
 - **The next 100 years.** Sexton does not propagate orbits.
 
 ### Inclination
-The IADC protected region is GEO ±200 km in altitude and ±15° in latitude. **The register uses altitude only.** The verdict rules look at the perigee, the apogee and the eccentricity, and nothing in the engine reads the inclination. An orbit tilted more than 15° leaves the latitude band for most of each day, so the altitude rules say less about it than about an orbit near the equator. Sexton does not change any verdict for this. It flags the object instead: "Inclined orbit (i = n°): the IADC protected region spans latitudes ±15°, so this orbit passes through it only near the equator." The flag shows on the stone card, in the tooltip (one short line), in the ledger, in the parish lists and in the replies of the MCP tools. The limit is `inclination.flagAboveDeg` in the config (15).
+The IADC protected region is GEO ±200 km in altitude and ±15° in latitude. **The register uses altitude only.** The verdict rules look at the perigee, the apogee and the eccentricity, and nothing in the engine reads the inclination. An orbit tilted more than 15° spends part of each orbit beyond the latitude band, and the altitude rules say nothing about that part. Sexton does not change any verdict for this. It flags the object instead, with the share of each orbit spent beyond ±15° latitude: "Inclined orbit (i = n°): outside the IADC latitude band (±15°) for about P% of each orbit." The tooltip carries a shorter line: "Inclined orbit (i = n°): about P% of each orbit beyond ±15° latitude." P is rounded to a whole percent, and a share that rounds to nothing reads "under 1%". The flag shows on the stone card, in the tooltip, in the ledger, in the parish lists (and their CSV and JSON files) and in the replies of the MCP tools. The limit is `inclination.flagAboveDeg` in the config (15), taken from the IADC latitude band, not from the data.
 
-Flagged in the 2026-11-22 snapshot: 15 retired payloads, with the inclination in the SATCAT or GP data.
+**The share.** For a circular orbit of inclination i, the latitude φ follows sin φ = sin i · sin u, where u grows evenly with time. The orbit is inside the band while |sin u| is below sin 15° / sin i, so the share beyond the band is
 
-| NORAD | Name | Launched | Inclination (°) | Verdict |
-| --- | --- | --- | --- | --- |
-| 634 | SYNCOM 2 (A 26) | 1963-07-26 | 29.7 | unquiet |
-| 22563 | UFO 1 (USA 98) | 1993-03-25 | 26.2 | uncertain |
-| 8746 | LES-8 | 1976-03-15 | 22.7 | unquiet |
-| 8747 | LES-9 | 1976-03-15 | 22.6 | unquiet |
-| 40547 | IRNSS-1D | 2015-03-28 | 19.3 | buried |
-| 22988 | USA 99 (MILSTAR-1 1) | 1994-02-07 | 17.9 | buried |
-| 23567 | USA 110 | 1995-05-14 | 16.4 | unquiet |
-| 20402 | JCSAT-2 | 1990-01-01 | 16.1 | shallow grave |
-| 24834 | FENGYUN 2A | 1997-06-10 | 15.7 | restless |
-| 25642 | RADUGA-1 4 | 1999-02-28 | 15.7 | unquiet |
-| 20771 | YURI-3A (BS-3A) | 1990-08-28 | 15.6 | buried |
-| 18877 | SAKURA-3A (CS-3A) | 1988-02-19 | 15.2 | buried |
-| 21989 | NSS-101 (INTELSAT 101) | 1992-06-10 | 15.1 | restless |
-| 23680 | LUCH-1 | 1995-10-11 | 15.1 | unquiet |
-| 18952 | TELECOM 1C | 1988-03-11 | 15.0 | restless |
+```
+P = 1 − (2/π) · asin( sin 15° / sin i )      (P = 0 at or below 15°)
+```
 
-The first five (above 19°) are the clearly inclined orbits. The other ten sit between 15.0° and 17.9°. Part of that range is the slow tilt that a geostationary satellite gains once its station-keeping stops, so those ten are flagged by the rule as written and are a judgement for the reader. 40 other objects near GEO (rocket bodies, living payloads, debris and unknown payloads) also have an inclination above 15°. They have no verdict and no stone, so the flag has nowhere to show.
+This assumes a circular orbit. It is a share of time, not of distance, and it says nothing about altitude. P rises from 0 at 15° to about 65% at 30° and about 80% at 55°.
+
+Flagged in the 2026-11-22 snapshot: 15 retired payloads. The inclination comes from SATCAT or from the GP mean elements.
+
+| NORAD | Name | Launched | Inclination (°) | P (beyond ±15° latitude) | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| 634 | SYNCOM 2 (A 26) | 1963-07-26 | 29.7 | 65% | unquiet |
+| 22563 | UFO 1 (USA 98) | 1993-03-25 | 26.2 | 60% | uncertain |
+| 8746 | LES-8 | 1976-03-15 | 22.7 | 53% | unquiet |
+| 8747 | LES-9 | 1976-03-15 | 22.6 | 53% | unquiet |
+| 40547 | IRNSS-1D | 2015-03-28 | 19.3 | 43% | buried |
+| 22988 | USA 99 (MILSTAR-1 1) | 1994-02-07 | 17.9 | 36% | buried |
+| 23567 | USA 110 | 1995-05-14 | 16.4 | 26% | unquiet |
+| 20402 | JCSAT-2 | 1990-01-01 | 16.1 | 23% | shallow grave |
+| 24834 | FENGYUN 2A | 1997-06-10 | 15.7 | 19% | restless |
+| 25642 | RADUGA-1 4 | 1999-02-28 | 15.7 | 19% | unquiet |
+| 20771 | YURI-3A (BS-3A) | 1990-08-28 | 15.6 | 18% | buried |
+| 18877 | SAKURA-3A (CS-3A) | 1988-02-19 | 15.2 | 10% | buried |
+| 21989 | NSS-101 (INTELSAT 101) | 1992-06-10 | 15.1 | 7% | restless |
+| 23680 | LUCH-1 | 1995-10-11 | 15.1 | 5% | unquiet |
+| 18952 | TELECOM 1C | 1988-03-11 | 15.0 | 4% | restless |
+
+An uncontrolled geostationary satellite's inclination drifts up to about 15° over a few decades. The objects just above 15° are probably drifted geostationary satellites, outside the band for a small part of each orbit. The first five (above 19°) are clearly inclined orbits. 40 other objects near GEO (rocket bodies, living payloads, debris and unknown payloads) also have an inclination above 15°. They have no verdict and no stone, so the flag has nowhere to show.
 
 **The headline group.** Of the 131 retired payloads launched on or after 18 March 2002, one is flagged: 40547 IRNSS-1D, buried. None of the 36 story stones is flagged, so the headline (36 of 131) does not change.
 

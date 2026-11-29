@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { findHits } from '../scripts/check-language.ts';
 import { explain, isBuried, list, pathsFor, parish } from '../scripts/mcp/tools.ts';
 import { CONFIG } from '../src/engine/config.ts';
-import { inclinedDeg } from '../src/engine/inclination.ts';
+import { inclinedDeg, outsideBandFraction } from '../src/engine/inclination.ts';
 import { inclinedNote, inclinedTip, INCLINED } from '../src/ui/copy.ts';
 import { isRetired, ledgerText } from '../src/ui/ledger-text.ts';
 import type { UiRegister } from '../src/ui/register.ts';
@@ -31,10 +31,45 @@ describe('the inclination flag', () => {
       fc.property(fc.double({ min: 0, max: 180, noNaN: true }), (i) => (inclinedDeg({ inclinationDeg: i }) !== null) === (i > 15)),
     );
   });
-  it('words: the sentence says the region spans latitudes ±15° and the orbit passes through it only near the equator', () => {
-    expect(INCLINED.long(47)).toBe('Inclined orbit (i = 47.0\u00B0): the IADC protected region spans latitudes \u00B115\u00B0, so this orbit passes through it only near the equator.');
-    expect(INCLINED.short(47).length).toBeLessThan(INCLINED.long(47).length);
-    expect(findHits(INCLINED.long(47), 'x')).toEqual([]);
+  it('the share beyond the band is 0 at or below 15°, rises with i, stays below 1, and is 1 − 1/6 at 90°', () => {
+    for (const i of [0, 5, 14.99, 15]) expect(outsideBandFraction(i)).toBe(0);
+    expect(outsideBandFraction(15.0001)).toBeGreaterThan(0);
+    expect(outsideBandFraction(15.0001)).toBeLessThan(0.01);
+    expect(outsideBandFraction(90)).toBeCloseTo(5 / 6, 12);
+    fc.assert(
+      fc.property(fc.double({ min: 15, max: 90, noNaN: true }), fc.double({ min: 15, max: 90, noNaN: true }), (a, b) => {
+        const [lo, hi] = a <= b ? [a, b] : [b, a];
+        const p = outsideBandFraction(hi);
+        return outsideBandFraction(lo) <= p && p >= 0 && p < 1;
+      }),
+    );
+    // Inclinations above 90° mirror those below.
+    expect(outsideBandFraction(180 - 47)).toBeCloseTo(outsideBandFraction(47), 12);
+  });
+  it('words: the long line gives the share of each orbit outside the ±15° band, the short line the same in fewer words; under 1% when it rounds to nothing', () => {
+    expect(INCLINED.long(47)).toBe('Inclined orbit (i = 47.0\u00B0): outside the IADC latitude band (\u00B115\u00B0) for about 77% of each orbit.');
+    expect(INCLINED.short(47)).toBe('Inclined orbit (i = 47.0\u00B0): about 77% of each orbit beyond \u00B115\u00B0 latitude.');
+    expect(INCLINED.long(15.0001)).toBe('Inclined orbit (i = 15.0\u00B0): outside the IADC latitude band (\u00B115\u00B0) for under 1% of each orbit.');
+    expect(INCLINED.short(15.0001)).toBe('Inclined orbit (i = 15.0\u00B0): under 1% of each orbit beyond \u00B115\u00B0 latitude.');
+    for (const line of [INCLINED.long(47), INCLINED.short(47), INCLINED.long(15.0001)]) {
+      expect(findHits(line, 'x')).toEqual([]);
+      expect(line).not.toContain('only near the equator');
+    }
+  });
+  it('pins the share for four payloads: 634 about 65%, 8746 about 53%, 20402 about 23%, 18952 about 4%; no flagged payload rounds to under 1%', () => {
+    const pct = (n: number): number => Math.round(outsideBandFraction(real.records.find((r) => r.norad === n)!.inclinationDeg!) * 100);
+    expect([pct(634), pct(8746), pct(20402), pct(18952)]).toEqual([65, 53, 23, 4]);
+    expect(inclinedNote(real.records.find((r) => r.norad === 634)!)).toContain('for about 65% of each orbit.');
+    for (const r of flagged) expect(inclinedNote(r), String(r.norad)).not.toContain('under 1%');
+  });
+  it('the methodology table lists all 15 flagged payloads with the same inclination and share as the page shows', () => {
+    const doc = readFileSync(join(ROOT, 'docs/methodology.md'), 'utf8');
+    expect(doc).not.toContain('only near the equator');
+    expect(doc).not.toContain('most of each day');
+    for (const r of flagged) {
+      const p = Math.round(outsideBandFraction(r.inclinationDeg!) * 100);
+      expect(doc, String(r.norad)).toContain(`| ${r.norad} | ${r.name} | ${r.launchDate} | ${r.inclinationDeg!.toFixed(1)} | ${p < 1 ? 'under 1%' : `${p}%`} | ${r.verdict.verdict} |`);
+    }
   });
   it('flags exactly these 15 retired payloads in the 22 Nov snapshot, including 634, 8746, 8747, 22563 and 40547', () => {
     expect(real.snapshot.set).toBe('2026-11-22');
@@ -90,9 +125,9 @@ describe('the inclination flag', () => {
     }
     const op = text(parishPageHtml(real, 'operator', 'ISRO'));
     expect(op).toContain(INCLINED.long(real.records.find((r) => r.norad === 40547)!.inclinationDeg!));
-    expect(parish(paths, 'ISRO', 'operator').text).toContain('Inclined orbit (i = 19.3\u00B0)');
+    expect(parish(paths, 'ISRO', 'operator').text).toContain('Inclined orbit (i = 19.3\u00B0): outside the IADC latitude band (\u00B115\u00B0) for about 43% of each orbit.');
     expect(list(paths, 'unquiet', 100).text).toContain('634  SYNCOM 2 (A 26)');
-    expect(list(paths, 'unquiet', 100).text).toMatch(/8746 {2}LES-8 {2}p [^\n]*Inclined orbit \(i = 22\.7\u00B0\)/);
+    expect(list(paths, 'unquiet', 100).text).toMatch(/8746 {2}LES-8 {2}p [^\n]*Inclined orbit \(i = 22\.7\u00B0\)[^\n]*about 53%/);
     expect(list(paths, 'restless', 100).text).toContain('Inclined orbit (i = 15.7\u00B0)');
   });
 });

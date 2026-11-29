@@ -111,7 +111,8 @@ describe('every group page', () => {
       const t = text(parishPageHtml(real, g.scope, g.key));
       expect(findHits(t, 'parish.html'), g.key).toEqual([]);
       expect(t, g.key).not.toMatch(/\b(rank|ranks|ranked|ranking|score|scores|grade|grades|best|worst|league|top)\b/i);
-      expect(t, g.key).not.toMatch(/%/);
+      // A percentage is allowed only in the inclination flag (a share of one orbit, not a share of a group).
+      expect(t.replace(/Inclined orbit \([^)]*\): [^.]*\./g, ''), g.key).not.toMatch(/%/);
     }
     for (const t of [text(parishIndexHtml(real))]) {
       expect(findHits(t, 'parish-index.html')).toEqual([]);

@@ -22,22 +22,24 @@ How the changes add up: the 14 new retired payloads give unquiet +12, restless +
 
 All 14 were "living payload" in the 2026-11-22 register. All 14 have SATCAT status code `-` (nonoperational) in the 2026-11-29 file. The old codes were `+` (11), `S` (2) and `P` (1). The change is in CelesTrak's file, so it is not a parsing or format artifact. Type, owner, launch date and decay date did not change. The SATCAT apogee and perigee moved by 0 to 14 km.
 
-| NORAD | Name | Launched | SATCAT old to new | i (°) | Perigee above GEO (km) | Orbit data | Verdict |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 26356 | USA 149 (DSP 20) | 2000-05-08 | P to - | 13.4 | +344 | SATCAT | buried |
-| 28885 | SYRACUSE 3A | 2005-10-13 | + to - | 5.1 | +368 | SATCAT | restless (e = 0.00385) |
-| 36828 | BEIDOU-2 IGSO-1 | 2010-07-31 | + to - | 54.3 | -237 | SATCAT | unquiet |
-| 37210 | BEIDOU-2 G4 | 2010-10-31 | + to - | 4.1 | -44.8 | GP | unquiet |
-| 37256 | BEIDOU-2 IGSO-2 | 2010-12-17 | + to - | 47.3 | -250 | SATCAT | unquiet |
-| 37384 | BEIDOU-2 IGSO-3 | 2011-04-09 | + to - | 62.6 | -145.5 | GP | unquiet |
-| 37763 | BEIDOU-2 IGSO-4 | 2011-07-26 | + to - | 54.6 | -690 | SATCAT | unquiet |
-| 37948 | BEIDOU-2 IGSO-5 | 2011-12-01 | + to - | 47.4 | -477 | SATCAT | unquiet |
-| 38091 | BEIDOU-2 G5 | 2012-02-24 | + to - | 4.0 | -48.3 | GP | unquiet |
-| 38953 | BEIDOU-2 G6 | 2012-10-25 | + to - | 4.8 | -29.5 | GP | unquiet |
-| 40549 | BEIDOU-3S IGSO-1S | 2015-03-30 | S to - | 48.9 | -156.3 | GP | unquiet |
-| 40938 | BEIDOU-3S IGSO-2S | 2015-09-29 | S to - | 49.0 | -269 | SATCAT | unquiet |
-| 41586 | BEIDOU-2 G7 | 2016-06-12 | + to - | 2.1 | -20.6 | GP | unquiet |
-| 44231 | BEIDOU-2 G8 | 2019-05-17 | + to - | 2.1 | -41.2 | GP | unquiet |
+| NORAD | Name | Launched | SATCAT old to new | i (°) | P beyond ±15° latitude | Perigee above GEO (km) | Orbit data | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 26356 | USA 149 (DSP 20) | 2000-05-08 | P to - | 13.4 | 0 (not above 15°) | +344 | SATCAT | buried |
+| 28885 | SYRACUSE 3A | 2005-10-13 | + to - | 5.1 | 0 (not above 15°) | +368 | SATCAT | restless (e = 0.00385) |
+| 36828 | BEIDOU-2 IGSO-1 | 2010-07-31 | + to - | 54.3 | 79% | -237 | SATCAT | unquiet |
+| 37210 | BEIDOU-2 G4 | 2010-10-31 | + to - | 4.1 | 0 (not above 15°) | -44.8 | GP | unquiet |
+| 37256 | BEIDOU-2 IGSO-2 | 2010-12-17 | + to - | 47.3 | 77% | -250 | SATCAT | unquiet |
+| 37384 | BEIDOU-2 IGSO-3 | 2011-04-09 | + to - | 62.6 | 81% | -145.5 | GP | unquiet |
+| 37763 | BEIDOU-2 IGSO-4 | 2011-07-26 | + to - | 54.6 | 79% | -690 | SATCAT | unquiet |
+| 37948 | BEIDOU-2 IGSO-5 | 2011-12-01 | + to - | 47.4 | 77% | -477 | SATCAT | unquiet |
+| 38091 | BEIDOU-2 G5 | 2012-02-24 | + to - | 4.0 | 0 (not above 15°) | -48.3 | GP | unquiet |
+| 38953 | BEIDOU-2 G6 | 2012-10-25 | + to - | 4.8 | 0 (not above 15°) | -29.5 | GP | unquiet |
+| 40549 | BEIDOU-3S IGSO-1S | 2015-03-30 | S to - | 48.9 | 78% | -156.3 | GP | unquiet |
+| 40938 | BEIDOU-3S IGSO-2S | 2015-09-29 | S to - | 49.0 | 78% | -269 | SATCAT | unquiet |
+| 41586 | BEIDOU-2 G7 | 2016-06-12 | + to - | 2.1 | 0 (not above 15°) | -20.6 | GP | unquiet |
+| 44231 | BEIDOU-2 G8 | 2019-05-17 | + to - | 2.1 | 0 (not above 15°) | -41.2 | GP | unquiet |
+
+**P** is the share of each orbit spent beyond ±15° latitude, for a circular orbit (see "Inclination" in `docs/methodology.md`). The seven IGSO satellites (BeiDou-2 IGSO-1 to 5 and BeiDou-3S IGSO-1S and 2S) spend 77% to 81% of each orbit outside the IADC latitude band. The other seven new payloads have i of 13.4° or less and would not be flagged.
 
 Twelve are BeiDou satellites. In the same file, three BeiDou-2 satellites in medium Earth orbit (38250, 38251, 38775) also changed from `+` to `-`; they are outside the near-GEO window and not in the register. USA 149 and Syracuse 3A are single changes with no pattern. CelesTrak does not say why a status changes, and no source for any of these changes has been opened.
 
@@ -57,7 +59,7 @@ Express-AM22 has a case file (it is one of the 36 story stones). Its wording nee
 
 ## Why the PR is held
 
-1. **Inclination.** Seven of the 14 new retired payloads are inclined geosynchronous orbits (the BeiDou IGSO and 3S IGSO satellites, i = 47 to 63°). The IADC protected region is GEO ±200 km in altitude and ±15° in latitude. The register's rules read altitude only and have no inclination rule, so the verdict for these seven says less than it does for an orbit near the equator. `main` now flags every object with i above 15° (card, tooltip, ledger, parish lists and MCP replies) and leaves every verdict as it was. See "Inclination" in `docs/methodology.md`.
+1. **Inclination.** Seven of the 14 new retired payloads are inclined geosynchronous orbits (the BeiDou IGSO and 3S IGSO satellites, i = 47 to 63°, outside the latitude band for 77% to 81% of each orbit). The IADC protected region is GEO ±200 km in altitude and ±15° in latitude. The register's rules read altitude only and have no inclination rule, so the verdict for these seven says less than it does for an orbit near the equator. `main` now flags every object with i above 15° (card, tooltip, ledger, parish lists and MCP replies) and leaves every verdict as it was. See "Inclination" in `docs/methodology.md`.
 2. **No source for the status change.** BeiDou-2 G4 to G8 (37210, 38091, 38953, 41586, 44231) sit within about 50 km of GEO. All 12 BeiDou status changes arrived in one week, as a block, and no page opened says why. The register would put 12 new stones on the churchyard, in lantern, on the strength of a status code alone.
 
 ## What would let it merge
