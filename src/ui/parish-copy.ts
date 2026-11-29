@@ -100,6 +100,7 @@ export const PARISH = {
     'Verdict',
     'Cause category',
     'Borderline',
+    'Inclined orbit',
     'Perigee above GEO (km)',
     'Apogee above GEO (km)',
     'Eccentricity',

@@ -59,6 +59,10 @@
     "thresholdLowKm": 247,
     "thresholdHighKm": 280,
     "uncertaintyKm": 25,
+    "inclination": {
+      "flagAboveDeg": 15,
+      "protectedLatitudeDeg": 15
+    },
     "fccRuleDate": "2002-03-18",
     "validation": {
       "afterLaunchYear": 2007
@@ -28546,7 +28550,7 @@
       },
       "caseFile": false,
       "operator": "Intelsat",
-      "operatorRelation": "by implication, as stated at launch (2002)",
+      "operatorRelation": "by implication, as stated at launch in 2002",
       "operatorSource": "https://nssdc.gsfc.nasa.gov/spacewarn/spx581.html"
     },
     {
@@ -28894,7 +28898,7 @@
       },
       "caseFile": false,
       "operator": "EchoStar Satellite Corporation",
-      "operatorRelation": "licensee (authorized to launch and operate), as stated at launch (2002)",
+      "operatorRelation": "licensee authorized to launch and operate, as stated at launch in 2002",
       "operatorSource": "https://docs.fcc.gov/public/attachments/DA-02-1455A1.txt"
     },
     {
@@ -30801,7 +30805,7 @@
       },
       "caseFile": false,
       "operator": "DIRECTV",
-      "operatorRelation": "customer, as stated at launch (2004)",
+      "operatorRelation": "customer, as stated at launch in 2004",
       "operatorSource": "https://spacenews.com/sea-launch-prepares-for-liftoff-of-directv-7s-satellite-on-may-4/"
     },
     {
@@ -31245,7 +31249,7 @@
       },
       "caseFile": false,
       "operator": "SES AMERICOM",
-      "operatorRelation": "customer, as stated at launch (2004)",
+      "operatorRelation": "customer, as stated at launch in 2004",
       "operatorSource": "https://www.spaceflightnow.com/atlas/av005/041214amc16.html"
     },
     {
@@ -31418,7 +31422,7 @@
       },
       "caseFile": false,
       "operator": "XM Satellite Radio",
-      "operatorRelation": "by implication, as stated at launch (2005)",
+      "operatorRelation": "by implication, as stated at launch in 2005",
       "operatorSource": "https://spacenews.com/sea-launch-successfully-delivers-xm-3-to-orbit/"
     },
     {
@@ -31592,7 +31596,7 @@
       },
       "caseFile": false,
       "operator": "DIRECTV",
-      "operatorRelation": "by implication, as stated at launch (2005)",
+      "operatorRelation": "by implication, as stated at launch in 2005",
       "operatorSource": "https://www.globalsecurity.org/space/library/news/2005/space-050426-boeing01.htm"
     },
     {
@@ -32807,7 +32811,7 @@
       },
       "caseFile": false,
       "operator": "XM Satellite Radio",
-      "operatorRelation": "by implication, as stated at launch (2006)",
+      "operatorRelation": "by implication, as stated at launch in 2006",
       "operatorSource": "https://spacenews.com/xm-radios-xm-4-satellite-successfully-delivered-to-transfer-orbit/"
     },
     {
@@ -32941,7 +32945,7 @@
       },
       "caseFile": false,
       "operator": "WildBlue Communications",
-      "operatorRelation": "operator, as stated at launch (2006)",
+      "operatorRelation": "operator, as stated at launch in 2006",
       "operatorSource": "https://spacenews.com/5-for-5-for-ariane-5-in-2006-successful-launch-of-wildblue-1-and-amc-18/"
     },
     {
@@ -32980,7 +32984,7 @@
       },
       "caseFile": false,
       "operator": "SES AMERICOM",
-      "operatorRelation": "operator, as stated at launch (2006)",
+      "operatorRelation": "operator, as stated at launch in 2006",
       "operatorSource": "https://spacenews.com/5-for-5-for-ariane-5-in-2006-successful-launch-of-wildblue-1-and-amc-18/"
     },
     {
@@ -33467,7 +33471,7 @@
       },
       "caseFile": false,
       "operator": "DIRECTV",
-      "operatorRelation": "customer, as stated at launch (2007)",
+      "operatorRelation": "customer, as stated at launch in 2007",
       "operatorSource": "https://spacenews.com/boeing-built-directv-10-satellite-delivers-first-signals-from-space/"
     },
     {
@@ -33506,7 +33510,7 @@
       },
       "caseFile": false,
       "operator": "Hughes Network Systems",
-      "operatorRelation": "operator, as stated at launch (2007)",
+      "operatorRelation": "operator, as stated at launch in 2007",
       "operatorSource": "https://newsroom.arianespace.com/arianespace-to-launch-spaceway-3/"
     },
     {
@@ -33856,7 +33860,7 @@
       },
       "caseFile": false,
       "operator": "RASCOMSTAR-QAF",
-      "operatorRelation": "operator, as stated at launch (2007)",
+      "operatorRelation": "operator, as stated at launch in 2007",
       "operatorSource": "https://newsroom.arianespace.com/sixth-successful-arianespace-mission-in-2007-rascom-qaf1-and-horizons-2-in-orbit/"
     },
     {

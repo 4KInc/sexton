@@ -56,3 +56,11 @@
     columns: 2;
   }
 }
+/* The inclination flag under a name in a parish list: plain muted text, no verdict colour. */
+.incl-note {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--fs-14);
+  font-weight: 400;
+  color: var(--bone-muted);
+}

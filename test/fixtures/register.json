@@ -59,6 +59,10 @@
     "thresholdLowKm": 247,
     "thresholdHighKm": 280,
     "uncertaintyKm": 25,
+    "inclination": {
+      "flagAboveDeg": 15,
+      "protectedLatitudeDeg": 15
+    },
     "fccRuleDate": "2002-03-18",
     "validation": {
       "afterLaunchYear": 2007

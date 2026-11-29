@@ -6,7 +6,7 @@ import { CAUSE_CATEGORIES } from '../../engine/causes.ts';
 import { operatorOfOwner, ownerCodeOf } from '../../engine/operator-owners.ts';
 import { OWNER_NOT_GIVEN, parishGroups, parishOf } from '../../engine/parish.ts';
 import type { SatRecord, VerdictName } from '../../engine/types.ts';
-import { assumptionsLine, CHURCHYARD_INTRO, dataAge, PAGE_TITLES, SITE, snapshotLabel, VERDICT_ORDER, verdictCopy } from '../copy.ts';
+import { assumptionsLine, CHURCHYARD_INTRO, dataAge, inclinedNote, PAGE_TITLES, SITE, snapshotLabel, VERDICT_ORDER, verdictCopy } from '../copy.ts';
 import { csvLine, safeText } from '../csv.ts';
 import { formatSigned } from '../format.ts';
 import { esc } from '../html.ts';
@@ -113,13 +113,18 @@ function operatorCell(r: SatRecord, group: Group): string {
   return group.kind === 'operator' ? '' : esc(PARISH.rows.outOfScope);
 }
 
+/** The flag under a name in a list, or nothing. */
+function inclinedCell(r: SatRecord): string {
+  const note = inclinedNote(r);
+  return note === null ? '' : `<span class="incl-note" data-inclined="${r.norad}">${esc(note)}</span>`;
+}
 function rowsHtml(page: ParishPage): string {
   const R = PARISH.rows;
   const body = page.rows
     .map((r) => {
       const v = r.verdict.verdict;
       return (
-        `<tr><th scope="row"><a href="#/sat/${r.norad}">${esc(r.name)}</a></th><td class="mono">${r.norad}</td><td class="mono">${esc(r.launchDate ?? R.unknownLaunch)}</td>` +
+        `<tr><th scope="row"><a href="#/sat/${r.norad}">${esc(r.name)}</a>${inclinedCell(r)}</th><td class="mono">${r.norad}</td><td class="mono">${esc(r.launchDate ?? R.unknownLaunch)}</td>` +
         `<td>${esc(verdictShort(v))}</td><td class="num-cell">${esc(formatSigned(r.pKm, orbitDecimals(r)))}</td><td>${esc(dataAge(r))}</td><td>${operatorCell(r, page.group)}</td></tr>`
       );
     })
@@ -179,6 +184,7 @@ export function parishCsv(reg: UiRegister, scope: Exclude<ParishScope, 'index'>,
         verdictCopy(r.verdict.verdict, c).word,
         r.cause ?? PARISH.causes.noCase,
         r.verdict.borderline ? 'yes' : 'no',
+        safeText(inclinedNote(r) ?? ''),
         r.pKm.toFixed(orbitDecimals(r)),
         r.qKm.toFixed(orbitDecimals(r)),
         r.e.toFixed(5),
@@ -214,6 +220,8 @@ export function parishJson(reg: UiRegister, scope: Exclude<ParishScope, 'index'>
         verdict: r.verdict.verdict,
         cause: r.cause ?? null,
         borderline: r.verdict.borderline,
+        inclinationDeg: r.inclinationDeg,
+        inclinedOrbit: inclinedNote(r),
         pKm: r.pKm,
         qKm: r.qKm,
         e: r.e,

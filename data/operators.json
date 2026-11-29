@@ -4,7 +4,7 @@
     {
       "norad": 27403,
       "operator": "Intelsat",
-      "relation": "by implication, as stated at launch (2002)",
+      "relation": "by implication, as stated at launch in 2002",
       "sourceUrl": "https://nssdc.gsfc.nasa.gov/spacewarn/spx581.html",
       "sourceTitle": "NASA NSSDCA, SPACEWARN Bulletin 581",
       "quote": "Intelsat 903 is a geosynchronous communications spacecraft of the Intelsat consortium",
@@ -22,7 +22,7 @@
     {
       "norad": 27501,
       "operator": "EchoStar Satellite Corporation",
-      "relation": "licensee (authorized to launch and operate), as stated at launch (2002)",
+      "relation": "licensee authorized to launch and operate, as stated at launch in 2002",
       "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-02-1455A1.txt",
       "sourceTitle": "FCC DA 02-1455, Order and Authorization (EchoStar Satellite Corporation, EchoStar VIII)",
       "quote": "By this Order, we grant EchoStar Satellite Corporation (EchoStar) authority to launch and operate a new direct broadcast satellite (DBS), EchoStar VIII",
@@ -139,7 +139,7 @@
     {
       "norad": 28238,
       "operator": "DIRECTV",
-      "relation": "customer, as stated at launch (2004)",
+      "relation": "customer, as stated at launch in 2004",
       "sourceUrl": "https://spacenews.com/sea-launch-prepares-for-liftoff-of-directv-7s-satellite-on-may-4/",
       "sourceTitle": "SpaceNews, \"Sea Launch Prepares for Liftoff of DIRECTV 7S Satellite on May 4\" (Sea Launch release)",
       "quote": "the launch of the DIRECTV 7S broadcast satellite for DIRECTV Inc.",
@@ -184,7 +184,7 @@
     {
       "norad": 28472,
       "operator": "SES AMERICOM",
-      "relation": "customer, as stated at launch (2004)",
+      "relation": "customer, as stated at launch in 2004",
       "sourceUrl": "https://www.spaceflightnow.com/atlas/av005/041214amc16.html",
       "sourceTitle": "Spaceflight Now, Atlas Launch Report, \"The AMC 16 satellite\" (Lockheed Martin release)",
       "quote": "The AMC 16 telecommunications satellite, designed and built by Lockheed Martin for SES AMERICOM of Princeton, NJ",
@@ -193,7 +193,7 @@
     {
       "norad": 28626,
       "operator": "XM Satellite Radio",
-      "relation": "by implication, as stated at launch (2005)",
+      "relation": "by implication, as stated at launch in 2005",
       "sourceUrl": "https://spacenews.com/sea-launch-successfully-delivers-xm-3-to-orbit/",
       "sourceTitle": "SpaceNews, \"Sea Launch Successfully Delivers XM-3 to Orbit\" (Sea Launch release)",
       "quote": "Sea Launch Company today successfully delivered XM Satellite Radio’s XM-3 satellite to orbit",
@@ -202,7 +202,7 @@
     {
       "norad": 28644,
       "operator": "DIRECTV",
-      "relation": "by implication, as stated at launch (2005)",
+      "relation": "by implication, as stated at launch in 2005",
       "sourceUrl": "https://www.globalsecurity.org/space/library/news/2005/space-050426-boeing01.htm",
       "sourceTitle": "GlobalSecurity.org, \"Sea Launch Successfully Delivers Spaceway to Orbit\" (reprint of Sea Launch release)",
       "quote": "Sea Launch Company today successfully delivered DIRECTV's Spaceway F1 satellite to orbit",
@@ -265,7 +265,7 @@
     {
       "norad": 29520,
       "operator": "XM Satellite Radio",
-      "relation": "by implication, as stated at launch (2006)",
+      "relation": "by implication, as stated at launch in 2006",
       "sourceUrl": "https://spacenews.com/xm-radios-xm-4-satellite-successfully-delivered-to-transfer-orbit/",
       "sourceTitle": "SpaceNews, \"XM Radio's XM-4 Satellite Successfully Delivered to Transfer Orbit\" (XM release)",
       "quote": "XM Satellite Radio (NASDAQ: XMSR) today announced the successful launch of its XM-4 satellite.",
@@ -283,7 +283,7 @@
     {
       "norad": 29643,
       "operator": "WildBlue Communications",
-      "relation": "operator, as stated at launch (2006)",
+      "relation": "operator, as stated at launch in 2006",
       "sourceUrl": "https://spacenews.com/5-for-5-for-ariane-5-in-2006-successful-launch-of-wildblue-1-and-amc-18/",
       "sourceTitle": "SpaceNews, \"Successful launch of WildBlue-1 and AMC-18\" (Arianespace release)",
       "quote": "it will enable operator WildBlue Communications to provide broadband Internet access for the contiguous United States",
@@ -292,7 +292,7 @@
     {
       "norad": 29644,
       "operator": "SES AMERICOM",
-      "relation": "operator, as stated at launch (2006)",
+      "relation": "operator, as stated at launch in 2006",
       "sourceUrl": "https://spacenews.com/5-for-5-for-ariane-5-in-2006-successful-launch-of-wildblue-1-and-amc-18/",
       "sourceTitle": "SpaceNews, \"Successful launch of WildBlue-1 and AMC-18\" (Arianespace release)",
       "quote": "The AMC-18 satellite will be operated by SES AMERICOM",
@@ -337,7 +337,7 @@
     {
       "norad": 31862,
       "operator": "DIRECTV",
-      "relation": "customer, as stated at launch (2007)",
+      "relation": "customer, as stated at launch in 2007",
       "sourceUrl": "https://spacenews.com/boeing-built-directv-10-satellite-delivers-first-signals-from-space/",
       "sourceTitle": "SpaceNews, \"Boeing-Built DIRECTV 10 Satellite Delivers First Signals from Space\" (Boeing release)",
       "quote": "Once on-orbit testing is complete, we’ll hand over the satellite to DIRECTV, and they can put it into service",
@@ -346,7 +346,7 @@
     {
       "norad": 32018,
       "operator": "Hughes Network Systems",
-      "relation": "operator, as stated at launch (2007)",
+      "relation": "operator, as stated at launch in 2007",
       "sourceUrl": "https://newsroom.arianespace.com/arianespace-to-launch-spaceway-3/",
       "sourceTitle": "Arianespace, \"Arianespace to launch SPACEWAY 3\"",
       "quote": "Hughes Network Systems, LLC (Hughes) will operate the all Ka-band SPACEWAY 3 satellite",
@@ -364,7 +364,7 @@
     {
       "norad": 32387,
       "operator": "RASCOMSTAR-QAF",
-      "relation": "operator, as stated at launch (2007)",
+      "relation": "operator, as stated at launch in 2007",
       "sourceUrl": "https://newsroom.arianespace.com/sixth-successful-arianespace-mission-in-2007-rascom-qaf1-and-horizons-2-in-orbit/",
       "sourceTitle": "Arianespace, \"Sixth successful Arianespace mission in 2007: RASCOM-QAF1 and Horizons-2 in orbit\"",
       "quote": "Arianespace is particularly proud of launching the first pan-African satellite, RASCOM-QAF1. Operator RASCOMSTAR-QAF will use this satellite to offer a broad array of dedicated communications services to all of Africa",

@@ -1,7 +1,9 @@
 // All user-facing strings, in one place (design 5.2). The language check reads this file.
 // Rules: .kiro/steering/language.md. No retirement dates. Churchyard words are always paired
 // with their plain technical meaning.
+import { CONFIG } from '../engine/config.ts';
 import type { Config } from '../engine/config.ts';
+import { inclinedDeg } from '../engine/inclination.ts';
 import type { CauseCategory } from '../engine/causes.ts';
 import type { SatRecord, VerdictName } from '../engine/types.ts';
 import { formatCount, formatSigned, MINUS } from './format.ts';
@@ -267,6 +269,26 @@ export function epitaphOf(r: Pick<SatRecord, 'cause' | 'verdict'>): string | nul
   return EPITAPH[r.cause];
 }
 
+/**
+ * The inclination flag (docs/methodology.md, "Inclination"). The verdict rules use altitude only, so a tilted orbit gets this line and no new verdict.
+ * `long` is the sentence for the card, the ledger, the parish lists and the MCP replies. `short` is the one line on the tooltip.
+ */
+const incl = (i: number): string => `i = ${i.toFixed(1)}\u00B0`;
+export const INCLINED = {
+  long: (i: number): string =>
+    `Inclined orbit (${incl(i)}): the IADC protected region spans latitudes \u00B1${CONFIG.inclination.protectedLatitudeDeg}\u00B0, so this orbit passes through it only near the equator.`,
+  short: (i: number): string => `Inclined orbit (${incl(i)}): the protected region spans latitudes \u00B1${CONFIG.inclination.protectedLatitudeDeg}\u00B0.`,
+} as const;
+/** The full flag sentence for a record, or null when its inclination is not above the limit. */
+export const inclinedNote = (r: Pick<SatRecord, 'inclinationDeg'>): string | null => {
+  const i = inclinedDeg(r);
+  return i === null ? null : INCLINED.long(i);
+};
+/** The short flag line for the tooltip, or null. */
+export const inclinedTip = (r: Pick<SatRecord, 'inclinationDeg'>): string | null => {
+  const i = inclinedDeg(r);
+  return i === null ? null : INCLINED.short(i);
+};
 export const CARD = {
   ledger: 'Open the ledger',
   close: 'Clear selection',
@@ -288,12 +310,14 @@ export function stoneLabel(
   offScale: 'above' | 'below' | null,
   borderline: boolean,
   epitaph: string | null = null,
+  inclined: string | null = null,
 ): string {
   const where = spokenP.startsWith('minus') ? ', below GEO' : ' above GEO';
   const parts = [name, verdict, `perigee ${spokenP} kilometres${where}`];
   if (offScale !== null) parts.push('off the drawn scale');
   if (borderline) parts.push('borderline');
   if (epitaph !== null) parts.push(epitaph.replace(/\.$/, ''));
+  if (inclined !== null) parts.push(inclined.replace(/\.$/, ''));
   return parts.join(', ');
 }
 

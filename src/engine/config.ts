@@ -20,6 +20,8 @@ export const CONFIG = {
   thresholdLowKm: iadc.baseKm + iadc.factorKm * iadc.crAmMin,
   thresholdHighKm: iadc.baseKm + iadc.factorKm * iadc.crAmMax,
   uncertaintyKm: 25,
+  // The IADC protected region is GEO ±200 km and latitude ±15°. The verdict rules use altitude only; an orbit above this inclination is flagged, not reclassified.
+  inclination: { flagAboveDeg: 15, protectedLatitudeDeg: 15 },
   fccRuleDate: '2002-03-18',
   validation: { afterLaunchYear: 2007 }, // the validation panel counts retired payloads launched after this year
   // The case-file stones that carry a name on the churchyard. Every other case file shows in its ledger. An explicit list, not the case-file flag.

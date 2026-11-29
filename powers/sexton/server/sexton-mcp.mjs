@@ -21842,6 +21842,73 @@ function parseCaseFile(file, text) {
 		body
 	};
 }
+// src/engine/config.ts
+var iadc = {
+	baseKm: 235,
+	factorKm: 1e3,
+	crAmMin: .012,
+	crAmMax: .045,
+	crRange: [1.2, 1.5],
+	amRange: [.01, .03],
+	eccentricityMax: .003
+};
+var CONFIG = {
+	earth: {
+		radiusKm: 6378.135,
+		muKm3PerS2: 398600.8,
+		secondsPerDay: 86400
+	},
+	geoAltitudeKm: 35786,
+	nearGeo: {
+		lowerKm: -2e3,
+		upperKm: 2e3,
+		orbitCenter: "EA"
+	},
+	protectedZoneKm: 200,
+	firstLaunchYear: 1957,
+	iadc,
+	thresholdLowKm: iadc.baseKm + iadc.factorKm * iadc.crAmMin,
+	thresholdHighKm: iadc.baseKm + iadc.factorKm * iadc.crAmMax,
+	uncertaintyKm: 25,
+	inclination: {
+		flagAboveDeg: 15,
+		protectedLatitudeDeg: 15
+	},
+	fccRuleDate: "2002-03-18",
+	validation: { afterLaunchYear: 2007 },
+	chart: { labelledNorads: [
+		15873,
+		27378,
+		40258
+	] },
+	satcatTypes: {
+		payload: "PAY",
+		rocketBody: "R/B",
+		debris: "DEB"
+	},
+	status: {
+		retired: ["-"],
+		living: [
+			"+",
+			"P",
+			"B",
+			"S",
+			"X"
+		]
+	},
+	gpzTableStatus: {
+		"PAY-": "retired",
+		"PAY+": "living",
+		"R/B": "rocket body",
+		"DEB": "debris"
+	}
+};
+// src/engine/inclination.ts
+/** The inclination in degrees when it is above the flag limit, else null. */
+function inclinedDeg(r) {
+	const i = r.inclinationDeg;
+	return typeof i === "number" && Number.isFinite(i) && i > CONFIG.inclination.flagAboveDeg ? i : null;
+}
 /** 1914 -> "1,914", 110.4 -> "110.4". Takes a non-negative number. */
 function group(abs, decimals) {
 	const [whole, frac] = abs.toFixed(decimals).split(".");
@@ -22028,6 +22095,20 @@ function dataAge(record) {
 	if (s.kind === "SATCAT") return "SATCAT, element date not given";
 	return `GP mean elements, epoch ${s.epoch.slice(0, 10)} ${s.epoch.slice(11, 16)} UTC`;
 }
+/**
+* The inclination flag (docs/methodology.md, "Inclination"). The verdict rules use altitude only, so a tilted orbit gets this line and no new verdict.
+* `long` is the sentence for the card, the ledger, the parish lists and the MCP replies. `short` is the one line on the tooltip.
+*/
+var incl = (i) => `i = ${i.toFixed(1)}\u00B0`;
+var INCLINED = {
+	long: (i) => `Inclined orbit (${incl(i)}): the IADC protected region spans latitudes \u00B1${CONFIG.inclination.protectedLatitudeDeg}\u00B0, so this orbit passes through it only near the equator.`,
+	short: (i) => `Inclined orbit (${incl(i)}): the protected region spans latitudes \u00B1${CONFIG.inclination.protectedLatitudeDeg}\u00B0.`
+};
+/** The full flag sentence for a record, or null when its inclination is not above the limit. */
+var inclinedNote = (r) => {
+	const i = inclinedDeg(r);
+	return i === null ? null : INCLINED.long(i);
+};
 var CARD = {
 	ledger: "Open the ledger",
 	close: "Clear selection",
@@ -22189,6 +22270,8 @@ function orbitNotes(r, config) {
 	if (off === "above") notes.push(LEDGER.offScaleAbove(SCALE.maxKm));
 	else if (off === "below") notes.push(LEDGER.offScaleBelow(SCALE.minKm));
 	else if (r.pKm > SCALE.linearMaxKm) notes.push(LEDGER.highGround(SCALE.linearMaxKm));
+	const tilt = inclinedNote(r);
+	if (tilt !== null) notes.push(tilt);
 	return notes;
 }
 /** The three margins as sentences: "136.6 km below 247 km", and so on. */
@@ -22345,6 +22428,7 @@ var PARISH = {
 		"Verdict",
 		"Cause category",
 		"Borderline",
+		"Inclined orbit",
 		"Perigee above GEO (km)",
 		"Apogee above GEO (km)",
 		"Eccentricity",
@@ -22453,6 +22537,7 @@ function isBuried(paths, norad) {
 		`q (apogee above GEO): ${formatSigned(r.qKm, decimals)} km`,
 		`Margins: ${margin(v.margins.zone, decimals)} from the protected zone edge (${config.protectedZoneKm} km), ${margin(v.margins.low, decimals)} from the lowest threshold (${config.thresholdLowKm} km), ${margin(v.margins.high, decimals)} from the highest threshold (${config.thresholdHighKm} km). A plus sign means above the edge.`,
 		`Data age: ${dataAgeOf(r)}`,
+		...inclinedNote(r) === null ? [] : [inclinedNote(r)],
 		`Snapshot: ${reg.snapshot.set}${reg.sample ? `. ${LEDGER.sampleNote}` : ""}`,
 		verdictSentence(r, config),
 		...caseLines(r, paths),
@@ -22501,7 +22586,8 @@ function explain(paths, norad) {
 /** One line of a list. */
 function listLine(r, reg) {
 	const p = formatP(r.pKm, r.orbitSource.kind, edgesOf(reg.config));
-	return `${r.norad}  ${r.name}  p ${p} km${r.verdict.borderline ? "  borderline" : ""}`;
+	const tilt = inclinedNote(r);
+	return `${r.norad}  ${r.name}  p ${p} km${r.verdict.borderline ? "  borderline" : ""}${tilt === null ? "" : `  ${tilt}`}`;
 }
 /** Objects with one verdict, by NORAD id, capped, with the total. */
 function list(paths, verdict, limit) {
@@ -22625,7 +22711,8 @@ function parishBlock(reg, scope, key, labelled) {
 		"The payloads:",
 		...page.rows.map((r) => {
 			const op = typeof r.operator === "string" ? `; operator ${PARISH.relation(r.operator, r.operatorRelation ?? "operator")}, source ${r.operatorSource ?? "not given"}` : r.operator === null ? "; operator not sourced" : "";
-			return `- ${r.name} (NORAD ${r.norad}): ${verdictCopy(r.verdict.verdict, reg.config).word}${r.verdict.borderline ? ", borderline" : ""}, p ${formatP(r.pKm, r.orbitSource.kind, edgesOf(reg.config))} km, ${dataAgeOf(r)}${op}`;
+			const tilt = inclinedNote(r);
+			return `- ${r.name} (NORAD ${r.norad}): ${verdictCopy(r.verdict.verdict, reg.config).word}${r.verdict.borderline ? ", borderline" : ""}, p ${formatP(r.pKm, r.orbitSource.kind, edgesOf(reg.config))} km, ${dataAgeOf(r)}${op}${tilt === null ? "" : `; ${tilt}`}`;
 		})
 	];
 }

@@ -12,7 +12,7 @@ import { OWNER_NOT_GIVEN, parishGroups, parishOf } from '../../src/engine/parish
 import type { SatRecord, VerdictName } from '../../src/engine/types.ts';
 import { parseCaseFile } from '../../src/ui/case-file.ts';
 import type { CaseFile } from '../../src/ui/case-file.ts';
-import { CARD, CHURCHYARD_INTRO, LEDGER, assumptionsLine, dataAge, verdictCopy } from '../../src/ui/copy.ts';
+import { CARD, CHURCHYARD_INTRO, LEDGER, assumptionsLine, dataAge, inclinedNote, verdictCopy } from '../../src/ui/copy.ts';
 import { formatCount, formatGap, formatP, formatShare, formatSigned } from '../../src/ui/format.ts';
 import { edgesOf, isRetired, ledgerText, verdictSentence } from '../../src/ui/ledger-text.ts';
 import type { Retired } from '../../src/ui/ledger-text.ts';
@@ -130,6 +130,7 @@ export function isBuried(paths: Paths, norad: unknown): ToolOutput {
     `q (apogee above GEO): ${formatSigned(r.qKm, decimals)} km`,
     `Margins: ${margin(v.margins.zone, decimals)} from the protected zone edge (${config.protectedZoneKm} km), ${margin(v.margins.low, decimals)} from the lowest threshold (${config.thresholdLowKm} km), ${margin(v.margins.high, decimals)} from the highest threshold (${config.thresholdHighKm} km). A plus sign means above the edge.`,
     `Data age: ${dataAgeOf(r)}`,
+    ...(inclinedNote(r) === null ? [] : [inclinedNote(r)!]),
     `Snapshot: ${reg.snapshot.set}${reg.sample ? `. ${LEDGER.sampleNote}` : ''}`,
     verdictSentence(r, config),
     ...caseLines(r, paths),
@@ -183,7 +184,8 @@ export function explain(paths: Paths, norad: unknown): ToolOutput {
 /** One line of a list. */
 function listLine(r: Retired, reg: UiRegister): string {
   const p = formatP(r.pKm, r.orbitSource.kind, edgesOf(reg.config));
-  return `${r.norad}  ${r.name}  p ${p} km${r.verdict.borderline ? '  borderline' : ''}`;
+  const tilt = inclinedNote(r);
+  return `${r.norad}  ${r.name}  p ${p} km${r.verdict.borderline ? '  borderline' : ''}${tilt === null ? '' : `  ${tilt}`}`;
 }
 
 /** Objects with one verdict, by NORAD id, capped, with the total. */
@@ -301,7 +303,8 @@ function parishBlock(reg: UiRegister, scope: 'operator' | 'owner', key: string, 
     'The payloads:',
     ...page.rows.map((r) => {
       const op = typeof r.operator === 'string' ? `; operator ${PARISH.relation(r.operator, r.operatorRelation ?? 'operator')}, source ${r.operatorSource ?? 'not given'}` : r.operator === null ? '; operator not sourced' : '';
-      return `- ${r.name} (NORAD ${r.norad}): ${verdictCopy(r.verdict.verdict, reg.config).word}${r.verdict.borderline ? ', borderline' : ''}, p ${formatP(r.pKm, r.orbitSource.kind, edgesOf(reg.config))} km, ${dataAgeOf(r)}${op}`;
+      const tilt = inclinedNote(r);
+      return `- ${r.name} (NORAD ${r.norad}): ${verdictCopy(r.verdict.verdict, reg.config).word}${r.verdict.borderline ? ', borderline' : ''}, p ${formatP(r.pKm, r.orbitSource.kind, edgesOf(reg.config))} km, ${dataAgeOf(r)}${op}${tilt === null ? '' : `; ${tilt}`}`;
     }),
   ];
 }

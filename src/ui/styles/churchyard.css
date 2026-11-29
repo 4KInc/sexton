@@ -950,7 +950,8 @@
   display: none;
 }
 .tip-id,
-.tip-hint {
+.tip-hint,
+.tip-incl {
   color: var(--bone-muted);
 }
 .tip-epitaph,

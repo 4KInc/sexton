@@ -3,7 +3,7 @@
 import type { Config } from '../engine/config.ts';
 import type { ObjectKind, SatRecord, VerdictName } from '../engine/types.ts';
 import type { CaseFile } from './case-file.ts';
-import { CARD, CHURCHYARD_INTRO, ECC_NOTE_BAND, LEDGER, assumptionsLine, dataAge, verdictCopy } from './copy.ts';
+import { CARD, CHURCHYARD_INTRO, ECC_NOTE_BAND, LEDGER, assumptionsLine, dataAge, inclinedNote, verdictCopy } from './copy.ts';
 import { formatE, formatGap, formatP, formatSigned, MINUS } from './format.ts';
 import type { UiRegister } from './register.ts';
 import { SCALE, offScale } from './svg/scale.ts';
@@ -81,6 +81,8 @@ export function orbitNotes(r: Retired, config: Config): string[] {
   if (off === 'above') notes.push(LEDGER.offScaleAbove(SCALE.maxKm));
   else if (off === 'below') notes.push(LEDGER.offScaleBelow(SCALE.minKm));
   else if (r.pKm > SCALE.linearMaxKm) notes.push(LEDGER.highGround(SCALE.linearMaxKm));
+  const tilt = inclinedNote(r);
+  if (tilt !== null) notes.push(tilt);
   return notes;
 }
 

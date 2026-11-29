@@ -66,9 +66,11 @@ describe('data/operators.json', () => {
     expect(story.size - sourced.length).toBe(17);
   });
   it('the 17 batch B rows whose source is dated to launch or to a year carry that year in the relation label, and no label names a later company', () => {
-    const dated = file.entries.filter((e) => /, as stated (in \d{4}|at launch \(\d{4}\))$/.test(e.relation));
+    const dated = file.entries.filter((e) => /, as stated (in|at launch in) \d{4}$/.test(e.relation));
     expect(dated.map((e) => e.norad).sort((a, b) => a - b)).toEqual([27403, 27501, 28154, 28238, 28252, 28472, 28626, 28644, 28903, 29520, 29643, 29644, 31862, 32018, 32387, 35812, 37602]);
     for (const e of dated) expect(e.relation).toMatch(/\b(19|20)\d{2}\b/);
+    // The page prints "name (relation)", so a bracket inside the relation would nest.
+    for (const e of dated) expect(e.relation, String(e.norad)).not.toMatch(/[()]/);
   });
   it('no operator is a SATCAT owner code or a name copied from the satellite name', () => {
     const owners = new Set(register.records.map((r) => r.owner).filter((o): o is string => o !== null));

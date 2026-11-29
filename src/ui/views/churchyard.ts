@@ -22,6 +22,8 @@ import {
   snapshotLabel,
   stoneLabel,
   epitaphOf,
+  inclinedNote,
+  inclinedTip,
   TERMS,
   VERDICT_ORDER,
   verdictCopy,
@@ -199,11 +201,13 @@ export function tipHtml(r: RetiredRecord, config: Config): string {
   const text = pText(r, config);
   const below = text.startsWith(MINUS);
   const epitaph = epitaphOf(r);
+  const tilt = inclinedTip(r);
   return (
     `<strong>${withSansDigits(r.name)}</strong> <span class="tip-id">NORAD ${r.norad}</span>` +
     `<br>${esc(TIP.perigee(text.replace(/^[+\u2212]/, ''), below, config.uncertaintyKm))}` +
     `<br>${esc(verdictCopy(r.verdict.verdict, config).word)}` +
     (epitaph === null ? '' : `<br><span class="tip-epitaph">${esc(epitaph)}</span>`) +
+    (tilt === null ? '' : `<br><span class="tip-incl">${esc(tilt)}</span>`) +
     `<br><span class="tip-hint">${esc(TIP.open)}</span>`
   );
 }
@@ -211,7 +215,7 @@ function stoneSvg(r: RetiredRecord, config: Config, pos: Pos, selected: number |
   const off = offScale(r.pKm);
   const v = r.verdict;
   const text = pText(r, config);
-  const label = stoneLabel(r.name, v.verdict, spokenKm(text), off, v.borderline, epitaphOf(r));
+  const label = stoneLabel(r.name, v.verdict, spokenKm(text), off, v.borderline, epitaphOf(r), inclinedTip(r));
   const story = isStory(r);
   // A story stone draws only in lantern, so it carries no moss (green). Its years since launch are on its card.
   const body = stoneBody({ verdict: v.verdict, moss: story ? 0 : mossStep(v.yearsSinceLaunch) });
@@ -393,6 +397,8 @@ export function cardHtml(r: RetiredRecord | undefined, config: Config): string {
   const notes: string[] = [assumptionsLine(config)];
   if (v.borderline) notes.push(CARD.borderline(config));
   if (v.era === 'before FCC rule') notes.push(CARD.beforeRule);
+  const tilt = inclinedNote(r);
+  if (tilt !== null) notes.push(tilt);
   if (r.launchDate === null) notes.push(r.launchYearSource === 'designator' ? CHART.designatorNote : CHART.mossUnknown);
   else if (v.yearsSinceLaunch !== null) notes.push(`${CARD.yearsSinceLaunch(v.yearsSinceLaunch)}. Launched ${r.launchDate}.`);
   return (
