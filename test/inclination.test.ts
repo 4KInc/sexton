@@ -9,7 +9,7 @@ import { explain, isBuried, list, pathsFor, parish } from '../scripts/mcp/tools.
 import { CONFIG } from '../src/engine/config.ts';
 import { inclinedDeg, outsideBandFraction } from '../src/engine/inclination.ts';
 import { inclinedNote, inclinedTip, INCLINED } from '../src/ui/copy.ts';
-import { isRetired, ledgerText } from '../src/ui/ledger-text.ts';
+import { isRetired, ledgerText, verdictSentence } from '../src/ui/ledger-text.ts';
 import type { UiRegister } from '../src/ui/register.ts';
 import { cardHtml, tipHtml } from '../src/ui/views/churchyard.ts';
 import { ledgerPageHtml } from '../src/ui/views/ledger.ts';
@@ -104,6 +104,24 @@ describe('the inclination flag', () => {
         else expect(body, `${r.norad} ${name}`).toContain(want);
       }
     }
+  });
+  it('sits in "The verdict", as its own paragraph straight after the verdict sentence, and not in the orbit section (page, print and text)', () => {
+    for (const r of flagged) {
+      const html = ledgerPageHtml(real, r.norad, new Map());
+      const section = (id: string): string => html.slice(html.indexOf(`id="ledger-${id}"`), html.indexOf('</section>', html.indexOf(`id="ledger-${id}"`)));
+      const verdict = section('verdict');
+      const paras = [...verdict.matchAll(/<p>([^<]*)<\/p>/g)].map((m) => m[1]!.replace(/&amp;/g, '&').replace(/&#39;/g, "'"));
+      expect(paras, String(r.norad)).toHaveLength(2);
+      expect(paras[0]).toBe(verdictSentence(r, real.config));
+      expect(paras[1]).toBe(inclinedNote(r));
+      expect(section('orbit'), String(r.norad)).not.toContain('Inclined orbit');
+      const t = ledgerText(r, real).split('\n\n');
+      const block = t.find((b) => b.startsWith('The verdict'))!.split('\n');
+      expect(block[block.length - 1]).toBe(inclinedNote(r));
+      expect(block[block.length - 2]).toBe(verdictSentence(r, real.config));
+      expect(t.find((b) => b.startsWith('Orbit'))!, String(r.norad)).not.toContain('Inclined orbit');
+    }
+    expect(ledgerPageHtml(real, 8746, new Map()).match(/Inclined orbit/g)).toHaveLength(1);
   });
   it('shows on the parish lists, the CSV and the JSON, and in the MCP parish and list replies', () => {
     const owners = new Set(flagged.map((r) => r.owner).filter((o): o is string => o !== null));

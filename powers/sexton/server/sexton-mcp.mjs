@@ -22287,8 +22287,6 @@ function orbitNotes(r, config) {
 	if (off === "above") notes.push(LEDGER.offScaleAbove(SCALE.maxKm));
 	else if (off === "below") notes.push(LEDGER.offScaleBelow(SCALE.minKm));
 	else if (r.pKm > SCALE.linearMaxKm) notes.push(LEDGER.highGround(SCALE.linearMaxKm));
-	const tilt = inclinedNote(r);
-	if (tilt !== null) notes.push(tilt);
 	return notes;
 }
 /** The three margins as sentences: "136.6 km below 247 km", and so on. */
@@ -22308,7 +22306,11 @@ function ledgerText(r, reg, caseFile) {
 	const block = (title, lines) => `${title}\n${lines.join("\n")}`;
 	const parts = [
 		`${LEDGER.printTitle}: NORAD ${r.norad}`,
-		block(H.verdict, [verdictCopy(v.verdict, config).pair, verdictSentence(r, config)]),
+		block(H.verdict, [
+			verdictCopy(v.verdict, config).pair,
+			verdictSentence(r, config),
+			...inclinedNote(r) === null ? [] : [inclinedNote(r)]
+		]),
 		block(H.identity, [
 			`${F.name}: ${r.name}`,
 			`${F.norad}: ${r.norad}`,

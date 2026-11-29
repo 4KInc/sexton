@@ -4,7 +4,7 @@
 import { noStoneHtml } from '../messages.ts';
 import { EXTERNAL, perigeeAside } from '../external.ts';
 import type { SatRecord } from '../../engine/types.ts';
-import { CARD, dataAge, LEDGER, assumptionsLine, CHURCHYARD_INTRO, METHOD_SECTIONS, NOTES, snapshotLabel, verdictCopy } from '../copy.ts';
+import { CARD, dataAge, inclinedNote, LEDGER, assumptionsLine, CHURCHYARD_INTRO, METHOD_SECTIONS, NOTES, snapshotLabel, verdictCopy } from '../copy.ts';
 import { formatE, formatP, formatSigned } from '../format.ts';
 import type { CaseFile } from '../case-file.ts';
 import { CASES } from '../content.ts';
@@ -61,7 +61,9 @@ export function ledgerHtml(r: Retired, reg: UiRegister, cases: ReadonlyMap<numbe
     `<dl class="ledger-data">${row(F.name, r.name)}${row(F.norad, String(r.norad))}${row(F.designator, r.intlDes ?? LEDGER.notGiven)}${row(F.owner, r.owner ?? LEDGER.notGiven)}${operatorRow(r)}${row(F.launch, r.launchDate ?? LEDGER.unknown)}</dl>${era}${fine}`,
   );
   // The header card's badge carries the churchyard word and its meaning once, so this section holds the sentence only.
-  const verdict = section('verdict', H.verdict, paras([verdictSentence(r, config)]));
+  // The inclination line follows the verdict sentence, so the caveat sits next to the claim it qualifies.
+  const tilt = inclinedNote(r);
+  const verdict = section('verdict', H.verdict, paras([verdictSentence(r, config), ...(tilt === null ? [] : [tilt])]));
   const maths = section(
     'maths',
     H.maths,

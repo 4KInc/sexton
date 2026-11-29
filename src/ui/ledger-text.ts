@@ -81,8 +81,6 @@ export function orbitNotes(r: Retired, config: Config): string[] {
   if (off === 'above') notes.push(LEDGER.offScaleAbove(SCALE.maxKm));
   else if (off === 'below') notes.push(LEDGER.offScaleBelow(SCALE.minKm));
   else if (r.pKm > SCALE.linearMaxKm) notes.push(LEDGER.highGround(SCALE.linearMaxKm));
-  const tilt = inclinedNote(r);
-  if (tilt !== null) notes.push(tilt);
   return notes;
 }
 
@@ -105,7 +103,7 @@ export function ledgerText(r: Retired, reg: UiRegister, caseFile?: CaseFile): st
   const block = (title: string, lines: readonly string[]): string => `${title}\n${lines.join('\n')}`;
   const parts: string[] = [
     `${LEDGER.printTitle}: NORAD ${r.norad}`,
-    block(H.verdict, [verdictCopy(v.verdict, config).pair, verdictSentence(r, config)]),
+    block(H.verdict, [verdictCopy(v.verdict, config).pair, verdictSentence(r, config), ...(inclinedNote(r) === null ? [] : [inclinedNote(r)!])]),
     block(H.identity, [
       `${F.name}: ${r.name}`,
       `${F.norad}: ${r.norad}`,
