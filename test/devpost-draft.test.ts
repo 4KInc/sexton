@@ -9,6 +9,7 @@ import { OUT_DIR, OUT_FILE, main as writePlain, plainDevpost } from '../scripts/
 import { findHits } from '../scripts/check-language.ts';
 import { postRuleSummary } from '../src/engine/headline.ts';
 import type { Register } from '../src/engine/types.ts';
+import { formatCount } from '../src/ui/format.ts';
 import { PAGE_HEADINGS, SITE, TOUR } from '../src/ui/copy.ts';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = (p: string): string => readFileSync(join(ROOT, p), 'utf8');
@@ -28,7 +29,7 @@ describe('docs/devpost-draft.md', () => {
     expect(draft).toContain('27 of 45');
     expect(methodology).toContain('27 of 45 retired payloads launched after 2007 are buried (60.0%)');
     expect(draft).toContain('53.3% to 64.4%');
-    expect(draft).toContain(`CelesTrak snapshot of 22 Nov 2026`);
+    expect(draft).toContain('CelesTrak snapshot, 22 Nov 2026');
     expect(register.snapshot.set).toBe('2026-11-22');
   });
   it('quotes FCC DA 23-888 paragraph 1 exactly as the methodology does', () => {
@@ -78,14 +79,48 @@ describe('the draft follows the Devpost form', () => {
     expect(draft).toContain('"Mind the road." and "These I keep lit."');
   });
 });
+describe('the draft after the final review', () => {
+  const section = (name: string): string => new RegExp(`## ${name}\\n([\\s\\S]*?)(?=\\n## |$)`).exec(draft)?.[1] ?? '';
+  it('puts the TODO for the author\'s own words at the top of Inspiration, above the facts', () => {
+    const inspiration = section('Inspiration');
+    expect(inspiration.startsWith('TODO(owner): two or three sentences in your own words on why you built it')).toBe(true);
+    expect(inspiration.indexOf('TODO(owner)')).toBeLessThan(inspiration.indexOf('GEO is'));
+  });
+  it('leads Accomplishments with what was built, with counts from the register and the stamped marks', () => {
+    const a = section('Accomplishments');
+    const c = register.census;
+    expect(a.split('\n').find((l) => l.startsWith('- '))).toContain(`${formatCount(c.population.total)} objects near GEO`);
+    expect(a).toContain(`${formatCount(c.retired.total)} retired payloads`);
+    expect(a).toMatch(/<!-- count:tests -->\d+<!-- \/count --> tests in <!-- count:files -->\d+<!-- \/count --> files/);
+    expect(a).toContain('docs/mutation-report.md');
+    expect(read('docs/mutation-report.md')).toContain('src/engine/');
+    expect(a).toContain('opened sources only');
+    expect(a).toMatch(/MCP server and a Kiro power/);
+    expect(a).not.toMatch(/27 of 45|ESA/);
+  });
+  it('holds the validation in Challenges with the Issue 10 range and why the populations differ', () => {
+    const ch = section('Challenges we ran into');
+    expect(ch).toContain('27 of 45');
+    expect(ch).toContain('53.3% to 64.4%');
+    expect(ch).toContain("ESA's range is 70% to 90%");
+    expect(ch).toContain('Sexton counts payloads launched after 2007 that are still visible near GEO; ESA counts payloads that reached end of life in the decade');
+    expect(ch).toContain('A spot check, not a calibration');
+    expect(draft).not.toMatch(/below ESA's 70% to 95%/);
+  });
+  it('leaves the Roberts sentence out of the draft only', () => {
+    expect(draft).not.toMatch(/Roberts/);
+    expect(read('README.md')).toContain('Roberts');
+    expect(methodology).toContain('Roberts');
+  });
+});
 describe('npm run devpost:plain', () => {
   it('resolves every count mark to its plain number and keeps the Markdown', () => {
     const plain = plainDevpost(draft);
     expect(plain).not.toMatch(/<!--|-->/);
     expect(plain).toContain('## What it does');
-    expect(plain).toContain('[docs/kiro-usage.md](https://github.com/4KInc/sexton/blob/main/docs/kiro-usage.md)');
+    expect(plain).toContain('[report](https://github.com/4KInc/sexton/blob/main/docs/mutation-report.md)');
     const m = staticCounts();
-    expect(plain).toContain(`A spec of ${m.tasks} tasks, five steering files and four hooks.`);
+    expect(plain).toContain(`A spec of ${m.tasks} tasks, five steering files and four hooks;`);
     expect([...draft.matchAll(MARK)].length).toBeGreaterThan(0);
   });
   it('writes dist-docs/devpost.txt', () => {
