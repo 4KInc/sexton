@@ -24,6 +24,7 @@ A Victorian churchyard at night, seen through a modern instrument. Cinematic and
 ## Type
 
 - Display: IM Fell English (headings, headstone names). Body: IBM Plex Sans. Readings and labels: IBM Plex Mono with tabular figures for every number, unit, date and NORAD id. All self-hosted, OFL, recorded in THIRD_PARTY.md.
+- Exception: on the static no-JS page, census counts use Plex Sans with tabular figures, to avoid the comma gap in Plex Mono.
 
 ## Every spooky element carries data
 
