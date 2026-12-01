@@ -1,14 +1,15 @@
 # Sexton
+
+**A public register of retired geostationary satellites, drawn as a churchyard: one stone per satellite, showing whether it was raised into the graveyard orbit.**
+
+**Live site:** https://4kinc.github.io/sexton/
+
 ## Who uses it and for what
 - **Journalist:** which retired satellites of one operator are still in or near the zone? Start at [the parish page](https://4kinc.github.io/sexton/#/parish).
 - **Regulator or licensing staff:** one satellite's orbit against the IADC threshold, with assumptions and data age. Example: [the ledger for NORAD 27378](https://4kinc.github.io/sexton/#/sat/27378).
 - **Researcher:** get the data. Use the CSV export on [the table page](https://4kinc.github.io/sexton/#/table), [data/register.json](https://4kinc.github.io/sexton/register.json), or [the MCP server](#use-it-from-an-ai-assistant).
 
-**A public register of retired geostationary satellites, drawn as a churchyard: one stone per satellite, showing whether it was raised into the graveyard orbit.**
-
 For debris researchers, journalists, regulators and anyone curious. 36 of the 131 retired payloads launched since the 2002 FCC rule are still in or near the protected zone around GEO, below the IADC disposal threshold under the stated assumptions.
-
-**Live site:** https://4kinc.github.io/sexton/
 
 GEO is the circular orbit about 35,786 km above the equator, where a satellite stays over one spot. When a satellite there retires, it should be raised into a disposal orbit above the belt. Nobody publishes a plain register of which retired satellites were raised. Sexton is that register, built only from public CelesTrak data. Each satellite gets one of six verdicts, with its assumptions and the age of its data beside it. The register only sees objects still near GEO.
 
