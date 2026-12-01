@@ -35,7 +35,8 @@ Covers the three polish rounds for Kiroween 2026 (Costume Contest). Nothing the 
 - **Browser checks (`e2e.yml`) run ids:**
   - 46556792215: success, on ae14016 (the static page).
   - 46580263819: success, on dc4ebbf (after the site copy change).
-  - Final run on the last commit of round 3: see the end of this file.
+  - 46588336768: success, on 1008d19 (the round 3 report commit). The commit after it only adds this line, so no site file differs from the one that was checked.
+  - The Pages deploy of 1008d19 (run 46588336547) succeeded.
 
 ## Open `TODO(owner)`
 - `docs/kiro-usage.md`, property tests: the table lists 47 `fc.assert` calls and was written on 2026-11-24, while the stamped count is 69. The table is out of date or incomplete.
