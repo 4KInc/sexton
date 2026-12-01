@@ -439,8 +439,8 @@ export function heroHtml(reg: UiRegister): string {
   return (
     `<div class="hero"><p class="kicker">${esc(HERO.kicker)}</p>` +
     `<p class="headline"><a class="headline-link" href="#/census">` +
-    `<span class="headline-figure">${esc(HERO.headlineFigure(s.inOrNearZone, s.postRule))}</span> ` +
-    `<span class="headline-label">${esc(HERO.headlineLabel)}</span></a></p>` +
+    `<span class="headline-figure">${esc(HERO.headlineFigure(s.inOrNearZone, s.postRule))}</span>` +
+    `<span class="headline-label">${HERO.headlineLabelPhrases.map((p) => `<span class="headline-phrase">${esc(p)}</span>`).join(' ')}</span></a></p>` +
     `<p class="headline-sub">${esc(HERO.headlineSub)}</p>${fine}</div>`
   );
 }

@@ -21,7 +21,7 @@ Each retired payload gets one of six verdicts, with its assumptions and data age
 - **Researchers:** the CSV export, `data/register.json` and the MCP server.
 
 ## How we built it (with Kiro)
-A spec of <!-- count:tasks -->40<!-- /count --> tasks, <!-- count:steering:word -->five<!-- /count --> steering files and <!-- count:hooks:word -->four<!-- /count --> hooks. A script enforces `language.md` on every test run. The custom agent `orbital-coroner` writes case files from opened sources only. An MCP server with <!-- count:tools:word -->five<!-- /count --> tools and a Kiro power carry the register into chat. Kiro CLI ran headless in CI. <!-- count:tests -->1211<!-- /count --> tests run in <!-- count:files -->59<!-- /count --> files. More: [docs/kiro-usage.md](https://github.com/4KInc/sexton/blob/main/docs/kiro-usage.md).
+A spec of <!-- count:tasks -->40<!-- /count --> tasks, <!-- count:steering:word -->five<!-- /count --> steering files and <!-- count:hooks:word -->four<!-- /count --> hooks. A script enforces `language.md` on every test run. The custom agent `orbital-coroner` writes case files from opened sources only. An MCP server with <!-- count:tools:word -->five<!-- /count --> tools and a Kiro power carry the register into chat. Kiro CLI ran headless in CI. <!-- count:tests -->1212<!-- /count --> tests run in <!-- count:files -->59<!-- /count --> files. More: [docs/kiro-usage.md](https://github.com/4KInc/sexton/blob/main/docs/kiro-usage.md).
 
 ## Challenges we ran into
 - Hooks fire, but their output is not returned to the agent.

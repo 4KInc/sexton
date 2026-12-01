@@ -40,17 +40,22 @@
   display: block;
   text-decoration: none;
 }
-.headline-link:hover .headline-label {
+.headline-link:hover .headline-phrase {
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
+/* Two deliberate lines: the figure, then the sentence. Each phrase of the sentence stays whole, so a narrow screen breaks between phrases. */
 .headline-figure {
+  display: block;
   color: var(--bone);
   font-family: var(--font-mono);
   font-size: var(--fs-44);
   font-weight: 500;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
+}
+.headline-phrase {
+  display: inline-block;
 }
 .headline-sub {
   margin: 2px 0 0;
@@ -61,7 +66,8 @@
   line-height: 1.4;
 }
 .headline-label {
-  display: inline;
+  display: block;
+  margin-top: 2px;
   color: var(--bone-soft);
   font-family: var(--font-display);
   font-size: var(--fs-20);

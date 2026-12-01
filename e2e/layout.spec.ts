@@ -37,3 +37,30 @@ for (const route of ROUTES) {
     });
   }
 }
+
+// The headline is two deliberate lines: the figure, then the sentence. A phrase of the sentence never breaks in the middle.
+for (const width of [1440, 1280, 1024, 390]) {
+  test(`the headline is two lines and breaks only between phrases at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+    await open(page, '#/');
+    const box = await page.evaluate(() => {
+      const figure = document.querySelector('.headline-figure')!.getBoundingClientRect();
+      const label = document.querySelector('.headline-label')!.getBoundingClientRect();
+      const phrases = [...document.querySelectorAll('.headline-phrase')].map((p) => {
+        const r = p.getBoundingClientRect();
+        return { height: r.height, lineHeight: parseFloat(getComputedStyle(p).lineHeight), text: p.textContent };
+      });
+      return { figureBottom: figure.bottom, labelTop: label.top, phrases };
+    });
+    expect(box.labelTop, 'the sentence sits under the figure').toBeGreaterThanOrEqual(box.figureBottom - 1);
+    expect(box.phrases).toHaveLength(3);
+    for (const p of box.phrases) expect(p.height, `"${p.text}" breaks inside the phrase`).toBeLessThan(p.lineHeight * 1.6);
+  });
+}
+test('the opening still counts the headline up to the final figure', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page, '#/?demo=1', { keepIntro: true });
+  const figure = page.locator('.headline-figure');
+  await expect(figure).toHaveText('36 of 131', { timeout: 20_000 });
+  await expect(figure).not.toHaveAttribute('aria-hidden', 'true');
+});

@@ -27,6 +27,17 @@ describe('the churchyard headline', () => {
     expect(HERO.headlineSub).toContain('Each stone is one retired satellite');
     expect(findHits(HERO.headlineSub, 'headlineSub')).toEqual([]);
   });
+  it('sets the figure on one line and the sentence on the next, in three phrases that join to the sentence', () => {
+    const html = heroHtml(real);
+    expect(HERO.headlineLabelPhrases.join(' ')).toBe(HERO.headlineLabel);
+    expect(HERO.headlineLabelPhrases).toHaveLength(3);
+    for (const p of HERO.headlineLabelPhrases) expect(html).toContain(`<span class="headline-phrase">${p}</span>`);
+    expect(html.indexOf('headline-figure')).toBeLessThan(html.indexOf('headline-label'));
+    const css = readFileSync(join(ROOT, 'src/ui/styles/churchyard.css'), 'utf8');
+    expect(/\.headline-figure\s*\{[^}]*display:\s*block/.test(css)).toBe(true);
+    expect(/\.headline-label\s*\{[^}]*display:\s*block/.test(css)).toBe(true);
+    expect(/\.headline-phrase\s*\{[^}]*display:\s*inline-block/.test(css)).toBe(true);
+  });
   it('the readings strip is the snapshot alone, with the data age, the assumptions, the blind spot and the voluntary note one click away in Limits', () => {
     const html = heroHtml(real);
     // The one visible line: the strip's first <li>, before the (closed) Limits panel's own markup, which
