@@ -93,3 +93,42 @@ export function stamp(text: string, counts: Counts): string {
     return `<!-- count:${key}${style === undefined ? '' : `:${style}`} -->${format(value, style)}<!-- /count -->`;
   });
 }
+
+export const PROPS_FILE = 'docs/kiro-usage.md';
+const PROPS_START = '<!-- props:start -->';
+const PROPS_END = '<!-- props:end -->';
+const TITLE = /^\s*(?:it|test)(?:\.\w+(?:\([^)]*\))?)?\(\s*(['"`])(.*?)\1/;
+/** For each test file with fc.assert calls: the calls grouped by the title of the test that holds them. */
+export function propertyCalls(root: string = ROOT): { file: string; total: number; byTitle: [string, number][] }[] {
+  const out: { file: string; total: number; byTitle: [string, number][] }[] = [];
+  for (const f of testFiles(root)) {
+    const titles = new Map<string, number>();
+    let title = '(no test title found)';
+    let total = 0;
+    for (const line of readFileSync(join(root, 'test', f), 'utf8').split('\n')) {
+      const t = TITLE.exec(line);
+      if (t !== null) title = t[2]!;
+      if (/\bfc\.assert\(/.test(line)) {
+        titles.set(title, (titles.get(title) ?? 0) + 1);
+        total += 1;
+      }
+    }
+    if (total > 0) out.push({ file: `test/${f}`, total, byTitle: [...titles] });
+  }
+  return out;
+}
+/** The generated table of every property test, by file, from the test code itself. */
+export function propertyTable(root: string = ROOT): string {
+  const rows = propertyCalls(root).map((r) => {
+    const names = r.byTitle.map(([t, n]) => `${t.replace(/\|/g, '\\|')}${n > 1 ? ` (${n} calls)` : ''}`).join('; ');
+    return `| \`${r.file}\` (${r.total}) | ${names} |`;
+  });
+  return ['| Test file (calls) | Test names that hold the calls |', '| --- | --- |', ...rows].join('\n');
+}
+/** The text with the block between the props markers replaced by the generated table. */
+export function stampProps(text: string, table: string): string {
+  const a = text.indexOf(PROPS_START);
+  const b = text.indexOf(PROPS_END);
+  if (a < 0 || b < a) throw new Error(`${PROPS_FILE} lacks the ${PROPS_START} and ${PROPS_END} markers`);
+  return `${text.slice(0, a + PROPS_START.length)}\n${table}\n${text.slice(b)}`;
+}

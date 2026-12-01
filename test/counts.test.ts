@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ROOT, STAMPED_FILES, format, measureTests, staticCounts, statedCounts } from '../scripts/counts.ts';
+import { PROPS_FILE, ROOT, STAMPED_FILES, format, measureTests, propertyCalls, propertyTable, stampProps, staticCounts, statedCounts } from '../scripts/counts.ts';
 import type { CountKey } from '../scripts/counts.ts';
 import { TOOL_NAMES } from '../scripts/mcp/server.ts';
 const counting = process.env['SEXTON_COUNTING'] === '1';
@@ -21,6 +21,19 @@ describe('stated counts', () => {
       const want = format(measured[s.key as Exclude<CountKey, 'tests'>], s.style);
       expect(s.text, `${s.file}: count:${s.key} says "${s.text}", the repository has ${want}. ${fix}`).toBe(want);
     }
+  });
+  it('the property table in docs/kiro-usage.md is the one generated from the test code, and it covers every fc.assert call', () => {
+    const calls = propertyCalls();
+    expect(calls.reduce((n, c) => n + c.total, 0)).toBe(measured.props);
+    expect(calls.length).toBe(measured.propFiles);
+    expect(JSON.stringify(calls)).not.toContain('(no test title found)');
+    const doc = readFileSync(join(ROOT, PROPS_FILE), 'utf8');
+    expect(stampProps(doc, propertyTable()), `the property table is stale. ${fix}`).toBe(doc);
+    expect(doc).not.toContain('TODO(owner)');
+  });
+  it('stampProps replaces only the block between its markers, and refuses a file without them', () => {
+    expect(stampProps('a\n<!-- props:start -->\nold\n<!-- props:end -->\nb', 'NEW')).toBe('a\n<!-- props:start -->\nNEW\n<!-- props:end -->\nb');
+    expect(() => stampProps('no markers', 'NEW')).toThrow(/markers/);
   });
   it('the MCP tool count agrees across the server, the Kiro config and the power', () => {
     expect(TOOL_NAMES.length).toBe(measured.tools);

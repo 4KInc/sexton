@@ -56,21 +56,34 @@ The suite uses fast-check. `fc.assert` appears <!-- count:props -->69<!-- /count
 | Input order does not change the result | `test/merge.test.ts`: "property: shuffling every input array gives deep-equal output". `test/engine.test.ts`: "property: shuffling the data lines of each file gives the same records". `test/invariants.test.ts`: the same for SATCAT and GP rows, comparing records and census. `test/headline.test.ts`: the post-rule summary. |
 | Mean motion to semi-major axis round-trips | `test/invariants.test.ts`: "property: a → mean motion (rev/day) → a, to 1e-9 relative". It was missing before polish step 5. |
 
-TODO(owner): verify. The table below lists 47 `fc.assert` calls and was written on 2026-11-24. The count above is 69, so the table is out of date or incomplete:
+Every `fc.assert` call, by test file, generated from the test code by `npm run stamp-counts` (a test fails when this table is stale):
 
-| Test file | What the property says |
+<!-- props:start -->
+| Test file (calls) | Test names that hold the calls |
 | --- | --- |
-| `test/classify.test.ts` (6) | Threshold never decreases as C_R·A/m grows; verdict never worsens as perigee rises (two eccentricity ranges); fallen exactly when apogee < −200 km; never buried when e > 0.003; borderline exactly when within 25 km of an edge. |
-| `test/orbit.test.ts` (2) | Perigee ≤ apogee for any mean motion and e; perigee ≤ apogee and e in [0, 1) for any SATCAT altitudes. |
-| `test/merge.test.ts` (3) | SATCAT status is never overridden unless it is "unknown payload"; a GP row always wins over SATCAT for the same NORAD id; shuffling every input gives equal output. |
-| `test/engine.test.ts` (6) | Every grouping sums to its population; retired total equals the retired count by type; no input of arbitrary strings or valid headers with arbitrary rows throws; any snapshot date is accepted; shuffling file lines gives the same records. |
-| `test/parsers.test.ts` (7) | The SATCAT, GP, GPZ-table and CSV parsers return their rejection list for any text, with and without a valid header, and never throw. |
-| `test/state.test.ts` (7) | State, hash and router round-trip; bad values never throw; a filter never adds objects; the chart is the table minus rows the chart does not draw; views agree when filters come back from an address; every sort key gives a permutation. |
-| `test/ui.test.ts` (8) | The router never throws on any address; a shown value is on the same side of every band edge as the true value; stone height falls as perigee rises; sway grows with eccentricity; no two stones share a position; keyboard moves land on a stone. |
-| `test/census-page.test.ts` (1) | Every share text starts "n of N" with n ≤ N. |
-| `test/headline.test.ts` (2) | The post-rule parts add up and ignore record order; lower ≤ central ≤ upper ≤ n for the validation band. |
-| `test/invariants.test.ts` (4) | Round-trip, input order and the JSON and CSV checks above. |
-| `test/churchyard-polish.test.ts` (1) | Every tooltip carries the NORAD id and "±25 km" and escapes the name. |
+| `test/causes.test.ts` (2) | property: never throws and only returns one of the five names; property: the counts add up to the group size, whatever the case files say |
+| `test/census-page.test.ts` (1) | property: the text starts "n of N" for every n <= N |
+| `test/churchyard-polish.test.ts` (1) | property: every stone has a tooltip with its id and ±25 km, and escapes its name |
+| `test/classify.test.ts` (7) | property: never decreases as x grows; monotone for e ≤ 0.003 with q ≥ −200: raising p never worsens the verdict; monotone for e > 0.003 with q ≥ −200: raising p never worsens the verdict; fallen exactly when q < −200; never buried when e > 0.003; property: random orbits reach all six verdicts; property: set exactly when \|p − edge\| ≤ 25 for an edge (quarter-km grid, so the arithmetic is exact) |
+| `test/csv.test.ts` (1) | property: any fields survive a write and a read |
+| `test/design-system.test.ts` (1) | moves one step at a time, and ends at either end (property) |
+| `test/engine.test.ts` (6) | property: every grouping sums to its population size; retired.total equals the retired payload count in byType; property: arbitrary strings in every input; property: valid headers followed by arbitrary rows; property: an arbitrary snapshot date; property: shuffling the data lines of each file gives the same records |
+| `test/headline.test.ts` (2) | property: the parts add up, and the order of the records does not matter; property: lower ≤ central ≤ upper ≤ n for any records |
+| `test/inclination.test.ts` (2) | is set above 15° and not at 15°, from one config number; the share beyond the band is 0 at or below 15°, rises with i, stays below 1, and is 1 − 1/6 at 90° |
+| `test/intro.test.ts` (1) | property: a skip at any moment goes straight to all lit and ends exactly once |
+| `test/invariants.test.ts` (4) | property: a → mean motion (rev/day) → a, to 1e-9 relative; property: shuffling the SATCAT rows and the GP rows gives the same records and census; property: a record gives the same classification after a JSON round trip; property: a GP CSV row classifies like the same mean motion and eccentricity given directly |
+| `test/merge.test.ts` (3) | property: SATCAT status is never overridden when it is not "unknown payload"; property: a GP row always wins over a SATCAT row for the same NORAD id; property: shuffling every input array gives deep-equal output |
+| `test/operators.test.ts` (2) | property: removing the source, the quote or the date from any entry is caught; so is a duplicate; property: an entry for a NORAD id outside the post-rule retired payloads is caught |
+| `test/orbit.test.ts` (2) | property: perigee ≤ apogee; property: perigee ≤ apogee and e in [0, 1) |
+| `test/paging.test.ts` (2) | property: the pages cover every row once, in order; property: state -> hash -> router -> state keeps the page, the size, the filters and the sort |
+| `test/parish-page.test.ts` (1) | property: any name round-trips, including slashes, question marks, hashes, percent signs and spaces |
+| `test/parish.test.ts` (4) | property: sourced never exceeds the post-rule retired payloads, and no other record has an operator field; the verdicts, the era split and the orbit-source split each add up to the total, for any subset of the register; does not depend on the order of the records; lists the rows by NORAD id |
+| `test/parsers.test.ts` (7) | SATCAT, with and without a valid header (2 calls); GP, with and without a valid header (2 calls); GPZ table, with and without a valid head (2 calls); csv |
+| `test/selection.test.ts` (2) | Enter selects, and Enter on the selected stone opens its ledger; placeLabels tries right, left, above, below, then a leader, and never overlaps (property) |
+| `test/state.test.ts` (8) | property: state -> hash -> router -> state gives the same state, for either view; bad values are ignored and never throw (2 calls); the Filters badge equals the number of removable pills, for any filters; property: a filter never adds objects, and the order is the register order; property: for any filters, the chart is the table minus the rows the chart does not draw; property: the views agree when the filters come back from an address; property: every key gives a permutation of the same objects, and the same sort twice gives the same order |
+| `test/threshold.test.ts` (2) | puts the three edges in order, inside the bar, whatever p is; p moves right as it grows, and is flagged off the bar only when it is beyond the ends |
+| `test/ui.test.ts` (8) | property: never throws (2 calls); property: the shown value is on the same side of every edge as the true value; property: y falls as p rises, over the whole range and beyond it where it is flat (2 calls); property: sway angle grows with e; property: no two stones stand at the same position, even when p is identical; property: every move lands on a stone, and Home then End reach the ends |
+<!-- props:end -->
 
 Did a property test ever find a real bug? None is recorded in `docs/kiro-journal.md` or in the git history. No counterexample is written up, and none was found while this page was written. The journal does record seven deliberate breaks of the merge rule that the merge tests each caught (Task 20); those were injected, not found.
 
