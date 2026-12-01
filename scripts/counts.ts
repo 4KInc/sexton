@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 /** Files that carry stamped counts, relative to the root. */
-export const STAMPED_FILES = ['README.md', 'docs/kiro-usage.md', 'docs/devpost-facts.md', 'docs/devpost-draft.md', 'docs/video-shot-list.md'];
+export const STAMPED_FILES = ['README.md', 'docs/kiro-usage.md', 'docs/devpost-draft.md', 'docs/video-shot-list.md'];
 export type CountKey = 'tests' | 'files' | 'props' | 'propFiles' | 'tools' | 'hooks' | 'hookFiles' | 'steering' | 'specFiles' | 'tasks' | 'tasksDone';
 export type Counts = Record<CountKey, number>;
 export type StaticCounts = Omit<Counts, 'tests'>;
