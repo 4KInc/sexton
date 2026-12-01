@@ -1,4 +1,8 @@
 # Sexton
+## Who uses it and for what
+- **Journalist:** which retired satellites of one operator are still in or near the zone? Start at [the parish page](https://4kinc.github.io/sexton/#/parish).
+- **Regulator or licensing staff:** one satellite's orbit against the IADC threshold, with assumptions and data age. Example: [the ledger for NORAD 27378](https://4kinc.github.io/sexton/#/sat/27378).
+- **Researcher:** get the data. Use the CSV export on [the table page](https://4kinc.github.io/sexton/#/table), [data/register.json](https://4kinc.github.io/sexton/register.json), or [the MCP server](#use-it-from-an-ai-assistant).
 
 **A public register of retired geostationary satellites, drawn as a churchyard: one stone per satellite, showing whether it was raised into the graveyard orbit.**
 
@@ -31,7 +35,7 @@ The IADC guidelines are voluntary. The FCC rule (47 CFR § 25.283) applies only 
 - [AG Grid Community](https://www.ag-grid.com/) 36.3.0 (MIT) for the desktop table. It loads only when `#/table` opens wider than 600 px. Phones, print and a failed load get the plain HTML table.
 - [marked](https://marked.js.org/) (MIT) renders the method page and the case files.
 - Fonts: IM FELL English, IBM Plex Sans and IBM Plex Mono, self-hosted, SIL Open Font License 1.1.
-- Tests: Vitest and fast-check. `npm test` runs <!-- count:tests -->1193<!-- /count --> tests in <!-- count:files -->58<!-- /count --> files, then the language check.
+- Tests: Vitest and fast-check. `npm test` runs <!-- count:tests -->1194<!-- /count --> tests in <!-- count:files -->58<!-- /count --> files, then the language check.
 
 Every package and its licence is in [THIRD_PARTY.md](THIRD_PARTY.md).
 

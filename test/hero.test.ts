@@ -4,6 +4,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { disposalRate, postRuleSummary } from '../src/engine/headline.ts';
+import { findHits } from '../scripts/check-language.ts';
+import { HERO } from '../src/ui/copy.ts';
 import type { UiRegister } from '../src/ui/register.ts';
 import { heroHtml } from '../src/ui/views/churchyard.ts';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -18,6 +20,12 @@ describe('the churchyard headline', () => {
     expect(html).toContain('Below the IADC disposal threshold, under the stated assumptions.');
     expect(html).toContain('GEO is the 35,786 km belt; perigee is an orbit&#39;s lowest point.');
     expect(html.split('35,786').length - 1, 'GEO is explained once on the churchyard').toBe(1);
+  });
+  it('says on the first screen what a stone is and which stones the headline counts', () => {
+    const html = heroHtml(real);
+    expect(html).toContain('Each stone is one retired satellite; the amber ones are the ones counted above.');
+    expect(HERO.headlineSub).toContain('Each stone is one retired satellite');
+    expect(findHits(HERO.headlineSub, 'headlineSub')).toEqual([]);
   });
   it('the readings strip is the snapshot alone, with the data age, the assumptions, the blind spot and the voluntary note one click away in Limits', () => {
     const html = heroHtml(real);

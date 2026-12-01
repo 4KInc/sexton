@@ -106,7 +106,7 @@ export const HERO = {
     'retired payloads launched on or after the FCC rule date are still in or near the protected zone.',
   /** The headline's second line. It is the one place GEO and perigee are explained on the churchyard. */
   headlineSub:
-    "Below the IADC disposal threshold, under the stated assumptions. GEO is the 35,786 km belt; perigee is an orbit's lowest point.",
+    "Below the IADC disposal threshold, under the stated assumptions. GEO is the 35,786 km belt; perigee is an orbit's lowest point. Each stone is one retired satellite; the amber ones are the ones counted above.",
   /** The one-line fine print under the tiles. The full text is behind "Limits". */
   fine: (snapshot: string, config: Config): string[] => [
     snapshot,
