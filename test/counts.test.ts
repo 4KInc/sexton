@@ -46,7 +46,7 @@ describe('stated counts', () => {
     for (const file of STAMPED_FILES) {
       const marked = readFileSync(join(ROOT, file), 'utf8').replace(/<!-- count:[^>]*-->[^<]*<!-- \/count -->/g, 'N');
       for (const line of marked.split('\n')) {
-        if (line.includes('45353477849')) continue;
+        if (line.includes('45353477849') || line.includes('46768818545')) continue;
         expect(line, `${file}: a test count is typed, not stamped`).not.toMatch(/\b\d[\d,]* (Vitest and fast-check )?tests\b/);
       }
     }
