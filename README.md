@@ -21,13 +21,17 @@ Of the 36, 10 failed in orbit or broke up before they could be moved. 1 was rais
 <!-- causes:end -->
 The IADC guidelines are voluntary. The FCC rule (47 CFR § 25.283) applies only to satellites the FCC authorizes. The register only sees objects still near GEO.
 
+## How far to trust this
+**Against ESA.** From the Validation section of [docs/methodology.md](docs/methodology.md): 27 of 45 retired payloads launched after 2007 are buried (60.0%). The band for the ±25 km mean-element uncertainty runs from 53.3% to 64.4%. That is below ESA's 70% to 95% (Annual Space Environment Report, Issue 9.1, 2025). ESA's range covers the years of the last decade and is not one rate. The method was not tuned to match it.
+
+**One spot check, not a calibration.** EchoStar-7 (NORAD 27378): the register gives a perigee of 110.1 km and an apogee of 137.1 km above GEO. FCC order DA 23-888 records a disposal of EchoStar-7 at 122 km above GEO ([the order](https://docs.fcc.gov/public/attachments/DA-23-888A1.txt)). The order's figure lies between the register's perigee and apogee. Sexton has not reconciled the two sources and does not know the date of the order's measurement. The exact sentence and its paragraph number: TODO(owner): verify. The order's text could not be opened when this was written. EchoStar-7 was launched on 21 Feb 2002, before the 18 March 2002 rule date, so it is not one of the 36. A test pins the register's two values and checks that they stay consistent with 122 km (`test/spot-check.test.ts`). It is a consistency check on one satellite. It does not tune or confirm the method.
 ## Built with
 
 - Vite and TypeScript (strict), no UI framework. The churchyard is hand-built SVG. Static site on GitHub Pages: no backend, no accounts, no analytics.
 - [AG Grid Community](https://www.ag-grid.com/) 36.3.0 (MIT) for the desktop table. It loads only when `#/table` opens wider than 600 px. Phones, print and a failed load get the plain HTML table.
 - [marked](https://marked.js.org/) (MIT) renders the method page and the case files.
 - Fonts: IM FELL English, IBM Plex Sans and IBM Plex Mono, self-hosted, SIL Open Font License 1.1.
-- Tests: Vitest and fast-check. `npm test` runs <!-- count:tests -->1190<!-- /count --> tests in <!-- count:files -->57<!-- /count --> files, then the language check.
+- Tests: Vitest and fast-check. `npm test` runs <!-- count:tests -->1193<!-- /count --> tests in <!-- count:files -->58<!-- /count --> files, then the language check.
 
 Every package and its licence is in [THIRD_PARTY.md](THIRD_PARTY.md).
 

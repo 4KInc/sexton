@@ -121,7 +121,8 @@ describe('README.md headline states the numbers the engine gives', () => {
     expect(readme).toContain(`${s.predate} of ${s.retired} retired payloads predate any guideline`);
     // The ESA comparison moved to docs/methodology.md (R14.6). The README carries the cause line instead (test/causes.test.ts).
     expect(r.n).toBe(45);
-    expect(readme).not.toMatch(/\bESA\b/);
+    // Only the "How far to trust this" section may name ESA (test/causes.test.ts checks it).
+    expect(readme.replace(/## How far to trust this[\s\S]*?(?=\n## )/, '')).not.toMatch(/\bESA\b/);
     expect(readme).toContain('CelesTrak snapshot, 22 Nov 2026');
   });
 });

@@ -182,7 +182,13 @@ describe('the README cause line', () => {
     const none = { ...real, causes: { ...real.causes!, reportedUnquiet: 0 } };
     expect(renderCauseLine(none)).not.toContain('was raised by its operator');
   });
-  it('the README and the census page name no ESA range', () => {
-    expect(read('README.md')).not.toMatch(/\bESA\b|70% to 95%|70\D{1,3}95\s?%/);
+  it('the README names the ESA range only in its "How far to trust this" section, with the Validation numbers', () => {
+    const readme = read('README.md');
+    const start = readme.indexOf('## How far to trust this');
+    const end = readme.indexOf('\n## ', start + 1);
+    expect(start).toBeGreaterThan(-1);
+    const trust = readme.slice(start, end);
+    expect(readme.slice(0, start) + readme.slice(end)).not.toMatch(/\bESA\b|70% to 95%|70\D{1,3}95\s?%/);
+    for (const part of ['27 of 45', '60.0%', '53.3%', '64.4%', '70% to 95%', 'was not tuned']) expect(trust, part).toContain(part);
   });
 });
