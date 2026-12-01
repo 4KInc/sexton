@@ -27,13 +27,13 @@ The IADC guidelines are voluntary. The FCC rule (47 CFR § 25.283) applies only 
 - [AG Grid Community](https://www.ag-grid.com/) 36.3.0 (MIT) for the desktop table. It loads only when `#/table` opens wider than 600 px. Phones, print and a failed load get the plain HTML table.
 - [marked](https://marked.js.org/) (MIT) renders the method page and the case files.
 - Fonts: IM FELL English, IBM Plex Sans and IBM Plex Mono, self-hosted, SIL Open Font License 1.1.
-- Tests: Vitest and fast-check. `npm test` runs 1107 tests in 49 files, then the language check.
+- Tests: Vitest and fast-check. `npm test` runs <!-- count:tests -->1184<!-- /count --> tests in <!-- count:files -->56<!-- /count --> files, then the language check.
 
 Every package and its licence is in [THIRD_PARTY.md](THIRD_PARTY.md).
 
 ## Built with Kiro
 
-A spec of 25 tasks, five steering files, four hooks, a custom agent that writes the case files, an MCP server with four tools, and a Kiro CLI workflow in CI. One table maps each to its file: [docs/kiro-usage.md](docs/kiro-usage.md). Details are further down.
+A spec of <!-- count:tasks -->40<!-- /count --> tasks, <!-- count:steering:word -->five<!-- /count --> steering files, <!-- count:hooks:word -->four<!-- /count --> hooks, a custom agent that writes the case files, an MCP server with <!-- count:tools:word -->five<!-- /count --> tools, and a Kiro CLI workflow in CI. One table maps each to its file: [docs/kiro-usage.md](docs/kiro-usage.md). Details are further down.
 
 ## Census
 <!-- census:start -->
@@ -73,9 +73,9 @@ The IADC threshold is 235 km + 1000·C_R·A/m above GEO, which is 247 to 280 km 
 
 **Spec.** The work followed a written spec in [.kiro/specs/sexton-core/](.kiro/specs/sexton-core/): [requirements](.kiro/specs/sexton-core/requirements.md), a [design](.kiro/specs/sexton-core/design.md) and a numbered [task list](.kiro/specs/sexton-core/tasks.md). Each task was ticked only after `npm test` and `npm run build` passed. [docs/kiro-journal.md](docs/kiro-journal.md) has one dated line per task, including what did not work.
 
-**Steering.** Five steering files in [.kiro/steering/](.kiro/steering/) set the product, the tech stack, the design, the folder layout and the language rules. [language.md](.kiro/steering/language.md) bans judging words, requires assumptions and data age with every verdict, and forbids any retirement date. `scripts/check-language.ts` enforces it.
+**Steering.** <!-- count:steering:Word -->Five<!-- /count --> steering files in [.kiro/steering/](.kiro/steering/) set the product, the tech stack, the design, the folder layout and the language rules. [language.md](.kiro/steering/language.md) bans judging words, requires assumptions and data age with every verdict, and forbids any retirement date. `scripts/check-language.ts` enforces it.
 
-**Hooks.** Four hooks in three files in [.kiro/hooks/](.kiro/hooks/) run on the agent's own file edits: the engine tests on `src/engine/`, the census on `data/raw/` (on create and on save), and the language check on `src/ui/`, `data/cases/`, `docs/` and this README. The agent does not see their output, so the journal records what the chat UI showed.
+**Hooks.** <!-- count:hooks:Word -->Four<!-- /count --> hooks in <!-- count:hookFiles:word -->three<!-- /count --> files in [.kiro/hooks/](.kiro/hooks/) run on the agent's own file edits: the engine tests on `src/engine/`, the census on `data/raw/` (on create and on save), and the language check on `src/ui/`, `data/cases/`, `docs/` and this README. The agent does not see their output, so the journal records what the chat UI showed.
 
 **The orbital-coroner agent.** [.kiro/agents/orbital-coroner.md](.kiro/agents/orbital-coroner.md) is a custom agent that writes and reviews the case files in `data/cases/`. It may use only computed fields from `data/register.json` and opened sources, it must cite every number, and it never states a retirement date.
 
@@ -100,7 +100,7 @@ Needs Node 24.
 ```
 npm install
 npm run dev          # local site
-npm test             # type check, 1107 Vitest and fast-check tests in 49 files, then the language check
+npm test             # type check, the Vitest and fast-check tests, then the language check
 npm run build        # static site in dist/
 npm run census       # rebuild data/register.json and the census block above
 npm run test:e2e     # browser checks (see below); needs `npx playwright install` once, and takes about a minute
@@ -131,7 +131,7 @@ The data is a committed snapshot in `data/raw/<date>/`, with a `manifest.json`. 
 
 `scripts/mcp/server.ts` is a small [MCP](https://modelcontextprotocol.io) server. It talks over stdio, reads `data/register.json` and `data/cases/` only, and makes no network calls and no writes. It needs Node 24 and `npm install`.
 
-It has five read-only tools:
+It has <!-- count:tools:word -->five<!-- /count --> read-only tools:
 
 - `is_buried(norad)`: the verdict word, the borderline flag, p and q, the margins and the data age. "Buried" is one of six verdicts, so the answer is never a bare yes or no.
 - `census()`: verdict counts as "n of N", the borderline count, and where orbits and statuses come from.
@@ -157,7 +157,7 @@ In Kiro, put this in `.kiro/settings/mcp.json`. Other MCP clients use the same `
 The replies carry the same assumptions as the site: a C_R·A/m range and a ±25 km mean-element uncertainty. The IADC guidelines are voluntary. The register only sees objects still near GEO.
 
 ## Install the Sexton power
-`powers/sexton/` is a [Kiro power](https://kiro.dev/docs/powers/create/): a `plugin.json`, a skill and an `mcp.json`, in the Agent Plugins format. It gives Kiro the five tools above and a skill that tells the agent how to answer: always a verdict word with its assumptions and data age, never a bare yes or no, no words that judge, no retirement dates, and a reminder that the register only sees objects near GEO.
+`powers/sexton/` is a [Kiro power](https://kiro.dev/docs/powers/create/): a `plugin.json`, a skill and an `mcp.json`, in the Agent Plugins format. It gives Kiro the <!-- count:tools:word -->five<!-- /count --> tools above and a skill that tells the agent how to answer: always a verdict word with its assumptions and data age, never a bare yes or no, no words that judge, no retirement dates, and a reminder that the register only sees objects near GEO.
 1. Clone this repository. You need Node 24 on your path, because the power starts `node`.
 2. In Kiro, open the Powers panel, choose **Add Custom Power**, then **Import power from a folder**, and select `powers/sexton`.
 3. Start a chat and ask, for example, "Is NORAD 27516 buried?" or "What is Intelsat's disposal record?". The power's keywords (geostationary, graveyard orbit, disposal record, NORAD and others) bring it in.

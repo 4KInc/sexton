@@ -24,8 +24,8 @@ Each line states a fact and where it comes from. Nothing here is written for the
 
 ## Build facts
 - Static site, no backend, no accounts, no analytics: Vite and TypeScript, SVG for the churchyard, deployed to GitHub Pages (`.kiro/steering/tech.md`; `.github/workflows/deploy.yml`).
-- 967 tests in 35 test files, run by `npm test` (type check, Vitest, language check) (`npm test` output, 2026-11-26).
-- 53 `fc.assert` property-test calls in 14 files (`grep -c "fc.assert" test/*.ts`, 2026-11-26).
+- <!-- count:tests -->1184<!-- /count --> tests in <!-- count:files -->56<!-- /count --> test files, run by `npm test` (type check, Vitest, language check) (`npm test` output; stamped by `npm run stamp-counts`).
+- <!-- count:props -->69<!-- /count --> `fc.assert` property-test calls in <!-- count:propFiles -->22<!-- /count --> files (counted by `scripts/counts.ts`; stamped by `npm run stamp-counts`).
 - About 5,700 lines of TypeScript in `src/`, 3,600 of CSS, 1,600 in `scripts/`, 6,500 in `test/` (`git ls-files`, `wc -l`, 2026-11-26).
 - Built JavaScript (`npm run build`, 2026-11-26): main entry chunk 95.1 kB (32.5 kB gzip), kept under a 185 kB limit (`.kiro/steering/tech.md`). Loaded on first open: the desktop grid 693.5 kB (195.3 kB gzip), the ledger 9.3 kB, the method page 25.2 kB, the Markdown reader 65.6 kB.
 - The desktop table is AG Grid Community 36.3.0 (MIT, Community features only), loaded by dynamic `import()` only when `#/table` opens wider than 600 px. Registering three modules instead of AllCommunityModule makes the grid chunk 693 kB instead of 1,172 kB. Phones, print and a failed load use the HTML table (`src/ui/views/grid.ts`, `src/ui/views/table.ts`, `test/grid.test.ts`).
@@ -40,17 +40,17 @@ Each line states a fact and where it comes from. Nothing here is written for the
 - One filter toolbar for the churchyard and the table: search, Owner and Launch era menus, six verdict chips with live counts, an "Unmarked bones" switch, removable pills and "Showing N of 1,764". The address is the source of truth. On a phone it opens as a modal sheet (`src/ui/views/filters.ts`; `test/state.test.ts`).
 - Error and empty messages keep a next action: "No stone stands at this address.", "No stones match these filters." with "Clear all", "No stone carries NORAD 999999999." (`src/ui/messages.ts`; `test/messages.test.ts`).
 ## Kiro features used
-- Spec: 3 files, 25 numbered tasks (`.kiro/specs/sexton-core/`).
-- Steering: 5 files (`.kiro/steering/`: product, tech, design, language, structure).
-- Hooks: 4 hooks in 3 files, triggers `PostFileCreate` and `PostFileSave` (`.kiro/hooks/`). The language-check hook was seen running in the chat UI and in Kiro's log; its output is not returned to the agent (`docs/kiro-journal.md`, Agent hooks).
+- Spec: <!-- count:specFiles -->3<!-- /count --> files, <!-- count:tasks -->40<!-- /count --> numbered tasks (`.kiro/specs/sexton-core/`).
+- Steering: <!-- count:steering -->5<!-- /count --> files (`.kiro/steering/`: product, tech, design, language, structure).
+- Hooks: <!-- count:hooks -->4<!-- /count --> hooks in <!-- count:hookFiles -->3<!-- /count --> files, triggers `PostFileCreate` and `PostFileSave` (`.kiro/hooks/`). The language-check hook was seen running in the chat UI and in Kiro's log; its output is not returned to the agent (`docs/kiro-journal.md`, Agent hooks).
 - Custom agent: `orbital-coroner`, limited to writing `data/cases/*.md` (`.kiro/agents/orbital-coroner.md`).
-- MCP server: 4 read-only tools, `is_buried`, `census`, `explain`, `list` (`scripts/mcp/server.ts`; `.kiro/settings/mcp.json`). `explain(27378)` and `census()` were answered in Kiro chat (`docs/kiro-journal.md`, MCP).
+- MCP server: <!-- count:tools -->5<!-- /count --> read-only tools, `is_buried`, `census`, `explain`, `list`, `parish` (`scripts/mcp/server.ts`; `.kiro/settings/mcp.json`). `explain(27378)` and `census()` were answered in Kiro chat (`docs/kiro-journal.md`, MCP).
 - Kiro CLI in CI: manual workflow, shape-tested and run once with the secret `KIRO_API_KEY`: run 45353477849 on 2026-11-24 passed (56 s): Kiro reported 771 tests in 22 files passing and no change to README.md or data/register.json, and the plain steps agreed (`.github/workflows/kiro-verify.yml`; `test/kiro-workflow.test.ts`).
 - Journal: 82 dated lines (`docs/kiro-journal.md`, 2026-11-26).
 - Feature-by-feature table: `docs/kiro-usage.md`.
 
 ## Where Kiro surprised us (from the journal)
-- The hook files loaded (4 read, 4 registered) but stayed disabled until each had `"enabled": true`.
+- The hook files loaded (<!-- count:hooks -->4<!-- /count --> read, <!-- count:hooks -->4<!-- /count --> registered) but stayed disabled until each had `"enabled": true`.
 - The panel's Enable button spun without saving, until Kiro was restarted.
 - Hooks fire only on the agent's own file edits, not on manual saves, and the agent cannot see their output; the chat UI shows it. For two days the journal said they never fired.
 - The `orbital-coroner` agent was missing from the registry because it was created mid-session.
