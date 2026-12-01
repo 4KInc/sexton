@@ -90,6 +90,7 @@ describe('methodology.md sources', () => {
     'https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2025',
     'https://www.sdo.esoc.esa.int/environment_report/Space_Environment_Report_I9R1_20251021.pdf',
     'https://www.sdo.esoc.esa.int/environment_report/Space_Environment_Report_I10R1_20260908.pdf',
+    'https://www.sdo.esoc.esa.int/publications/Space_Environment_Report_I10R1_20260908.pdf',
     'https://iac.gatech.edu/publications/pub/8089',
     'https://celestrak.org/satcat/satcat-format.php',
     'https://celestrak.org/satcat/status.php',
@@ -175,8 +176,11 @@ describe('methodology.md sources', () => {
     expect(doc).toMatch(/iadc-home\.org returned 403/);
   });
   it('shows the ESA range only with its place in the report, and never the unverified Roberts figure', () => {
-    expect(doc).toMatch(/Between 70% and 95% do so successfully/);
-    expect(doc).toContain('Executive summary, page 7 of 146');
+    expect(doc).toMatch(/Between 70% and 90% do so successfully/);
+    expect(doc).toContain('Issue 10, 8 September 2026, page 7 of 152');
+    expect(doc).toContain('History: the 2025 issue gave 70% to 95%.');
+    expect(doc).not.toMatch(/Between 70% and 95% do so successfully/);
+    expect(doc).not.toMatch(/Sexton shows the 2025/);
     expect(doc).not.toMatch(/\b73\s?%\s+(of|compliant)/);
   });
 });

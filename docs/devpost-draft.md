@@ -7,7 +7,7 @@ Category: Costume Contest. Not published.
 GEO is the circular orbit about 35,786 km above the equator, where a satellite stays over one spot. Perigee is an orbit's lowest point.
 - The IADC guidelines ask for a perigee at least 235 km + 1000·C_R·A/m above GEO, and they are voluntary ([IADC-02-01 Rev. 2](https://orbitaldebris.jsc.nasa.gov/library/IADC-Space-Debris-Guidelines-Revision-2.pdf)).
 - The FCC's first space debris enforcement action: "This marks a first in space debris enforcement by the Commission" ([news release](https://docs.fcc.gov/public/attachments/DOC-397412A1.txt)). Order DA 23-888, ¶1: "DISH disposed of the EchoStar-7 satellite at 122 kilometers (km) above its operational geostationary orbit, short of the 300 km above its operational geostationary orbit specified in its orbital debris mitigation plan in DISH's license." ([order](https://docs.fcc.gov/public/attachments/DA-23-888A1.txt))
-- ESA reports that 70% to 95% of GEO payloads reaching end of life in the last decade cleared the protected region (ESA Issue 9.1, page 7).
+- ESA reports that 70% to 90% of GEO payloads reaching end of life in the last decade cleared the protected region (ESA Issue 10, 8 September 2026, page 7).
 
 The graveyard is the data model. A stone's height is its perigee above GEO, and moss marks a launch before the rule date. A lantern marks one of the 36.
 
@@ -29,7 +29,7 @@ A spec of <!-- count:tasks -->40<!-- /count --> tasks, <!-- count:steering:word 
 - The grid library is larger than the main-page budget in `tech.md`, so it loads only when the table opens.
 
 ## Accomplishments
-27 of 45 retired payloads launched after 2007 are buried (60.0%). The ±25 km band runs from 53.3% to 64.4%. That is below ESA's 70% to 95%, and the method was not tuned to match. A spot check, not a calibration: for EchoStar-7 the register gives a perigee of 110.1 km and an apogee of 137.1 km above GEO, and the FCC order records 122 km. Sexton has not reconciled the two sources. Roberts (Georgia Tech, 2025) gave the audit idea; that paper was not opened, so Sexton claims none of its method or figures.
+27 of 45 retired payloads launched after 2007 are buried (60.0%). The ±25 km band runs from 53.3% to 64.4%. That is below ESA's 70% to 90%, and the method was not tuned to match. A spot check, not a calibration: for EchoStar-7 the register gives a perigee of 110.1 km and an apogee of 137.1 km above GEO, and the FCC order records 122 km. Sexton has not reconciled the two sources. Roberts (Georgia Tech, 2025) gave the audit idea; that paper was not opened, so Sexton claims none of its method or figures.
 
 ## What we learned
 - The register only sees objects still near GEO. Satellites sent much higher, or that left GEO, may be missing.

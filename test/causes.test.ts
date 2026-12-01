@@ -189,6 +189,6 @@ describe('the README cause line', () => {
     expect(start).toBeGreaterThan(-1);
     const trust = readme.slice(start, end);
     expect(readme.slice(0, start) + readme.slice(end)).not.toMatch(/\bESA\b|70% to 95%|70\D{1,3}95\s?%/);
-    for (const part of ['27 of 45', '60.0%', '53.3%', '64.4%', '70% to 95%', 'was not tuned']) expect(trust, part).toContain(part);
+    for (const part of ['27 of 45', '60.0%', '53.3%', '64.4%', '70% to 90%', 'was not tuned']) expect(trust, part).toContain(part);
   });
 });

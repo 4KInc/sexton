@@ -451,7 +451,7 @@ Choices made in task 12:
 ### 5.7 Census page (R5.3–R5.5)
 
 - A table of verdict counts for retired payloads, with shares, the era split and the owner table.
-- Next to it go ESA's 70–95% and Roberts' 73%, each with its source (6), and a fixed caveat block. Each figure is shown only if section 6 marks it **verified**. An unverified figure is left out, and the page says "Comparison with <source> pending a checked source." The figures and their verified state live in one list in `src/ui/copy.ts`. Both the census task and the final audit check that list against section 6. The block says Sexton has no retirement dates. It also says objects sent much higher or that left GEO are missing, so the shares can't be compared directly.
+- Next to it go ESA's 70–90% (Issue 10; the 2025 issue gave 70–95%) and Roberts' 73%, each with its source (6), and a fixed caveat block. Each figure is shown only if section 6 marks it **verified**. An unverified figure is left out, and the page says "Comparison with <source> pending a checked source." The figures and their verified state live in one list in `src/ui/copy.ts`. Both the census task and the final audit check that list against section 6. The block says Sexton has no retirement dates. It also says objects sent much higher or that left GEO are missing, so the shares can't be compared directly.
 - The number of disagreements, rejected rows and "no orbit data" rows.
 
 Choices made in task 13:
@@ -516,7 +516,7 @@ A **figure** counts as verified only when someone has found it in the source its
 
 | Figure | Status | Where it must be found |
 | --- | --- | --- |
-| ESA: 70–95% of GEO retirements succeed | verified | Checked 2026-11-24 in ESA's Annual Space Environment Report, Issue 9.1, 21 October 2025 (https://www.sdo.esoc.esa.int/environment_report/Space_Environment_Report_I9R1_20251021.pdf), Executive summary, page 7 of 146: "Between 70% and 95% do so successfully, with the compliance trend asymptotically increasing, but notable exceptions in 2015 and 2022." The sentence before it says "Between 85% and 100% of all payloads reaching end-of-life during the last decade in the GEO protected region attempt to comply with space debris mitigation measures." So it is a range over the last decade for payloads, not one rate. Section 6.2 (page 131) defines success as clearing the GEO protected region in line with the IADC formulation. Issue 10 (8 September 2026, same page 7) says 70% to 90%. |
+| ESA: 70–90% of GEO retirements succeed | verified | Checked 2026-11-24 and again 2026-12-01 in ESA's Annual Space Environment Report, Issue 10, 8 September 2026 (https://www.sdo.esoc.esa.int/environment_report/Space_Environment_Report_I10R1_20260908.pdf), page 7 of 152: "Between 70% and 90% do so successfully, with the compliance trend asymptotically increasing, but with notable exceptions in 2015 and 2022." The sentence before it says "Between 85% and 100% of all payloads reaching end-of-life during the last decade in the GEO protected region attempt to comply with space debris mitigation measures." So it is a range over the last decade for payloads, not one rate. Page 135 defines success as clearing the GEO protected region in line with the IADC formulation. History: Issue 9.1, 21 October 2025, page 7 of 146, gave 70% to 95% (section 6.2, page 131 has the same definition). |
 | Roberts: 73% | unverified | The paper itself. LINK NEEDED. |
 
 | Source | Link | Check result |
@@ -658,7 +658,7 @@ Sections 10 to 15 were written before any of their tasks started. What they say 
 - **Removed.** The README sentence naming ESA, the census validation panel, chart and `COMPARISONS` ESA entry (the Roberts entry stays and stays omitted while unverified). The tests that read them are updated in the same task.
 **Wording.** The notes report what a source says. They name the cause only as the source words it. They do not say Sexton or ESA is wrong and do not judge an operator.
 **Verified (the methodology page cites these).**
-- ESA Issue 9.1, page 7: the 70–95% sentence, and "payloads reaching end-of-life during the last decade in the GEO protected region". Section 6.2, page 131: success is clearing the GEO protected region in line with the IADC formulation.
+- ESA Issue 10, page 7 of 152: the 70–90% sentence (checked again 2026-12-01), and "payloads reaching end-of-life during the last decade in the GEO protected region". Page 135: success is clearing the GEO protected region in line with the IADC formulation. History: Issue 9.1, page 7 of 146, gave 70–95% (section 6.2, page 131 has the same definition).
 **Unverified.**
 - Which C_R·A/m ESA uses. The sections read do not say. The methodology page says the effect on Sexton's count is at most 1 payload. That is Sexton's own calculation, not ESA's.
 - Whether any of the 18 is still operated, or retired before 2008. SATCAT gives no such date.
