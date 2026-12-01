@@ -36,6 +36,13 @@
   margin: 4px 0 0;
   max-width: none;
 }
+/* census.css also styles .headline as a two-column grid; the churchyard's headline is one column, so the sentence has the full width. */
+.hero .headline {
+  display: block;
+}
+.hero .headline p {
+  max-width: none;
+}
 .headline-link {
   display: block;
   text-decoration: none;

@@ -50,9 +50,10 @@ for (const width of [1440, 1280, 1024, 390]) {
         const r = p.getBoundingClientRect();
         return { height: r.height, lineHeight: parseFloat(getComputedStyle(p).lineHeight), text: p.textContent };
       });
-      return { figureBottom: figure.bottom, labelTop: label.top, phrases };
+      return { figureBottom: figure.bottom, labelTop: label.top, labelHeight: label.height, labelLine: parseFloat(getComputedStyle(document.querySelector('.headline-label')!).lineHeight), phrases };
     });
     expect(box.labelTop, 'the sentence sits under the figure').toBeGreaterThanOrEqual(box.figureBottom - 1);
+    if (width >= 1024) expect(box.labelHeight, 'the sentence is one line on a wide screen').toBeLessThan(box.labelLine * 1.6);
     expect(box.phrases).toHaveLength(3);
     for (const p of box.phrases) expect(p.height, `"${p.text}" breaks inside the phrase`).toBeLessThan(p.lineHeight * 1.6);
   });
