@@ -2,8 +2,10 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { defineConfig } from 'vite';
 import type { Plugin } from 'vite';
+import type { Register } from './src/engine/types.ts';
 import { checkCaseDir } from './scripts/check-cases.ts';
 import { registerText } from './scripts/register-source.ts';
+import { fillIndexHtml } from './scripts/static-page.ts';
 
 const BASE = '/sexton/';
 
@@ -14,6 +16,13 @@ function registerPlugin(): Plugin {
     name: 'sexton-register',
     configResolved(config) {
       root = config.root;
+    },
+    // The page without JavaScript, written from the register (scripts/static-page.ts). The app replaces it on start.
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html) {
+        return fillIndexHtml(html, JSON.parse(registerText(root).text) as Register, BASE);
+      },
     },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {

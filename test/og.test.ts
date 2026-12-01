@@ -5,8 +5,11 @@ import { describe, expect, it } from 'vitest';
 import { findHits } from '../scripts/check-language.ts';
 import type { UiRegister } from '../src/ui/register.ts';
 import { postRuleSummary } from '../src/engine/headline.ts';
+import { fillIndexHtml } from '../scripts/static-page.ts';
+import type { Register } from '../src/engine/types.ts';
 const ROOT = process.cwd();
-const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
+// index.html holds placeholders for the numbers; the build fills them from data/register.json (scripts/static-page.ts).
+const html = fillIndexHtml(readFileSync(join(ROOT, 'index.html'), 'utf8'), JSON.parse(readFileSync(join(ROOT, 'data/register.json'), 'utf8')) as Register, '/sexton/');
 const meta = (attr: 'property' | 'name', key: string): string | undefined =>
   new RegExp(`<meta ${attr}="${key.replace(/[:]/g, '\\$&')}" content="([^"]*)" />`).exec(html)?.[1];
 describe('link-preview tags', () => {

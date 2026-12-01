@@ -24,7 +24,7 @@ Each line states a fact and where it comes from. Nothing here is written for the
 
 ## Build facts
 - Static site, no backend, no accounts, no analytics: Vite and TypeScript, SVG for the churchyard, deployed to GitHub Pages (`.kiro/steering/tech.md`; `.github/workflows/deploy.yml`).
-- <!-- count:tests -->1184<!-- /count --> tests in <!-- count:files -->56<!-- /count --> test files, run by `npm test` (type check, Vitest, language check) (`npm test` output; stamped by `npm run stamp-counts`).
+- <!-- count:tests -->1189<!-- /count --> tests in <!-- count:files -->57<!-- /count --> test files, run by `npm test` (type check, Vitest, language check) (`npm test` output; stamped by `npm run stamp-counts`).
 - <!-- count:props -->69<!-- /count --> `fc.assert` property-test calls in <!-- count:propFiles -->22<!-- /count --> files (counted by `scripts/counts.ts`; stamped by `npm run stamp-counts`).
 - About 5,700 lines of TypeScript in `src/`, 3,600 of CSS, 1,600 in `scripts/`, 6,500 in `test/` (`git ls-files`, `wc -l`, 2026-11-26).
 - Built JavaScript (`npm run build`, 2026-11-26): main entry chunk 95.1 kB (32.5 kB gzip), kept under a 185 kB limit (`.kiro/steering/tech.md`). Loaded on first open: the desktop grid 693.5 kB (195.3 kB gzip), the ledger 9.3 kB, the method page 25.2 kB, the Markdown reader 65.6 kB.

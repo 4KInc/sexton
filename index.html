@@ -13,14 +13,14 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://4kinc.github.io/sexton/" />
     <meta property="og:title" content="Sexton: a register of retired geostationary satellites" />
-    <meta property="og:description" content="36 of the 131 retired payloads launched since the 2002 FCC rule are still in or near the protected zone around GEO, below the IADC disposal threshold under the stated assumptions. One stone per satellite. The register only sees objects still near GEO." />
+    <meta property="og:description" content="@@og-description@@" />
     <meta property="og:image" content="https://4kinc.github.io/sexton/og-cover.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="The Sexton churchyard: one stone per retired geostationary satellite, the 36 lit in lantern amber." />
+    <meta property="og:image:alt" content="@@og-image-alt@@" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Sexton: a register of retired geostationary satellites" />
-    <meta name="twitter:description" content="36 of 131 retired payloads launched since the 2002 FCC rule are still in or near GEO's protected zone, under the stated assumptions. The register only sees objects still near GEO." />
+    <meta name="twitter:description" content="@@twitter-description@@" />
     <meta name="twitter:image" content="https://4kinc.github.io/sexton/og-cover.png" />
   </head>
   <body>
@@ -56,8 +56,9 @@
       </div>
       <nav aria-label="Main"><ul id="nav-list" class="nav-list"></ul></nav>
     </header>
-    <main id="main" tabindex="-1"></main>
-    <noscript><p class="noscript">Sexton needs JavaScript to draw the register.</p></noscript>
+    <!-- The static page is written at build time from data/register.json (scripts/static-page.ts). The app replaces it when it starts. -->
+    <main id="main" tabindex="-1"><!-- static-register --></main>
+    <noscript><p class="noscript"><!-- static-noscript --></p></noscript>
     <script type="module" src="/src/ui/main.ts"></script>
   </body>
 </html>
