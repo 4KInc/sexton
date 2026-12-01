@@ -16,6 +16,7 @@
     "build-register": "node scripts/build-register.ts",
     "census": "node scripts/census.ts",
     "stamp-counts": "node scripts/stamp-counts.ts",
+    "devpost:plain": "node scripts/devpost-plain.ts",
     "test:e2e": "playwright test",
     "mutate": "node scripts/mutate.ts"
   },

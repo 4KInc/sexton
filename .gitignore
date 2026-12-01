@@ -7,3 +7,4 @@ test-results/
 reports/
 .stryker-tmp/
 .vitest/
+dist-docs/

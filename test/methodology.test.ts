@@ -84,6 +84,7 @@ describe('methodology.md sources', () => {
   // Every link below was opened on 2026-11-23 or later (the dates are in docs/methodology.md). A new link must be opened by a person, then added here.
   const OPENED = new Set([
     'https://docs.fcc.gov/public/attachments/DA-23-888A1.txt',
+    'https://docs.fcc.gov/public/attachments/DOC-397412A1.txt',
     'https://www.law.cornell.edu/cfr/text/47/25.283',
     'https://orbitaldebris.jsc.nasa.gov/library/IADC-Space-Debris-Guidelines-Revision-2.pdf',
     'https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2025',

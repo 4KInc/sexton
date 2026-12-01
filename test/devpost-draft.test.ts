@@ -1,11 +1,15 @@
 // The Devpost draft and the blog outline (round 3, task 6): short, sourced, and with numbers that match the register.
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { MARK, staticCounts } from '../scripts/counts.ts';
+import { OUT_DIR, OUT_FILE, main as writePlain, plainDevpost } from '../scripts/devpost-plain.ts';
 import { findHits } from '../scripts/check-language.ts';
 import { postRuleSummary } from '../src/engine/headline.ts';
 import type { Register } from '../src/engine/types.ts';
+import { PAGE_HEADINGS, SITE, TOUR } from '../src/ui/copy.ts';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = (p: string): string => readFileSync(join(ROOT, p), 'utf8');
 const register = JSON.parse(read('data/register.json')) as Register;
@@ -39,6 +43,66 @@ describe('docs/devpost-draft.md', () => {
   it('names no judging word and gives no retirement date', () => {
     expect(findHits(draft, 'devpost-draft')).toEqual([]);
     expect(findHits(outline, 'blog-outline')).toEqual([]);
+  });
+});
+describe('the draft follows the Devpost form', () => {
+  it('has the form headings in order', () => {
+    const headings = [...draft.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
+    expect(headings.slice(0, 7)).toEqual(['Inspiration', 'What it does', 'How we built it (with Kiro)', 'Challenges we ran into', 'Accomplishments', 'What we learned', "What's next"]);
+  });
+  it('leaves What\'s next to the owner and promises nothing', () => {
+    const next = /## What's next\n([\s\S]*?)\n## /.exec(draft)?.[1] ?? '';
+    expect(next).toContain('TODO(owner)');
+    expect(next).not.toMatch(/\b(will|we plan|soon|coming|going to|roadmap)\b/i);
+  });
+  it('draws its challenges from the journal: hook output, the ESA range, the bundle budget', () => {
+    const c = /## Challenges we ran into\n([\s\S]*?)\n## /.exec(draft)?.[1] ?? '';
+    expect(c).toMatch(/output is not returned to the agent/);
+    expect(c).toContain('70% to 95% in 2025, 70% to 90% in 2026');
+    expect(c).toMatch(/budget/);
+    expect(methodology).toContain('70% to 90%');
+  });
+  it('cites the FCC news release with its exact words, and the release is a row in the methodology Sources table', () => {
+    expect(draft).toContain('"This marks a first in space debris enforcement by the Commission"');
+    expect(draft).toContain('https://docs.fcc.gov/public/attachments/DOC-397412A1.txt');
+    expect(methodology).toMatch(/\| FCC news release, 2 October 2023[^\n]*DOC-397412A1\.txt[^\n]*Opened 2026-12-01/);
+  });
+  it('quotes the in-character messages as src/ui/copy.ts has them', () => {
+    expect(PAGE_HEADINGS.notfound).toBe('An empty plot');
+    expect(draft).toContain(`The 404 reads "${PAGE_HEADINGS.notfound}"`);
+    const rise = SITE.loadError.split('.')[0]!;
+    expect(rise).toBe('The register would not rise');
+    expect(draft).toContain(`"${rise}."`);
+    expect(TOUR.steps.zone(200)).toContain('Mind the road.');
+    expect(TOUR.steps.story(36, 131)).toContain('These I keep lit.');
+    expect(draft).toContain('"Mind the road." and "These I keep lit."');
+  });
+});
+describe('npm run devpost:plain', () => {
+  it('resolves every count mark to its plain number and keeps the Markdown', () => {
+    const plain = plainDevpost(draft);
+    expect(plain).not.toMatch(/<!--|-->/);
+    expect(plain).toContain('## What it does');
+    expect(plain).toContain('[docs/kiro-usage.md](https://github.com/4KInc/sexton/blob/main/docs/kiro-usage.md)');
+    const m = staticCounts();
+    expect(plain).toContain(`A spec of ${m.tasks} tasks, five steering files and four hooks.`);
+    expect([...draft.matchAll(MARK)].length).toBeGreaterThan(0);
+  });
+  it('writes dist-docs/devpost.txt', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'sexton-plain-'));
+    try {
+      mkdirSync(join(tmp, 'docs'), { recursive: true });
+      writeFileSync(join(tmp, 'docs/devpost-draft.md'), draft);
+      const file = writePlain(tmp);
+      expect(file).toBe(join(tmp, OUT_DIR, OUT_FILE));
+      expect(readFileSync(file, 'utf8')).toBe(plainDevpost(draft));
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+  it('is an npm script, and dist-docs/ is ignored by git', () => {
+    expect((JSON.parse(read('package.json')) as { scripts: Record<string, string> }).scripts['devpost:plain']).toBe('node scripts/devpost-plain.ts');
+    expect(read('.gitignore').split('\n')).toContain('dist-docs/');
   });
 });
 describe('docs/blog-outline.md', () => {

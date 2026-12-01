@@ -299,6 +299,7 @@ A link is listed only if it was opened, on 2026-11-23 or on the date in its "Wha
 | Source | Link | What was checked |
 | --- | --- | --- |
 | FCC DA 23-888, Order (DISH, EchoStar-7) | https://docs.fcc.gov/public/attachments/DA-23-888A1.txt | Opened. It records a disposal 122 km above GEO against 300 km in the licence's disposal plan, and a $150,000 civil penalty. |
+| FCC news release, 2 October 2023 (Enforcement Bureau, DISH) | https://docs.fcc.gov/public/attachments/DOC-397412A1.txt | Opened 2026-12-01. Headline "FCC TAKES FIRST SPACE DEBRIS ENFORCEMENT ACTION", and the sentence "This marks a first in space debris enforcement by the Commission". Used in the Devpost draft only. |
 | 47 CFR § 25.283, end-of-life disposal | https://www.law.cornell.edu/cfr/text/47/25.283 | Opened. Paragraph (a) gives 36,021 km + 1000·C_R·A/m. Paragraph (d) excludes space stations launched before March 18, 2002. |
 | IADC Space Debris Mitigation Guidelines, IADC-02-01 Revision 2 (March 2020), as hosted by the NASA Orbital Debris Program Office | https://orbitaldebris.jsc.nasa.gov/library/IADC-Space-Debris-Guidelines-Revision-2.pdf | Opened. Section 2 (page 6) says organisations are "encouraged" to use the guidelines. The GEO formula and the 0.003 limit are on page 11 of the document. This is an older revision than the current one. |
 | IADC Space Debris Mitigation Guidelines, current revision, on the IADC site | LINK NEEDED | iadc-home.org returned 403 Forbidden. |
