@@ -44,6 +44,9 @@ describe('the built index.html', () => {
     expect(html).toContain('github.com/4KInc/sexton/blob/main/data/register.json');
     expect(html).toContain('href="https://github.com/4KInc/sexton"');
   });
+  it('gives the final list of links a heading', () => {
+    expect(html).toMatch(/<nav class="static-links" aria-labelledby="static-links-h">\s*<h2 id="static-links-h">Sources and data<\/h2>/);
+  });
   it('carries the same numbers in the og and twitter tags', () => {
     const s = postRuleSummary(register.records);
     const og = meta('property', 'og:description');

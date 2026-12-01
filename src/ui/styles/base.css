@@ -371,6 +371,10 @@ main {
   line-height: 1;
   white-space: nowrap;
 }
+/* Plex Mono gives a comma a full cell ("1, 764"). In the census list the figures use Plex Sans, still tabular. */
+.static-counts .mono {
+  font-family: var(--font-body);
+}
 .static-label,
 .static-sub,
 .static-assumptions {
