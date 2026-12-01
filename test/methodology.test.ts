@@ -91,6 +91,7 @@ describe('methodology.md sources', () => {
     'https://www.sdo.esoc.esa.int/environment_report/Space_Environment_Report_I9R1_20251021.pdf',
     'https://www.sdo.esoc.esa.int/environment_report/Space_Environment_Report_I10R1_20260908.pdf',
     'https://www.sdo.esoc.esa.int/publications/Space_Environment_Report_I10R1_20260908.pdf',
+    'https://www.iadc-home.org/documents_public/file_down/id/5914',
     'https://iac.gatech.edu/publications/pub/8089',
     'https://celestrak.org/satcat/satcat-format.php',
     'https://celestrak.org/satcat/status.php',
@@ -174,6 +175,16 @@ describe('methodology.md sources', () => {
   it('keeps LINK NEEDED for the ones that could not be opened', () => {
     expect((doc.match(/LINK NEEDED/g) ?? []).length).toBeGreaterThanOrEqual(3);
     expect(doc).toMatch(/iadc-home\.org returned 403/);
+  });
+  it('quotes the IADC status report figure with its page, cohort and access date, and says why Sexton differs', () => {
+    expect(doc).toContain('A/AC.105/C.1/2025/CRP.10, 6 February 2025, opened 2026-12-01');
+    expect(doc).toContain('PDF page 7 of 29 (printed page 5)');
+    expect(doc).toContain('"between 60% and 90% do so successfully, with the compliance trend asymptotically increasing (Figure 14)"');
+    expect(doc).toContain('"all spacecraft reaching end-of-life during the last decade in the GEO protected region"');
+    expect(doc).toContain('Why the figures differ: Sexton\'s cohort is payloads launched after 2007');
+  });
+  it('keeps the Roberts paper unused while only its listing page has been opened', () => {
+    expect(doc).toContain('The paper was not opened (tried again on 2026-12-01');
   });
   it('shows the ESA range only with its place in the report, and never the unverified Roberts figure', () => {
     expect(doc).toMatch(/Between 70% and 90% do so successfully/);
