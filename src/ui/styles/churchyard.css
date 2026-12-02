@@ -5,6 +5,49 @@
 .hero {
   margin: var(--space-1) 0 var(--space-1);
 }
+/* The kicker and the opt-in "Sound" switch share one line. */
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--bone-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  line-height: 1.4;
+  cursor: pointer;
+}
+.sound-toggle[hidden] {
+  display: none;
+}
+.sound-toggle:hover {
+  color: var(--bone);
+  background: var(--surface-2);
+}
+.sound-mark {
+  width: 8px;
+  height: 8px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.sound-toggle[aria-checked='true'] {
+  color: var(--bone);
+}
+.sound-toggle[aria-checked='true'] .sound-mark {
+  background: currentColor;
+}
+.cover-capture .sound-toggle {
+  display: none;
+}
 /* ?cover=1: a capture-only view for a screenshot (the Devpost cover). Only the bare chart and one compact
    title line are shown; the toolbar, caption, chart note, card and guide are hidden. The chart itself,
    selection and filters are untouched, so the same markup still works normally once the flag is gone. */

@@ -14,6 +14,7 @@ import {
   dataAge,
   FILTERS,
   HERO,
+  SOUND,
   LEGEND,
   MOSS_STEPS,
   offScaleEdgeText,
@@ -40,6 +41,7 @@ import { ECHOSTAR_7, moveStep, rememberSkip, tourHtml, tourSkipped, tourSteps } 
 import { filtersHtml, wireFilters } from './filters.ts';
 import { emptyFiltersHtml } from '../messages.ts';
 import { introPlayed, lanternOrder, rememberIntro, runIntro, shouldAnimate } from '../intro.ts';
+import { browserAudioContext, createBell, rememberSound, shouldChime, soundOn } from '../sound.ts';
 import type { IntroHandle } from '../intro.ts';
 import { axisText, zoneNames } from '../svg/axis.ts';
 import type { AxisText } from '../svg/axis.ts';
@@ -437,7 +439,8 @@ export function heroHtml(reg: UiRegister): string {
     true,
   );
   return (
-    `<div class="hero"><p class="kicker">${esc(HERO.kicker)}</p>` +
+    `<div class="hero"><div class="hero-top"><p class="kicker">${esc(HERO.kicker)}</p>` +
+    `<button type="button" class="sound-toggle" id="sound-toggle" data-sound-toggle role="switch" aria-checked="false" title="${esc(SOUND.hint)}"><span class="sound-mark" aria-hidden="true"></span>${esc(SOUND.label)}</button></div>` +
     `<p class="headline"><a class="headline-link" href="#/census">` +
     `<span class="headline-figure">${esc(HERO.headlineFigure(s.inOrNearZone, s.postRule))}</span>` +
     `<span class="headline-label">${HERO.headlineLabelPhrases.map((p) => `<span class="headline-phrase">${esc(p)}</span>`).join(' ')}</span></a></p>` +
@@ -479,6 +482,14 @@ export function introHtml(reg: UiRegister): string {
 function sessionStore(): Storage | null {
   try {
     return window.sessionStorage;
+  } catch {
+    return null;
+  }
+}
+/** localStorage, or null where it is blocked. */
+function localStore(): Storage | null {
+  try {
+    return window.localStorage;
   } catch {
     return null;
   }
@@ -645,6 +656,14 @@ export function mountChurchyard(root: HTMLElement, reg: UiRegister, narrow: bool
   // click or scroll skips to the end. Reduced motion shows the end at once. Screen readers get only the final headline:
   // the counting figure is hidden from them, and a hidden copy of the final figure stands beside it.
   let intro: IntroHandle | null = null;
+  // The opt-in bell: off unless the visitor turned it on (kept in localStorage), and silent under reduced motion.
+  const reducedMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bell = createBell(browserAudioContext);
+  let soundEnabled = soundOn(localStore());
+  const soundToggle = root.querySelector<HTMLButtonElement>('#sound-toggle');
+  const showSound = (): void => soundToggle?.setAttribute('aria-checked', String(soundEnabled));
+  showSound();
+  if (soundToggle !== null && (cover || reducedMotion())) soundToggle.hidden = true;
   const skipEvents = ['keydown', 'pointerdown', 'wheel', 'touchstart', 'scroll'] as const;
   const onSkip = (): void => intro?.skip();
   const afterIntro = (): void => {
@@ -680,6 +699,8 @@ export function mountChurchyard(root: HTMLElement, reg: UiRegister, narrow: bool
       (k) => {
         for (; lit < k; lit++) stoneOf(order[lit]!)?.classList.add('is-lit');
         if (figure !== null) figure.textContent = HERO.headlineFigure(Math.round((k * s.inOrNearZone) / Math.max(order.length, 1)), s.postRule);
+        // One bell per call, for the newest lantern: a skip lights the rest at once and rings once, not thirty times.
+        if (shouldChime({ enabled: soundEnabled, reduced: reducedMotion() })) bell.ring(k - 1);
       },
       () => {
         for (const e of skipEvents) window.removeEventListener(e, onSkip, true);
@@ -710,6 +731,12 @@ export function mountChurchyard(root: HTMLElement, reg: UiRegister, narrow: bool
       event.preventDefault();
       select(Number(link.dataset['norad']));
       return;
+    }
+    if (target.closest('[data-sound-toggle]') !== null) {
+      soundEnabled = !soundEnabled;
+      rememberSound(localStore(), soundEnabled);
+      showSound();
+      if (soundEnabled && !reducedMotion()) bell.prime();
     }
     if (target.closest('[data-clear]') !== null) select(null);
     if (target.closest('[data-empty-clear]') !== null) form.querySelector<HTMLButtonElement>('[data-clear-filters]')?.click();
@@ -827,6 +854,7 @@ export function mountChurchyard(root: HTMLElement, reg: UiRegister, narrow: bool
   startIntro();
   return () => {
     intro?.stop();
+    bell.close();
     for (const e of skipEvents) window.removeEventListener(e, onSkip, true);
     hideTip();
     root.removeEventListener('focusout', onFocusOut);

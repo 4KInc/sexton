@@ -9,6 +9,7 @@
     color: var(--ink);
   }
   .skip-link,
+  .sound-toggle,
   .site-header,
   #page-title,
   .ledger-actions,

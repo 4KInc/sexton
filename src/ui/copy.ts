@@ -86,6 +86,11 @@ export const TOUR = {
   echoSub: (p: string): string => `Sexton's own reading from the snapshot: ${p} km above GEO.`,
 } as const;
 /** The hero of the churchyard view: one caption sentence, three tiles that link to the census, and the fine print. */
+/** The opt-in bell during the opening. Off unless the visitor turns it on. */
+export const SOUND = {
+  label: 'Sound',
+  hint: 'A soft bell for each lantern in the opening. Off by default.',
+} as const;
 export const HERO = {
   kicker: '\u00A7 01 \u00B7 The churchyard',
   caption: 'Each stone is a retired satellite, as tall as its perigee above GEO. The road is the protected zone.',
