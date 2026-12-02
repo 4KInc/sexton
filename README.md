@@ -124,6 +124,27 @@ npm run test:e2e     # browser checks (see below); needs `npx playwright install
 ```
 
 The site is static and never calls CelesTrak. It is deployed to GitHub Pages by [deploy.yml](.github/workflows/deploy.yml) after tests and build pass.
+## Deploy (Cloud Run)
+GitHub Pages is the main site. The Cloud Run copy is a second copy of the same build, and it changes only when someone redeploys it.
+
+**The image.** [deploy/Dockerfile](deploy/Dockerfile) puts the built `dist/` into a pinned `nginxinc/nginx-unprivileged` image under `/sexton/`, the same path as on Pages. [deploy/nginx.conf](deploy/nginx.conf) serves it on port 8080. Nothing is built inside the image.
+
+**What it sends.**
+- Every response, including redirects and errors, carries `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin`.
+- HTML is sent with `Cache-Control: no-cache`. Files in `/sexton/assets/` have hashed names and are kept for one year.
+- `/` redirects (302) to `/sexton/`, and `/sexton` redirects (301) to `/sexton/`. Any other missing path is a 404.
+- Text, CSS, JavaScript, JSON and SVG are compressed with gzip.
+
+**Deploy.** It needs `gcloud`, already logged in, in a project where Cloud Run and Cloud Build can be used. The service is public (`--allow-unauthenticated`), runs 0 to 2 instances with 256 MiB, and is named `sexton`.
+```
+PROJECT=your-gcp-project ./scripts/deploy-cloud-run.sh
+```
+The script stops if `PROJECT` is unset. `REGION` defaults to `us-central1`. It runs `npm run build`, stages the Dockerfile, `deploy/nginx.conf` and `dist/` in a temporary folder (only these three paths: see [.gcloudignore](.gcloudignore)), runs `gcloud run deploy`, and prints the revision and the service address.
+
+**Check it.** Give the address the script printed to the smoke check. It tests the two redirects, the HTML, `register.json`, `og-cover.png`, one hashed asset's cache header and a 404, and exits non-zero if any fails.
+```
+./scripts/smoke-cloud-run.sh SERVICE_URL
+```
 
 ## Browser checks
 `npm run test:e2e` builds the site, serves it under its `/sexton/` base and opens it in Chromium, Firefox and WebKit with Playwright. It visits every route (the churchyard, the table, two ledgers, the census, the method page, and the parish list, one operator and one owner code) at 1440×900, 1024×768 and 390×844. It runs axe-core with the WCAG 2.2 A and AA tags and fails on any rule it reports, checks that the page does not scroll sideways at 390 px and that the chart or the key numbers are on the first screen, walks the keyboard path (skip link, one Tab stop in the chart, arrow keys, Enter, Escape), checks that nothing animates under `prefers-reduced-motion`, and fails on any request that is not the site's own file or `register.json`. It is not part of `npm test`. [e2e.yml](.github/workflows/e2e.yml) runs it, started by hand only.
