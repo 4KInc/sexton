@@ -4,6 +4,14 @@
 
 **Live site:** https://4kinc.github.io/sexton/
 
+Video: TODO(owner)
+
+![The opening, recorded from the live site with ?demo=1: the lanterns light in launch order while the headline counts up to 36 of 131](docs/img/opening.gif)
+
+| The ledger, with Cite this | The census | The exhumation report (print view) |
+| --- | --- | --- |
+| ![The ledger for EchoStar 7 (NORAD 27378), with the verdict, the threshold maths, the assumptions and the Cite this block](docs/img/ledger.png) | ![The census page](docs/img/census.png) | ![The printed exhumation report for EchoStar 7](docs/img/exhumation-report.png) |
+
 ## Who uses it and for what
 - **Journalist:** which retired satellites of one operator are still in or near the zone? Start at [the parish page](https://4kinc.github.io/sexton/#/parish).
 - **Regulator or licensing staff:** one satellite's orbit against the IADC threshold, with assumptions and data age. Example: [the ledger for NORAD 27378](https://4kinc.github.io/sexton/#/sat/27378).
@@ -36,7 +44,7 @@ The IADC guidelines are voluntary. The FCC rule (47 CFR § 25.283) applies only 
 - [AG Grid Community](https://www.ag-grid.com/) 36.3.0 (MIT) for the desktop table. It loads only when `#/table` opens wider than 600 px. Phones, print and a failed load get the plain HTML table.
 - [marked](https://marked.js.org/) (MIT) renders the method page and the case files.
 - Fonts: IM FELL English, IBM Plex Sans and IBM Plex Mono, self-hosted, SIL Open Font License 1.1.
-- Tests: Vitest and fast-check. `npm test` runs <!-- count:tests -->1218<!-- /count --> tests in <!-- count:files -->59<!-- /count --> files, then the language check.
+- Tests: Vitest and fast-check. `npm test` runs <!-- count:tests -->1221<!-- /count --> tests in <!-- count:files -->60<!-- /count --> files, then the language check.
 
 Every package and its licence is in [THIRD_PARTY.md](THIRD_PARTY.md).
 
