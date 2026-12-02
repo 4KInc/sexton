@@ -1,0 +1,9 @@
+# gcloud run deploy --source uploads only what the image needs: the Dockerfile, deploy/nginx.conf and the built dist/.
+# scripts/deploy-cloud-run.sh stages exactly these three in a temporary folder, and copies this file in with them.
+# Ignore everything, then allow the three paths (a folder must be allowed before the file inside it).
+*
+!Dockerfile
+!deploy/
+!deploy/nginx.conf
+!dist/
+!dist/**
