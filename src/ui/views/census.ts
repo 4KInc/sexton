@@ -24,6 +24,10 @@ const shareCell = (n: number, of: number): string => `<td class="num-cell">${esc
 /** A numbered entry, like a line in a register: "§ 03.2", then the heading. */
 const section = (id: string, heading: string, body: string, wide = false): string =>
   `<section class="census-section${wide ? ' census-section--wide' : ''}" aria-labelledby="census-${id}"><p class="kicker">\u00A7 03.#</p><h2 id="census-${id}">${esc(heading)}</h2>${body}</section>`;
+/** A folded note: one <details> with its § number and heading as the summary. The summary carries the heading's id, so an address
+ * ending in #census-<id> opens it (src/ui/main.ts opens every closed <details> around the target of a fragment). */
+const note = (id: string, heading: string, body: string): string =>
+  `<details class="census-note"><summary id="census-${id}"><span class="kicker">\u00A7 03.#</span><span class="census-note-title">${esc(heading)}</span></summary><div class="census-note-body">${body}</div></details>`;
 interface Bar {
   name: string;
   n: number;
@@ -177,8 +181,8 @@ function statusHtml(c: Census, records: readonly SatRecord[]): string {
   return body;
 }
 
-const TOP_OWNERS = 12;
-function ownerHtml(c: Census, config: Config, date: string): string {
+export const TOP_OWNERS = 8;
+function ownerHtml(c: Census, config: Config, date: string, records: readonly SatRecord[]): string {
   const O = CENSUS.owner;
   const total = (o: Record<VerdictName, number>): number => VERDICT_ORDER.reduce((sum, v) => sum + o[v], 0);
   const owners = Object.entries(c.retired.byOwner).sort(([ka, a], [kb, b]) => total(b) - total(a) || (ka < kb ? -1 : ka > kb ? 1 : 0));
@@ -200,7 +204,10 @@ function ownerHtml(c: Census, config: Config, date: string): string {
     `<table class="register-table census-table census-owner"><caption>${esc(O.caption)}</caption><thead><tr>${head}</tr></thead>` +
     `<tbody>${owners.slice(0, TOP_OWNERS).map(row).join('')}</tbody>` +
     `<tbody id="owners-rest"${more > 0 ? ' hidden' : ''}>${owners.slice(TOP_OWNERS).map(row).join('')}</tbody></table></div>` +
-    (more > 0 ? `<p class="owners-more"><button type="button" class="button button--quiet" data-owners aria-expanded="false" aria-controls="owners-rest" data-show="${esc(CENSUS.ownersShow(owners.length))}" data-hide="${esc(CENSUS.ownersHide)}">${esc(CENSUS.ownersShow(owners.length))}</button></p>` : '') +
+    `<div class="census-owner-foot">` +
+    (more > 0 ? `<p class="owners-more"><button type="button" class="button button--quiet" data-owners aria-expanded="false" aria-controls="owners-rest" data-show="${esc(CENSUS.ownersShow(owners.length))}" data-hide="${esc(CENSUS.ownersHide(TOP_OWNERS))}">${esc(CENSUS.ownersShow(owners.length))}</button></p>` : '') +
+    operatorCoverageHtml(records) +
+    `</div>` +
     noteHtml([O.note, NOTES.owner, NOTES.source(date)], METHOD_SECTIONS.sources)
   );
 }
@@ -218,11 +225,13 @@ export function causesHtml(reg: Pick<UiRegister, 'records' | 'config' | 'causes'
   const rows = CAUSE_CATEGORIES.map((c) => `<tr><th scope="row">${esc(c)}</th>${causeCell(c, k.byCategory[c])}</tr>`).join('');
   const missing = k.noCase > 0 ? `<tr><th scope="row">${esc(CAUSES.noCase)}</th>${causeCell('noCase', k.noCase)}</tr>` : '';
   return (
+    `<div class="causes-layout"><div class="causes-lines">` +
     `<p data-causes="line"><strong>${esc(CAUSES.line(k.n, k.byCategory['failed in orbit or broke up before disposal']))}</strong></p>` +
     (k.reportedUnquiet > 0 ? `<p data-causes="reported"><strong>${esc(CAUSES.reported(k.reportedUnquiet, reg.snapshot.set))}</strong></p>` : '') +
-    `<p>${esc(CAUSES.intro(k.n))}</p>` +
+    `<details class="census-note census-note--inline"><summary>${esc(CAUSES.foldTitle)}</summary><div class="census-note-body"><p>${esc(CAUSES.intro(k.n))}</p><p>${esc(CAUSES.limits)}</p></div></details>` +
+    `</div>` +
     table(CAUSES.caption(k.n), th(CAUSES.columns.category) + th(CAUSES.columns.count, true), rows + missing) +
-    `<p>${esc(CAUSES.limits)}</p>`
+    `</div>`
   );
 }
 /** "Operator sourced for n of 131", with both numbers counted from the records, and a link to the parish register. */
@@ -254,12 +263,12 @@ export function censusHtml(reg: Pick<UiRegister, 'census' | 'records' | 'config'
   const config = reg.config;
   const near = config.nearGeo;
   const intro = `<p class="lead">${esc(CENSUS.lead(c.snapshotDate))}</p>`;
-  const borderline = section(
+  const borderline = note(
     'borderline',
     H.borderline,
     `<p data-borderline="${c.retired.borderline.yes}">${esc(CENSUS.borderline(config.uncertaintyKm, formatShare(c.retired.borderline.yes, c.retired.total)))}</p>`,
   );
-  const gaps = section(
+  const gaps = note(
     'gaps',
     H.gaps,
     `<dl class="ledger-data census-data">` +
@@ -267,45 +276,58 @@ export function censusHtml(reg: Pick<UiRegister, 'census' | 'records' | 'config'
       `<div><dt>${esc(CENSUS.gaps.noOrbit)}</dt>${dd(['population', 'noOrbitData'], c.population.noOrbitData)}</div></dl>` +
       `<p>${esc(CENSUS.gaps.noOrbitNote)}</p>`,
   );
-  const blind = section(
-    'blind',
-    H.blind,
-    paras([CENSUS.blind.filter(near.lowerKm, near.upperKm, near.orbitCenter), CENSUS.blind.consequence]),
-  );
-  const caveat = section('caveat', H.caveat, `<p>${esc(CENSUS.caveat.intro)}</p><ul>${CENSUS.caveat.points.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`);
+  const blind = note('blind', H.blind, paras([CENSUS.blind.filter(near.lowerKm, near.upperKm, near.orbitCenter), CENSUS.blind.consequence]));
+  const caveat = note('caveat', H.caveat, `<p>${esc(CENSUS.caveat.intro)}</p><ul>${CENSUS.caveat.points.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`);
   let entry = 0;
   const date = snapshotLabel(c.snapshotDate).replace('CelesTrak snapshot, ', '');
   const rest =
-    `<details class="fold"><summary>${esc(CENSUS.restTitle)}</summary><div class="fold-body">` +
+    `<details class="census-note"><summary>${esc(CENSUS.restTitle)}</summary><div class="census-note-body">` +
     `<p>${esc(CENSUS.fromRegister)}</p><p>${esc(CHURCHYARD_INTRO.voluntary)}</p><p>${esc(CHURCHYARD_INTRO.noRetirementDate)}</p></div></details>`;
-  const cols =
-    section('verdicts', H.verdicts, verdictsHtml(c, config, reg.records, date)) +
-    section('era', H.era, eraHtml(c, date)) +
-    section('population', H.population, populationHtml(c)) +
+  // The line that stays in view under the headline chart, with a link that opens the "read the shares with care" note.
+  const shares = `<p class="shares-line" data-shares="line">${esc(CENSUS.shares.before)}<a href="#census-caveat" data-open-note="census-caveat">${esc(CENSUS.shares.link)}</a>${esc(CENSUS.shares.after)}</p>`;
+  const notes =
+    `<section class="census-notes" aria-labelledby="census-notes"><h2 id="census-notes">${esc(CENSUS.notesTitle)}</h2>` +
+    note('population', H.population, populationHtml(c)) +
     borderline +
-    section('orbit', H.orbit, orbitHtml(c, config)) +
-    section('status', H.status, statusHtml(c, reg.records)) +
+    note('orbit', H.orbit, orbitHtml(c, config)) +
+    note('status', H.status, statusHtml(c, reg.records)) +
     gaps +
     blind +
-    caveat;
+    caveat +
+    rest +
+    `</section>`;
   return (
     `<div class="census">` +
     `<div class="census-top"><p class="kicker">${esc(CENSUS.kicker)}</p>${intro}</div>` +
     verdictLegendHtml(config) +
     statsHtml(reg) +
-    section('headline', HEADLINE.heading, headlineHtml(reg.records, config, date), true) +
+    section('headline', HEADLINE.heading, headlineHtml(reg.records, config, date) + shares, true) +
     section('causes', H.causes, causesHtml(reg), true) +
-    `<div class="census-cols">${cols}</div>` +
-    section('owner', H.owner, ownerHtml(c, config, date) + operatorCoverageHtml(reg.records), true) +
-    rest +
+    `<div class="census-pair">${section('verdicts', H.verdicts, verdictsHtml(c, config, reg.records, date))}${section('era', H.era, eraHtml(c, date))}</div>` +
+    section('owner', H.owner, ownerHtml(c, config, date, reg.records), true) +
+    notes +
     `</div>`
   ).replace(/\u00A7 03\.#/g, () => `\u00A7 03.${++entry}`);
 }
-/** Draws the census into `root`. The one control is the owner table's "Show all". */
+/** Draws the census into `root`. Two controls: the owner table's "Show all", and the link that opens a folded note. */
 export function mountCensus(root: HTMLElement, reg: UiRegister): () => void {
   root.innerHTML = censusHtml(reg);
   const onClick = (event: Event): void => {
-    const button = (event.target as Element).closest<HTMLButtonElement>('[data-owners]');
+    const target = event.target as Element;
+    const open = target.closest<HTMLAnchorElement>('a[data-open-note]');
+    if (open !== null) {
+      // A plain #fragment link does nothing when the address already ends in it, so the note is opened here as well.
+      event.preventDefault();
+      const summary = root.querySelector<HTMLElement>(`#${open.dataset['openNote']!}`);
+      const details = summary?.closest('details');
+      if (summary === null || details === null || details === undefined) return;
+      details.open = true;
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#${summary.id}`);
+      summary.scrollIntoView();
+      summary.focus();
+      return;
+    }
+    const button = target.closest<HTMLButtonElement>('[data-owners]');
     if (button === null) return;
     const rest = root.querySelector<HTMLElement>('#owners-rest')!;
     rest.hidden = !rest.hidden;

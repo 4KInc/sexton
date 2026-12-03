@@ -554,6 +554,8 @@ export const CAUSES = {
   intro: (n: number): string =>
     `The ${formatCount(n)} are the retired payloads launched on or after 18 March 2002 that are unquiet or shallow grave, the headline's stones. Each case file quotes its cause from a source that was opened, or says none was found.`,
   caption: (n: number): string => `Cause category of the ${formatCount(n)} payloads in or near the protected zone`,
+  /** The title of the folded part of the cause section: the sentences that explain the table and its limits. */
+  foldTitle: 'How these causes were found',
   columns: { category: 'Cause category', count: 'Payloads' },
   noCase: 'No case file yet',
   noGroup: 'No story stone in the register.',
@@ -583,7 +585,10 @@ export const CENSUS = {
   lead: (date: string): string => `${snapshotLabel(date)}. Every number comes from the register, and every share shows what it is a share of. Heights are perigee (lowest point) above GEO (the 35,786 km belt).`,
   legendLabel: 'The six verdict words, each with its meaning',
   ownersShow: (n: number): string => `Show all ${n} owner codes`,
-  ownersHide: 'Show the top 12 only',
+  ownersHide: (n: number): string => `Show the top ${n} only`,
+  /** The always-visible line under the headline chart, and the title of the folded notes (the link opens "Read the shares with care"). */
+  shares: { before: 'These shares are not a success rate; see ', link: 'Notes on these numbers', after: '.' },
+  notesTitle: 'Notes on these numbers',
   ownerBar: 'Buried, uncertain, other',
   totalLine: 'retired payloads, each with a verdict',
   fromRegister: 'Retired payloads are satellites that SATCAT or the GPZ table lists as not operational. A verdict is given only to them.',

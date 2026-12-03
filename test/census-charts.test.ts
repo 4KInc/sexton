@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { postRuleSummary } from '../src/engine/headline.ts';
 import type { VerdictName } from '../src/engine/types.ts';
-import { METHOD_SECTIONS, verdictCopy, VERDICT_ORDER } from '../src/ui/copy.ts';
+import { CENSUS, METHOD_SECTIONS, verdictCopy, VERDICT_ORDER } from '../src/ui/copy.ts';
 import { formatCount, formatShare } from '../src/ui/format.ts';
 import type { UiRegister } from '../src/ui/register.ts';
 import { censusHtml } from '../src/ui/views/census.ts';
@@ -95,16 +95,17 @@ describe('caveats where they apply', () => {
   });
 });
 describe('the owner table', () => {
-  it('shows the top 12 owner codes with inline bars, and the rest behind "Show all"', () => {
+  it('shows the top 8 owner codes with inline bars, and the rest behind "Show all"', () => {
     const owner = section('owner');
     const bodies = owner.match(/<tbody[^>]*>[\s\S]*?<\/tbody>/g)!;
     expect(bodies).toHaveLength(2);
-    expect(bodies[0]!.match(/<tr>/g)).toHaveLength(12);
+    expect(bodies[0]!.match(/<tr>/g)).toHaveLength(8);
     const total = Object.keys(c.retired.byOwner).length;
-    expect(bodies[1]!.match(/<tr>/g)).toHaveLength(total - 12);
+    expect(bodies[1]!.match(/<tr>/g)).toHaveLength(total - 8);
     expect(bodies[1]).toContain('id="owners-rest"');
     expect(owner).toMatch(/<tbody id="owners-rest" hidden>/);
     expect(owner).toContain(`Show all ${total} owner codes`);
+    expect(owner).toContain('data-hide="Show the top 8 only"');
     expect(owner).toContain('aria-expanded="false" aria-controls="owners-rest"');
     expect(owner.match(/class="ibar-cell"/g)).toHaveLength(total);
     // The biggest owner has the longest bar.
@@ -130,5 +131,44 @@ describe('the table as a ledger', () => {
   it('shows a short chip (the stone and the word) and keeps the meanings in the note above', () => {
     expect(css).toMatch(/\.chip\s*\{[^}]*border-radius:\s*999px/);
     expect(read('src/ui/copy.ts')).toContain("verdictKeySummary: 'The verdict words, and what each one means'");
+  });
+});
+
+describe('the folded notes and the compact page (task 2)', () => {
+  const NOTE_IDS = ['population', 'borderline', 'orbit', 'status', 'gaps', 'blind', 'caveat'];
+  it('keeps the findings in view: the legend, the four figures, the headline chart and one line about the shares', () => {
+    const html = censusHtml(real);
+    const order = ['class="legend-dl"', 'class="stats"', 'id="census-headline"', 'data-shares="line"', 'id="census-causes"', 'id="census-verdicts"', 'id="census-era"', 'id="census-owner"', 'id="census-notes"'].map((k) => html.indexOf(k));
+    expect(order.every((i) => i > 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(html).toContain('These shares are not a success rate; see <a href="#census-caveat" data-open-note="census-caveat">Notes on these numbers</a>.');
+  });
+  it('folds the seven notes into one section of closed <details>, each with its heading as the summary and its old id', () => {
+    const html = censusHtml(real);
+    const notes = html.slice(html.indexOf('<section class="census-notes"'));
+    expect(notes).toContain('<h2 id="census-notes">Notes on these numbers</h2>');
+    for (const id of NOTE_IDS) {
+      expect(notes, id).toMatch(new RegExp(`<details class="census-note"><summary id="census-${id}">`));
+    }
+    expect(notes).not.toMatch(/<details[^>]* open/);
+    for (const id of NOTE_IDS) expect(html.split(`id="census-${id}"`).length - 1, id).toBe(1);
+    // The seven notes sit after the owner table and before nothing else of the findings.
+    expect(html.indexOf('id="census-owner"')).toBeLessThan(html.indexOf('id="census-population"'));
+  });
+  it('keeps every sentence of the folded notes', () => {
+    const html = censusHtml(real);
+    const text = html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/\s+/g, ' ');
+    for (const t of [CENSUS.caveat.intro, ...CENSUS.caveat.points, CENSUS.blind.consequence, CENSUS.gaps.noOrbitNote, CENSUS.fromRegister]) expect(text, t).toContain(t);
+  });
+  it('shows the two bold cause lines and the cause table, with the explanation behind a fold', () => {
+    const html = censusHtml(real);
+    const causes = html.slice(html.indexOf('id="census-causes"'), html.indexOf('id="census-verdicts"'));
+    expect(causes).toContain('data-causes="line"');
+    expect(causes).toContain('<table');
+    expect(causes).toMatch(/<details class="census-note census-note--inline"><summary>How these causes were found<\/summary>/);
+  });
+  it('puts the verdicts and the launch era side by side', () => {
+    const html = censusHtml(real);
+    expect(html).toMatch(/<div class="census-pair"><section[^>]*aria-labelledby="census-verdicts">[\s\S]*<\/section><section[^>]*aria-labelledby="census-era">/);
   });
 });

@@ -31,7 +31,7 @@ A spec of <!-- count:tasks -->40<!-- /count --> tasks, <!-- count:steering:word 
 
 ## Accomplishments
 - A register of 1,764 objects near GEO, with 696 retired payloads each given a verdict.
-- <!-- count:tests -->1296<!-- /count --> tests in <!-- count:files -->64<!-- /count --> files, and mutation testing over the engine ([report](https://github.com/4KInc/sexton/blob/main/docs/mutation-report.md)).
+- <!-- count:tests -->1301<!-- /count --> tests in <!-- count:files -->64<!-- /count --> files, and mutation testing over the engine ([report](https://github.com/4KInc/sexton/blob/main/docs/mutation-report.md)).
 - Case files from opened sources only, every number cited.
 - An MCP server and a Kiro power, install-checked.
 

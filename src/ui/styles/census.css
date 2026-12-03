@@ -1,10 +1,16 @@
 /* The census page: a register. Numbered entries, hairline rules, bars with their numbers written on them in mono. Colours come from tokens.css. */
 .census-top {
-  max-width: 90ch;
-  margin: var(--space-1) 0 var(--space-2);
+  max-width: none;
+  margin: var(--space-1) 0 var(--space-1);
 }
 .census-top p {
-  margin: 0 0 4px;
+  margin: 0 0 2px;
+  max-width: none;
+}
+/* The lead sentence is one line on a wide screen: the figures and the chart come first. */
+.census-top p.lead {
+  font-size: var(--fs-16);
+  line-height: 1.35;
 }
 .census-top p.kicker {
   margin-bottom: 0;
@@ -12,14 +18,14 @@
 /* The six verdict words, with their meanings, once. Every row below shows the word only. */
 .legend-dl {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 var(--space-4);
-  margin: 0 0 var(--space-3);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0 var(--space-2);
+  margin: 0 0 var(--space-1);
   padding: var(--space-1) 0 0;
   border-top: 1px solid var(--rule);
 }
 .legend-dl-row {
-  padding: 6px 0;
+  padding: 2px 0 var(--space-1);
 }
 .legend-dl dt {
   display: flex;
@@ -28,7 +34,7 @@
 }
 .legend-word {
   font-family: var(--font-display);
-  font-size: var(--fs-20);
+  font-size: var(--fs-16);
   line-height: 1.2;
 }
 .legend-dl dd {
@@ -43,14 +49,14 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0 var(--space-4);
   list-style: none;
-  margin: 0 0 var(--space-2);
+  margin: 0 0 var(--space-1);
   padding: 0;
   max-width: none;
 }
 .stat {
   display: grid;
   align-content: start;
-  gap: 4px;
+  gap: 2px;
   padding: var(--space-1) 0;
   border-top: 1px solid var(--rule);
 }
@@ -79,31 +85,67 @@
 }
 /* An entry: a mono number, a serif heading, then the content, set off by a hairline. */
 .census-section {
-  margin: var(--space-3) 0;
+  margin: var(--space-2) 0;
   padding: var(--space-1) 0 0;
   border-top: 1px solid var(--rule);
 }
 .census-section h2 {
   margin: 0 0 var(--space-1);
+  font-size: var(--fs-20);
 }
 .census-section .kicker {
   margin-bottom: 4px;
 }
-.census-cols {
-  columns: 2 26rem;
-  column-gap: var(--space-5);
-}
-.census-cols > .census-section {
-  break-inside: avoid;
+/* The verdict bars and the launch-era bars sit side by side. */
+.census-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 var(--space-5);
 }
 .headline {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--space-2) var(--space-5);
+  gap: var(--space-1) var(--space-5);
   align-items: start;
 }
 .headline p {
   max-width: 68ch;
+  margin: 0 0 6px;
+  font-size: var(--fs-15);
+  line-height: 1.4;
+}
+/* The assumptions line and the blind-spot line are context, so they are a size smaller than the findings. */
+.headline-text p:nth-last-child(-n + 2) {
+  color: var(--bone-soft);
+  font-size: var(--fs-14);
+}
+/* The line that stays in view under the headline chart. */
+.shares-line {
+  margin: var(--space-1) 0 0;
+  max-width: none;
+  color: var(--bone-soft);
+  font-size: var(--fs-14);
+}
+.shares-line a {
+  color: var(--bone);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+/* The two bold lines of the cause section, with their table beside them. */
+.causes-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-1) var(--space-5);
+  align-items: start;
+}
+.causes-lines p {
+  max-width: none;
+  margin: 0 0 6px;
+  font-size: var(--fs-15);
+  line-height: 1.4;
+}
+.causes-layout .table-wrap {
+  margin: 0;
 }
 /* Horizontal bars. The bar is the share of N from 0 to 100; the number is written at its end: n of N (x%). */
 .bars {
@@ -232,18 +274,44 @@
   text-underline-offset: 0.2em;
 }
 /* The validation picture: the published range above Sexton's band and its central share, on one axis from 0 to 100. */
-.fold {
-  margin: var(--space-3) 0 0;
+/* The folded notes: one <details> each, with its § number and heading as the summary. */
+.census-notes {
+  margin: var(--space-2) 0 0;
+  padding: var(--space-1) 0 0;
   border-top: 1px solid var(--rule);
 }
-.fold > summary {
-  padding: var(--space-1) 0;
-  font-family: var(--font-display);
+.census-notes h2 {
+  margin: 0 0 var(--space-1);
   font-size: var(--fs-20);
+  grid-column: 1 / -1;
+}
+/* On a wide screen the folded notes sit in two columns, so the closed list is short. */
+@media (min-width: 901px) {
+  .census-notes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-5);
+    align-items: start;
+  }
+}
+.census-note {
+  border-top: 1px solid var(--rule);
+}
+.census-note > summary {
+  padding: 4px 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-16);
   cursor: pointer;
 }
-.fold-body {
+.census-note > summary .kicker {
+  display: inline-block;
+  margin-right: var(--space-2);
+}
+.census-note-body {
   padding: 0 0 var(--space-2);
+}
+.census-note--inline {
+  margin-top: var(--space-1);
 }
 /* Tables: hairlines, mono numbers. */
 .census .census-table {
@@ -280,6 +348,12 @@
 .census .register-table tbody th {
   font-weight: 400;
 }
+/* Compact rows in the census: the tables are read as a list, and the page is meant to be about two screens. */
+.census .register-table th,
+.census .register-table td {
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
 .census .census-owner {
   min-width: 44rem;
 }
@@ -302,10 +376,31 @@
 .owners-more {
   margin: var(--space-1) 0 0;
 }
+.census-owner-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+}
+.census-owner-foot p {
+  max-width: none;
+  margin: var(--space-1) 0 0;
+}
+/* A medium screen: the legend in two rows of three. */
+@media (max-width: 1200px) {
+  .legend-dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 @media (max-width: 900px) {
   .legend-dl {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 var(--space-2);
+  }
+  .census-pair,
+  .causes-layout {
+    grid-template-columns: minmax(0, 1fr);
   }
   .stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -316,9 +411,6 @@
   }
   .headline {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .census-cols {
-    columns: 1;
   }
   .bar-row {
     grid-template-columns: minmax(0, 1fr);
