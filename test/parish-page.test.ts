@@ -150,7 +150,7 @@ describe('the list', () => {
   it('has the two kinds apart, each alphabetical, with counts only', () => {
     const html = parishIndexHtml(real);
     expect(html.indexOf('Operator (sourced)')).toBeLessThan(html.indexOf('SATCAT owner (country or organisation)'));
-    const names = (kind: string): string[] => [...html.slice(html.indexOf(`data-parish="${kind}"`)).split('</ul>')[0]!.matchAll(/<li><a [^>]*>([^<]+)<\/a>/g)].map((m) => m[1]!.toLowerCase());
+    const names = (kind: string): string[] => [...html.slice(html.indexOf(`data-parish="${kind}"`)).split('</ul>')[0]!.matchAll(/<li><a [^>]*><span class="parish-name">([^<]+)<\/span>/g)].map((m) => m[1]!.toLowerCase());
     expect(names('operators')).toEqual([...names('operators')].sort());
     expect(names('operators')).toHaveLength(groups.operators.length);
     expect(names('owners')).toHaveLength(groups.owners.length);
@@ -200,7 +200,7 @@ describe('the census coverage line', () => {
 describe('the list layout (task 3)', () => {
   const html = parishIndexHtml(real);
   it('gives every list link a title with its full name, in alphabetical order', () => {
-    const links = [...html.matchAll(/<li><a href="([^"]+)" title="([^"]*)">([^<]*)<\/a>/g)];
+    const links = [...html.matchAll(/<li><a class="parish-row" href="([^"]+)" title="([^"]*)" aria-label="[^"]*"><span class="parish-name">([^<]*)<\/span>/g)];
     expect(links.length).toBeGreaterThan(50);
     for (const m of links) expect(m[2], m[1]).toBe(m[3]);
     const ops = [...html.slice(html.indexOf('data-parish="operators"'), html.indexOf('id="parish-owners"')).matchAll(/title="([^"]*)"/g)].map((m) => m[1]!);
@@ -208,9 +208,16 @@ describe('the list layout (task 3)', () => {
     const owners = [...html.slice(html.indexOf('data-parish="owners"')).matchAll(/title="([^"]*)"/g)].map((m) => m[1]!);
     expect(owners).toEqual(groups.owners.map((o) => (o.key === OWNER_NOT_GIVEN ? PARISH.notGiven : o.key)));
   });
-  it('shows an owner count as the number alone, with the other words for a screen reader, and an operator count in full', () => {
-    expect(html).toMatch(/<span class="mono parish-count">181<span class="visually-hidden"> retired payloads<\/span><\/span>/);
-    expect(html).toMatch(/<span class="mono parish-count">1 retired payload<\/span>/);
+  it('shows every count as the number alone, with the other words for a screen reader, inside the same link as the name', () => {
+    expect(html).toContain('aria-label="US, 181 retired payloads"><span class="parish-name">US</span><span class="mono parish-count">181</span>');
+    expect(html).toContain('aria-label="NASA, 1 retired payload"><span class="parish-name">NASA</span><span class="mono parish-count">1</span>');
+    expect(html).not.toMatch(/<span class="mono parish-count">\d+ retired/);
+    expect(html).not.toContain('visually-hidden');
+  });
+  it('puts the label "Retired payloads" over each list once, hidden from a screen reader, and not in any cell', () => {
+    expect(PARISH.countLabel).toBe('Retired payloads');
+    expect(html.match(/<p class="parish-unit" aria-hidden="true">Retired payloads<\/p>/g)).toHaveLength(2);
+    expect(html.match(/Retired payloads/g)).toHaveLength(2);
   });
   it('has one sentence in the lead and in each note', () => {
     for (const t of [PARISH.indexLead, PARISH.operators.note, PARISH.owners.note]) expect(t.match(/[.!?](\s|$)/g)?.length, t).toBe(1);
@@ -218,9 +225,9 @@ describe('the list layout (task 3)', () => {
     expect(PARISH.operators.note).toMatch(/only where a source that was opened names it/);
     expect(PARISH.owners.note).toMatch(/exactly as SATCAT gives them/);
   });
-  it('sets the operators in 4, 2 and 1 columns and the owner codes in 8, 4 and 2, across the full width', () => {
+  it('sets the operators in 3, 2 and 1 columns and the owner codes in 8, 4 and 2, across the full width', () => {
     const css = readFileSync(join(ROOT, 'src/ui/styles/parish.css'), 'utf8');
-    expect(css).toMatch(/\.parish-list \{[^}]*grid-template-columns: repeat\(4, minmax\(0, 1fr\)\);[^}]*max-width: none;/);
+    expect(css).toMatch(/\.parish-list \{[^}]*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);[^}]*max-width: none;/);
     expect(css).toMatch(/\.parish-list--owners \{\s*grid-template-columns: repeat\(8, minmax\(0, 1fr\)\);/);
     expect(css).toMatch(/max-width: 1199px\) \{\s*\.parish-list \{\s*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);\s*\}\s*\.parish-list--owners \{\s*grid-template-columns: repeat\(4,/);
     expect(css).toMatch(/max-width: 599px\) \{\s*\.parish-list \{\s*grid-template-columns: minmax\(0, 1fr\);\s*\}\s*\.parish-list--owners \{\s*grid-template-columns: repeat\(2,/);

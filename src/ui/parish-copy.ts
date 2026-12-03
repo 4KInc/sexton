@@ -14,6 +14,8 @@ export const PARISH = {
     note: 'Codes are shown exactly as SATCAT gives them; a code may name a country or an organisation, not the operator.',
   },
   notGiven: 'Owner not given',
+  /** The column label over each list. Each count is the bare number; a screen reader still hears "ISRO, 10 retired payloads". */
+  countLabel: 'Retired payloads',
   groupCount: (n: number): string => `${formatCount(n)} retired ${n === 1 ? 'payload' : 'payloads'}`,
   allGroups: 'All groups',
   printTitle: 'Parish register',

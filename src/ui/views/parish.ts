@@ -31,21 +31,20 @@ const orbitDecimals = (r: SatRecord): number => (r.orbitSource.kind === 'GP' ? 1
 /** The list of groups: operators first, then SATCAT owner codes, each alphabetical, with counts only. */
 export function parishIndexHtml(reg: UiRegister): string {
   const { operators, owners } = parishGroups(reg.records);
-  // One line each: the name (cut with an ellipsis when it is long, its full text in `title`) and the count, right-aligned.
-  // An owner code is short, so its count is the number alone, with the rest of the words for a screen reader.
+  // One line each: the name and the count as a bare number, right-aligned, both inside one link whose label is "ISRO, 10 retired
+  // payloads". A name too long for its cell is cut with an ellipsis (its full text is in `title`).
   const item = (scope: 'operator' | 'owner', key: string, count: number): string => {
     const name = scope === 'owner' && key === OWNER_NOT_GIVEN ? PARISH.notGiven : key;
-    const words = PARISH.groupCount(count);
-    const shown = scope === 'owner' ? `${esc(formatCount(count))}<span class="visually-hidden"> ${esc(words.slice(formatCount(count).length + 1))}</span>` : esc(words);
-    return `<li><a href="${esc(parishHash(scope, key))}" title="${esc(name)}">${esc(name)}</a> <span class="mono parish-count">${shown}</span></li>`;
+    return `<li><a class="parish-row" href="${esc(parishHash(scope, key))}" title="${esc(name)}" aria-label="${esc(`${name}, ${PARISH.groupCount(count)}`)}"><span class="parish-name">${esc(name)}</span><span class="mono parish-count">${esc(formatCount(count))}</span></a></li>`;
   };
+  const unit = `<p class="parish-unit" aria-hidden="true">${esc(PARISH.countLabel)}</p>`;
   const ops =
     operators.length === 0 ? `<p>${esc(PARISH.operators.none)}</p>` : `<ul class="parish-list" data-parish="operators">${operators.map((o) => item('operator', o.key, o.count)).join('')}</ul>`;
   return (
     `<div class="parish">` +
     `<p class="lead">${esc(PARISH.indexLead)}</p>` +
-    `<section class="parish-block" aria-labelledby="parish-operators"><h2 id="parish-operators">${esc(PARISH.operators.heading)}</h2><p>${esc(PARISH.operators.note)}</p>${ops}</section>` +
-    `<section class="parish-block" aria-labelledby="parish-owners"><h2 id="parish-owners">${esc(PARISH.owners.heading)}</h2><p>${esc(PARISH.owners.note)}</p>` +
+    `<section class="parish-block" aria-labelledby="parish-operators"><h2 id="parish-operators">${esc(PARISH.operators.heading)}</h2><p>${esc(PARISH.operators.note)}</p>${operators.length === 0 ? '' : unit}${ops}</section>` +
+    `<section class="parish-block" aria-labelledby="parish-owners"><h2 id="parish-owners">${esc(PARISH.owners.heading)}</h2><p>${esc(PARISH.owners.note)}</p>${unit}` +
     `<ul class="parish-list parish-list--owners" data-parish="owners">${owners.map((o) => item('owner', o.key, o.count)).join('')}</ul></section>` +
     `<p class="parish-caveats">${esc(CHURCHYARD_INTRO.blindSpot)} ${esc(CHURCHYARD_INTRO.voluntary)}</p>` +
     `</div>`
