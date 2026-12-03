@@ -18,19 +18,20 @@
   margin: 0;
   font-size: var(--fs-20);
 }
-/* The operators fill the full width in columns, alphabetical down each column: 4 at 1440, 2 at 768, 1 at 390. The owner codes are
-   shorter and denser: 8, 4 and 2. */
+/* The operators fill the full width in columns, alphabetical along each row: 4 at 1440, 2 at 768, 1 at 390. The owner codes are
+   shorter and denser: 8, 4 and 2. (A grid, not CSS columns: WebKit leaves a tall empty gap under a multi-column list.) */
 .parish-list {
-  column-count: 4;
-  column-gap: var(--space-4);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 var(--space-4);
   margin: 0;
   padding: 0;
   max-width: none;
   list-style: none;
 }
 .parish-list--owners {
-  column-count: 8;
-  column-gap: var(--space-3);
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0 var(--space-3);
 }
 /* A name and its count share one line. The name is cut with an ellipsis (its full text is in the link's title). */
 .parish-list li {
@@ -39,7 +40,6 @@
   justify-content: space-between;
   gap: var(--space-1);
   min-width: 0;
-  break-inside: avoid;
   border-bottom: 1px solid var(--rule);
   padding: 4px 0;
 }
@@ -58,19 +58,19 @@
 }
 @media (max-width: 1199px) {
   .parish-list {
-    column-count: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .parish-list--owners {
-    column-count: 4;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 @media (max-width: 599px) {
   .parish-list {
-    column-count: 1;
+    grid-template-columns: minmax(0, 1fr);
   }
   .parish-list--owners {
-    column-count: 2;
-    column-gap: var(--space-2);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--space-2);
   }
 }
 @media print {

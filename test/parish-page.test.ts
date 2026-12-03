@@ -220,10 +220,10 @@ describe('the list layout (task 3)', () => {
   });
   it('sets the operators in 4, 2 and 1 columns and the owner codes in 8, 4 and 2, across the full width', () => {
     const css = readFileSync(join(ROOT, 'src/ui/styles/parish.css'), 'utf8');
-    expect(css).toMatch(/\.parish-list \{[^}]*column-count: 4;[^}]*max-width: none;/);
-    expect(css).toMatch(/\.parish-list--owners \{\s*column-count: 8;/);
-    expect(css).toMatch(/max-width: 1199px\) \{\s*\.parish-list \{\s*column-count: 2;\s*\}\s*\.parish-list--owners \{\s*column-count: 4;/);
-    expect(css).toMatch(/max-width: 599px\) \{\s*\.parish-list \{\s*column-count: 1;\s*\}\s*\.parish-list--owners \{\s*column-count: 2;/);
+    expect(css).toMatch(/\.parish-list \{[^}]*grid-template-columns: repeat\(4, minmax\(0, 1fr\)\);[^}]*max-width: none;/);
+    expect(css).toMatch(/\.parish-list--owners \{\s*grid-template-columns: repeat\(8, minmax\(0, 1fr\)\);/);
+    expect(css).toMatch(/max-width: 1199px\) \{\s*\.parish-list \{\s*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);\s*\}\s*\.parish-list--owners \{\s*grid-template-columns: repeat\(4,/);
+    expect(css).toMatch(/max-width: 599px\) \{\s*\.parish-list \{\s*grid-template-columns: minmax\(0, 1fr\);\s*\}\s*\.parish-list--owners \{\s*grid-template-columns: repeat\(2,/);
     expect(css).toMatch(/text-overflow: ellipsis;/);
     expect(css).not.toMatch(/max-width: 76rem/);
   });

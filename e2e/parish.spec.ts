@@ -10,9 +10,10 @@ for (const size of SIZES) {
   test(`at ${size.width} px the operators run in ${size.ops} column(s), the owner codes in ${size.owners}, one line each, in a short page`, async ({ page }) => {
     await page.setViewportSize({ width: size.width, height: size.height });
     await open(page, 'parish');
+    // The number of columns is the number of distinct left edges among the list's entries.
     const columns = await page.evaluate(() => ({
-      ops: getComputedStyle(document.querySelector('[data-parish="operators"]')!).columnCount,
-      owners: getComputedStyle(document.querySelector('[data-parish="owners"]')!).columnCount,
+      ops: String(new Set([...document.querySelectorAll('[data-parish="operators"] li')].map((li) => Math.round(li.getBoundingClientRect().left))).size),
+      owners: String(new Set([...document.querySelectorAll('[data-parish="owners"] li')].map((li) => Math.round(li.getBoundingClientRect().left))).size),
       opsWidth: document.querySelector('[data-parish="operators"]')!.getBoundingClientRect().width,
       mainWidth: document.querySelector('main')!.getBoundingClientRect().width,
     }));
