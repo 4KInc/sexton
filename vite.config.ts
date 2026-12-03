@@ -5,6 +5,7 @@ import type { Plugin } from 'vite';
 import type { Register } from './src/engine/types.ts';
 import { checkCaseDir } from './scripts/check-cases.ts';
 import { registerText } from './scripts/register-source.ts';
+import { deepRoutes, FIXED_ROUTES } from './scripts/route-paths.ts';
 import { fillIndexHtml } from './scripts/static-page.ts';
 
 const BASE = '/sexton/';
@@ -43,20 +44,21 @@ function registerPlugin(): Plugin {
   };
 }
 
-/** The routes with a fixed path. GitHub Pages has no fallback to the home page, so each gets its own copy of index.html (a 200, not a 404). */
-export const FIXED_ROUTES = ['table', 'census', 'method', 'parish'] as const;
 /**
- * After a build that writes files: <route>/index.html for each fixed route, and 404.html for every other path (a ledger at sat/<NORAD>, an
- * operator or owner page, a mistyped address). GitHub Pages serves 404.html for those, and the app reads the path and draws the right page.
- * Every copy is the same file, so the page without JavaScript is the same on all of them.
+ * After a build that writes files: a copy of index.html for each fixed route, for every ledger (sat/<NORAD>) and for every operator and owner
+ * page, so GitHub Pages answers each with 200. 404.html is the same file again, for any other path (a mistyped address, an operator whose name
+ * has a slash): Pages serves it with status 404, and the app reads the path and draws the page or the not-found page. Every copy is the same
+ * file, so the page without JavaScript is the same on all of them.
  */
 function routeCopiesPlugin(): Plugin {
   let outDir = 'dist';
+  let root = process.cwd();
   let write = true;
   return {
     name: 'sexton-route-copies',
     apply: 'build',
     configResolved(config) {
+      root = config.root;
       outDir = resolve(config.root, config.build.outDir);
       write = config.build.write !== false;
     },
@@ -64,7 +66,9 @@ function routeCopiesPlugin(): Plugin {
       const index = join(outDir, 'index.html');
       // A build that stopped (a bad case file) wrote no index.html, and its own error is the one to show.
       if (!write || !existsSync(index)) return;
-      for (const to of [...FIXED_ROUTES.map((r) => join(outDir, r, 'index.html')), join(outDir, '404.html')]) {
+      const records = (JSON.parse(registerText(root).text) as Register).records;
+      const folders = [...FIXED_ROUTES, ...deepRoutes(records)];
+      for (const to of [...folders.map((r) => join(outDir, r, 'index.html')), join(outDir, '404.html')]) {
         mkdirSync(dirname(to), { recursive: true });
         copyFileSync(index, to);
       }

@@ -44,7 +44,7 @@ The IADC guidelines are voluntary. The FCC rule (47 CFR § 25.283) applies only 
 - [AG Grid Community](https://www.ag-grid.com/) 36.3.0 (MIT) for the desktop table. It loads only when `/sexton/table` opens wider than 600 px. Phones, print and a failed load get the plain HTML table.
 - [marked](https://marked.js.org/) (MIT) renders the method page and the case files.
 - Fonts: IM FELL English, IBM Plex Sans and IBM Plex Mono, self-hosted, SIL Open Font License 1.1.
-- Tests: Vitest and fast-check. `npm test` runs <!-- count:tests -->1305<!-- /count --> tests in <!-- count:files -->64<!-- /count --> files, then the language check.
+- Tests: Vitest and fast-check. `npm test` runs <!-- count:tests -->1308<!-- /count --> tests in <!-- count:files -->64<!-- /count --> files, then the language check.
 
 Every package and its licence is in [THIRD_PARTY.md](THIRD_PARTY.md).
 
