@@ -39,7 +39,7 @@ describe('docs/devpost-draft.md', () => {
     expect(draft).toContain('DA 23-888, ¶1');
   });
   it('carries the limits, the spot-check wording and the three links', () => {
-    for (const part of ['only sees objects still near GEO', 'no retirement dates', 'voluntary', 'spot check, not a calibration', 'https://4kinc.github.io/sexton/', 'https://github.com/4KInc/sexton', 'https://4kinc.github.io/sexton/#/method']) expect(draft, part).toContain(part);
+    for (const part of ['only sees objects still near GEO', 'no retirement dates', 'voluntary', 'spot check, not a calibration', 'https://4kinc.github.io/sexton/', 'https://github.com/4KInc/sexton', 'https://4kinc.github.io/sexton/method']) expect(draft, part).toContain(part);
   });
   it('names no judging word and gives no retirement date', () => {
     expect(findHits(draft, 'devpost-draft')).toEqual([]);

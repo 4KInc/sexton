@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { parseHash } from '../src/ui/router.ts';
+import { parsePath } from '../src/ui/router.ts';
 import vitestConfig from '../vitest.config.ts';
 import { ROUTES, VIEWPORTS } from '../e2e/support.ts';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -43,9 +43,9 @@ describe('the browser checks are not part of npm test', () => {
 
 describe('what the browser checks visit', () => {
   it('every kind of route is covered: the churchyard, the table, a ledger, the census, the method page, and the parish list, an operator and an owner code', () => {
-    const kinds = new Set(ROUTES.map((r) => { const p = parseHash(r.hash); return p.name === 'parish' ? `parish-${p.scope}` : p.name; }));
+    const kinds = new Set(ROUTES.map((r) => { const p = parsePath(`/sexton/${r.path}`); return p.name === 'parish' ? `parish-${p.scope}` : p.name; }));
     expect(kinds).toEqual(new Set(['churchyard', 'table', 'sat', 'census', 'method', 'parish-index', 'parish-operator', 'parish-owner']));
-    for (const r of ROUTES) expect(parseHash(r.hash).name, r.name).not.toBe('notfound');
+    for (const r of ROUTES) expect(parsePath(`/sexton/${r.path}`).name, r.name).not.toBe('notfound');
   });
   it('the operator and the owner it names exist in the register', () => {
     const reg = JSON.parse(read('data/register.json')) as { records: { owner: string | null; operator?: string | null }[] };

@@ -1,5 +1,6 @@
 // Filters, search and table sort, kept in the hash query (design 5.4, 5.5, R6.8).
 // Pure: no DOM. Both views read the same state and call the same applyFilters, so they show the same set.
+import { hrefOf } from './base.ts';
 import type { SatRecord, VerdictName } from '../engine/types.ts';
 import { VERDICT_ORDER } from './copy.ts';
 
@@ -130,10 +131,9 @@ export function toQuery(state: ViewState): URLSearchParams {
   return out;
 }
 
-/** "#/table?owner=US", or "#/" when the query is empty. `path` is "" for the churchyard. */
-export function hashFor(path: '' | 'table', state: ViewState): string {
-  const qs = toQuery(state).toString();
-  return `#/${path}${qs === '' ? '' : `?${qs}`}`;
+/** "/sexton/table?owner=US", or "/sexton/" when the query is empty. `path` is "" for the churchyard. */
+export function hrefFor(path: '' | 'table', state: ViewState): string {
+  return hrefOf(path, toQuery(state).toString());
 }
 
 export const hasFilters = (f: Filters): boolean =>

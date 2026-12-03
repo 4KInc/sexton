@@ -13,9 +13,9 @@ Video: TODO(owner)
 | ![The ledger for EchoStar 7 (NORAD 27378), with the verdict, the threshold maths, the assumptions and the Cite this block](docs/img/ledger.png) | ![The census page](docs/img/census.png) | ![The printed exhumation report for EchoStar 7](docs/img/exhumation-report.png) |
 
 ## Who uses it and for what
-- **Journalist:** which retired satellites of one operator are still in or near the zone? Start at [the parish page](https://4kinc.github.io/sexton/#/parish).
-- **Regulator or licensing staff:** one satellite's orbit against the IADC threshold, with assumptions and data age. Example: [the ledger for NORAD 27378](https://4kinc.github.io/sexton/#/sat/27378).
-- **Researcher:** get the data. Use the CSV export on [the table page](https://4kinc.github.io/sexton/#/table), [data/register.json](https://4kinc.github.io/sexton/register.json), or [the MCP server](#use-it-from-an-ai-assistant).
+- **Journalist:** which retired satellites of one operator are still in or near the zone? Start at [the parish page](https://4kinc.github.io/sexton/parish).
+- **Regulator or licensing staff:** one satellite's orbit against the IADC threshold, with assumptions and data age. Example: [the ledger for NORAD 27378](https://4kinc.github.io/sexton/sat/27378).
+- **Researcher:** get the data. Use the CSV export on [the table page](https://4kinc.github.io/sexton/table), [data/register.json](https://4kinc.github.io/sexton/register.json), or [the MCP server](#use-it-from-an-ai-assistant).
 
 For debris researchers, journalists, regulators and anyone curious. 36 of the 131 retired payloads launched since the 2002 FCC rule are still in or near the protected zone around GEO, below the IADC disposal threshold under the stated assumptions.
 
@@ -41,10 +41,10 @@ The IADC guidelines are voluntary. The FCC rule (47 CFR § 25.283) applies only 
 ## Built with
 
 - Vite and TypeScript (strict), no UI framework. The churchyard is hand-built SVG. Static site on GitHub Pages: no backend, no accounts, no analytics.
-- [AG Grid Community](https://www.ag-grid.com/) 36.3.0 (MIT) for the desktop table. It loads only when `#/table` opens wider than 600 px. Phones, print and a failed load get the plain HTML table.
+- [AG Grid Community](https://www.ag-grid.com/) 36.3.0 (MIT) for the desktop table. It loads only when `/sexton/table` opens wider than 600 px. Phones, print and a failed load get the plain HTML table.
 - [marked](https://marked.js.org/) (MIT) renders the method page and the case files.
 - Fonts: IM FELL English, IBM Plex Sans and IBM Plex Mono, self-hosted, SIL Open Font License 1.1.
-- Tests: Vitest and fast-check. `npm test` runs <!-- count:tests -->1250<!-- /count --> tests in <!-- count:files -->62<!-- /count --> files, then the language check.
+- Tests: Vitest and fast-check. `npm test` runs <!-- count:tests -->1296<!-- /count --> tests in <!-- count:files -->64<!-- /count --> files, then the language check.
 
 Every package and its licence is in [THIRD_PARTY.md](THIRD_PARTY.md).
 

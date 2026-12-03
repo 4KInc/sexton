@@ -53,7 +53,7 @@ describe('cause counts on every group page', () => {
   it('shows Intelsat as 2 of 4 failed in orbit or broke up', () => {
     const html = parishPageHtml(real, 'operator', 'Intelsat');
     expect(html).toMatch(/data-parish-cause="failed in orbit or broke up before disposal">2 of 4</);
-    expect(html).toContain('href="#/parish/owner/ITSO"');
+    expect(html).toContain('href="/sexton/parish/owner/ITSO"');
   });
   it('shows ITSO with cause counts, mostly without a case file, and a link to the operator group', () => {
     const page = parishOf(real.records, { kind: 'owner', key: 'ITSO' });
@@ -69,7 +69,7 @@ describe('cause counts on every group page', () => {
     expect(onOrAfter.noCase).toBe(5);
     expect(before.noCase).toBe(53);
     expect(Object.values(before.byCause).every((n) => n === 0)).toBe(true);
-    expect(parishPageHtml(real, 'owner', 'ITSO')).toContain('href="#/parish/op/Intelsat"');
+    expect(parishPageHtml(real, 'owner', 'ITSO')).toContain('href="/sexton/parish/op/Intelsat"');
   });
   it('adds a cause column to the CSV', () => {
     const csv = parishCsv(real, 'operator', 'Intelsat');

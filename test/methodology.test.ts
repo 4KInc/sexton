@@ -1,5 +1,5 @@
 // The methodology page (Task 15, design 5.9, R9): docs/methodology.md matches the config, covers
-// what the real data showed, uses only checked links, and renders at #/method.
+// what the real data showed, uses only checked links, and renders at /sexton/method.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -209,7 +209,7 @@ describe('methodology.md language', () => {
   });
 });
 
-describe('the page at #/method', () => {
+describe('the page at /sexton/method', () => {
   it('is a route', () => {
     expect(parseHash('#/method').name).toBe('method');
   });
@@ -241,12 +241,12 @@ describe('the page at #/method', () => {
     expect(html).toContain('<p class="cite-link">LINK NEEDED</p>');
     expect(html).not.toContain('<th scope="col">Link</th>');
   });
-  it('has a contents list built from the headings, which moves the page without changing the hash route', () => {
+  it('has a contents list built from the headings, which moves the page and keeps the address', () => {
     const entries = headingsOf(html);
     expect(entries.map((e) => e.text)).toContain('Formulas');
     expect(entries.filter((e) => e.level === 2).length).toBeGreaterThan(10);
     const toc = html.slice(html.indexOf('<details class="toc">'), html.indexOf('</details>'));
-    for (const e of entries) expect(toc).toContain(`<a href="#/method" data-toc="${e.id}">`);
+    for (const e of entries) expect(toc).toContain(`<a href="#${e.id}" data-toc="${e.id}">`);
     expect(new Set(entries.map((e) => e.id)).size).toBe(entries.length);
     // Every id in the contents is on a heading in the text.
     for (const e of entries) expect(html).toContain(`id="${e.id}"`);

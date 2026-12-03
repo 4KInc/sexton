@@ -18,7 +18,7 @@ const FIRST_SCREEN: Record<string, string> = {
 for (const route of ROUTES) {
   test(`no sideways scroll at 390 px: ${route.name}`, async ({ page }) => {
     await page.setViewportSize(PHONE);
-    await open(page, route.hash);
+    await open(page, route.path);
     const { scrollWidth, innerWidth } = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth }));
     expect(scrollWidth, `${route.name}: the page is ${scrollWidth} px wide on a ${innerWidth} px screen`).toBeLessThanOrEqual(innerWidth);
   });
@@ -28,7 +28,7 @@ for (const route of ROUTES) {
   for (const viewport of VIEWPORTS) {
     test(`the first screen shows the picture or the key numbers: ${route.name} at ${viewport.width}x${viewport.height}`, async ({ page }) => {
       await page.setViewportSize(viewport);
-      await open(page, route.hash);
+      await open(page, route.path);
       const selector = FIRST_SCREEN[route.name]!;
       const box = await page.locator(selector).first().boundingBox();
       expect(box, `${route.name}: nothing matches ${selector}`).not.toBeNull();
@@ -42,7 +42,7 @@ for (const route of ROUTES) {
 for (const width of [1440, 1280, 1024, 390]) {
   test(`the headline is two lines and breaks only between phrases at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
-    await open(page, '#/');
+    await open(page, '');
     const box = await page.evaluate(() => {
       const figure = document.querySelector('.headline-figure')!.getBoundingClientRect();
       const label = document.querySelector('.headline-label')!.getBoundingClientRect();
@@ -60,7 +60,7 @@ for (const width of [1440, 1280, 1024, 390]) {
 }
 test('the opening still counts the headline up to the final figure', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await open(page, '#/?demo=1', { keepIntro: true });
+  await open(page, '?demo=1', { keepIntro: true });
   const figure = page.locator('.headline-figure');
   await expect(figure).toHaveText('36 of 131', { timeout: 20_000 });
   await expect(figure).not.toHaveAttribute('aria-hidden', 'true');

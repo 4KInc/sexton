@@ -17,16 +17,16 @@ export function headingsOf(html: string): Entry[] {
     text: m[3]!.replace(/<[^>]*>/g, ''),
   }));
 }
-/** The contents list. Links keep the hash route (`#/method`) and a script moves the page, because a bare `#id` would be read as a route. */
+/** The contents list. Each link is a real in-page anchor (`#id`); a script also opens the folded section and moves focus to its heading. */
 export function tocHtml(entries: readonly Entry[]): string {
   const items = entries
-    .map((e) => `<li class="toc-${e.level}"><a href="#/method" data-toc="${esc(e.id)}">${esc(e.text)}</a></li>`)
+    .map((e) => `<li class="toc-${e.level}"><a href="#${esc(e.id)}" data-toc="${esc(e.id)}">${esc(e.text)}</a></li>`)
     .join('');
   return `<details class="toc"><summary>${esc(METHOD.contents)}</summary><nav aria-label="${esc(METHOD.contents)}"><ul>${items}</ul></nav></details>`;
 }
 /**
  * The page body for a document text. Each section is an expander (a <details>) that holds its own heading, so a link to
- * `#/method?s=<heading id>` can open it. "At a glance" starts open. The document is the only content, so the page cannot drift from the file.
+ * `/sexton/method?s=<heading id>` can open it. "At a glance" starts open. The document is the only content, so the page cannot drift from the file.
  */
 export function methodHtml(text: string = METHODOLOGY): string {
   const doc = renderDocument(text, METHOD.tableLabel);

@@ -6,7 +6,7 @@ for (const route of ROUTES) {
   for (const viewport of VIEWPORTS) {
     test(`axe: ${route.name} at ${viewport.width}x${viewport.height}`, async ({ page, browserName }) => {
       await page.setViewportSize(viewport);
-      await open(page, route.hash);
+      await open(page, route.path);
       const problems = await axeProblems(page, { route: route.name, viewport, browser: browserName });
       expect(problems, problems.join('\n')).toEqual([]);
     });
@@ -16,7 +16,7 @@ for (const route of ROUTES) {
 test('axe: churchyard with a stone selected and its card showing', async ({ page, browserName }) => {
   const viewport = VIEWPORTS[0]!;
   await page.setViewportSize(viewport);
-  await open(page, '#/');
+  await open(page, '');
   await page.locator('a.stone-link[data-norad="27378"]').focus();
   await page.keyboard.press('Enter');
   await page.waitForSelector('.card, [data-card]', { timeout: 10_000 }).catch(() => undefined);
@@ -27,7 +27,7 @@ test('axe: churchyard with a stone selected and its card showing', async ({ page
 test('axe: churchyard with a story stone hovered and focused, tooltip showing', async ({ page, browserName }) => {
   const viewport = VIEWPORTS[0]!;
   await page.setViewportSize(viewport);
-  await open(page, '#/');
+  await open(page, '');
   const stone = page.locator('a.stone-link[data-norad="27516"]');
   await stone.focus();
   await stone.hover();
@@ -35,10 +35,10 @@ test('axe: churchyard with a story stone hovered and focused, tooltip showing', 
   const problems = await axeProblems(page, { route: 'churchyard', state: 'story stone hovered and focused', viewport, browser: browserName });
   expect(problems, problems.join('\n')).toEqual([]);
 });
-for (const [name, hash] of [['churchyard', '#/'], ['table', '#/table']] as const) {
+for (const [name, path] of [['churchyard', ''], ['table', 'table']] as const) {
   test(`axe: ${name} with the filter panel open at the phone size`, async ({ page, browserName }) => {
     await page.setViewportSize(PHONE);
-    await open(page, hash);
+    await open(page, path);
     await page.locator('[data-filter-toggle]').click();
     await page.waitForSelector('#filters[data-open]');
     const problems = await axeProblems(page, { route: name, state: 'filter panel open', viewport: PHONE, browser: browserName });

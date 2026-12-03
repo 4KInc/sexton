@@ -59,7 +59,9 @@ describe('deploy/nginx.conf', () => {
     expect(conf).toMatch(/location = \/sexton \{\s*return 301 \/sexton\/;/);
     expect(conf).toMatch(/location \^~ \/sexton\/assets\/ \{\s*expires 1y;/);
     expect(conf).toMatch(/location ~ \^\/sexton\/\.\*\\\.html\$ \{\s*expires -1;/);
-    expect(conf).toMatch(/location \/sexton\/ \{[^}]*try_files \$uri \$uri\/ =404;/);
+    expect(conf).toMatch(/location \/sexton\/ \{[^}]*try_files \$uri \$uri\/ \/sexton\/index\.html;/);
+    // Files stay exact: a missing asset, register.json or image is a 404, never the home page.
+    expect(conf).toMatch(/location ~\* \^\/sexton\/\.\+\\\.\(json\|png[^)]*\)\$ \{\s*try_files \$uri =404;/);
     expect(conf).toMatch(/location \/ \{\s*return 404;/);
   });
   it('comments every block in plain words', () => {
@@ -108,6 +110,7 @@ describe('scripts/smoke-cloud-run.sh', () => {
     if (url === '/sexton/register.json') return set(200, { 'Content-Type': broken === 'json' ? 'text/plain' : 'application/json' }, '{}');
     if (url === '/sexton/og-cover.png') return set(200, { 'Content-Type': 'image/png' }, 'x');
     if (url === '/sexton/assets/index-abc.js') return set(200, { 'Content-Type': 'application/javascript', 'Cache-Control': broken === 'cache' ? 'no-cache' : 'max-age=31536000' }, '1');
+    if (url === '/sexton/sat/27378') return broken === 'deep' ? set(404, { 'Content-Type': 'text/html' }) : set(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-cache' }, '<html></html>');
     return set(broken === '404' ? 200 : 404, { 'Content-Type': 'text/plain' });
   };
   const smoke = async (broken: string | null): Promise<{ status: number | null; out: string }> => {
@@ -131,7 +134,7 @@ describe('scripts/smoke-cloud-run.sh', () => {
   it('needs an address', () => {
     expect(spawnSync('bash', [join(ROOT, 'scripts/smoke-cloud-run.sh')], { encoding: 'utf8' }).status).not.toBe(0);
   });
-  it.each([[null, 0], ['root', 1], ['json', 1], ['cache', 1], ['404', 1]] as const)('against a service with fault %s exits %i', async (fault, want) => {
+  it.each([[null, 0], ['root', 1], ['json', 1], ['cache', 1], ['404', 1], ['deep', 1]] as const)('against a service with fault %s exits %i', async (fault, want) => {
     const run = await smoke(fault);
     expect(run.status, run.out).toBe(want);
   }, 60_000);

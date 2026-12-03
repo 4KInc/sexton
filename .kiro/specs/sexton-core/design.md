@@ -283,19 +283,16 @@ The values above are illustrative, apart from p, q and e, which come from spike 
 ## 5. Site
 
 ### 5.1 Routes (R7.2)
-
-The site uses **hash routes**, which work on GitHub Pages with no server and no 404 trick:
-
+Changed 2026-12-02: the site uses **path routes** under `/sexton/`, with the History API (it used hash routes before). An old `#/...` address still works: on load it is turned into its path form with `history.replaceState`, with the query kept. Links are real `href`s, and the router handles a plain click without a reload. Back and Forward work.
 | Route | View |
 | --- | --- |
-| `#/` | Churchyard, with filters as query parameters: `#/?verdict=buried&owner=US&era=before&q=intelsat` |
-| `#/table` | The same data as a table, with the same filters |
-| `#/sat/27378` | Ledger for one object |
-| `#/census` | Census and the comparison with ESA and Roberts |
-| `#/method` | Methodology and honesty page |
-
-Prebuilt pages per object would also work and would give better link previews. They would cost a build step for about 2,000 pages and slow every deploy. Hash routes are simpler and enough for 5 days.
-
+| `/sexton/` | Churchyard, with filters as query parameters: `/sexton/?verdict=buried&owner=US&era=before&q=intelsat` |
+| `/sexton/table` | The same data as a table, with the same filters |
+| `/sexton/sat/27378` | Ledger for one object |
+| `/sexton/census` | Census |
+| `/sexton/parish`, `/sexton/parish/op/<name>`, `/sexton/parish/owner/<code>` | The parish register: the list, one sourced operator, one SATCAT owner code |
+| `/sexton/method` | Methodology and honesty page |
+**GitHub Pages has no fallback to the home page.** The build writes `table/index.html`, `census/index.html`, `method/index.html` and `parish/index.html` (copies of `index.html`, so they return 200) and `404.html` (also a copy, so the dynamic paths `sat/<NORAD>`, `parish/op/<name>` and `parish/owner/<code>` load the app, which reads the path and draws the page; Pages sends these with status 404). Every copy carries the same page without JavaScript. On Cloud Run, nginx falls back to `/sexton/index.html` for any path that is not a file, so deep links and reloads return 200, while a missing asset or `register.json` stays a 404. A trailing slash (`/sexton/table/`, which Pages produces for a folder) is removed by the router.
 ### 5.2 Files
 
 ```
@@ -368,14 +365,14 @@ The verdict uses p only when q ≥ −200. So an unquiet stone can stand below t
 - **Sway** is a CSS rotation about the stone's base. The angle is proportional to e, from 1° to 4° over e from 0.003 to 0.03. One cycle takes 8 s, and stones are out of phase by NORAD id. Under `prefers-reduced-motion: reduce` there's no animation, and the stone is drawn at that same angle without moving, so the data stays readable.
 - **Borderline** objects get a small dotted "±25 km" whisker.
 - **Unmarked bones** (rocket bodies and debris) are small plain markers with no inscription. They're hidden by default and turned on with a filter. Living and unknown-status payloads aren't drawn, since they're not retired. They appear in the table view.
-- **Selection.** Clicking or tapping a stone marks it in lantern amber and shows a small card with name, verdict, p, data age and a link to its ledger. Each stone is an SVG `<a href="#/sat/ID">` with `aria-label`, for example "ECHOSTAR 7, unquiet, perigee plus 110.4 kilometres above GEO". A skip link before the SVG goes to the table view.
+- **Selection.** Clicking or tapping a stone marks it in lantern amber and shows a small card with name, verdict, p, data age and a link to its ledger. Each stone is an SVG `<a href="/sexton/sat/ID">` with `aria-label`, for example "ECHOSTAR 7, unquiet, perigee plus 110.4 kilometres above GEO". A skip link before the SVG goes to the table view.
 
 **Filters** (R6.8): owner (select), verdict (checkboxes), era (before the rule / on or after / unknown), "show unmarked bones", and search by name or NORAD id. All are kept in the hash query, so a filtered view can be shared.
 
 **Small screens.** Below 900 px (changed from 600 px in Task 17, so 200% zoom on a laptop gets readable text) the chart keeps its year columns and its natural size (1 viewBox unit is 1 px), inside its own horizontally scrollable box. The page itself never scrolls sideways. A line above the box says the chart scrolls and links to the table view. The in-chart band names and the 18 March label are dropped, and the legend carries the full band labels at every width.
 **Keyboard.** The chart is one Tab stop (roving tabindex): one stone has `tabindex="0"` and the others `-1`. The stop is the selected stone, or else the first stone in order. Arrow keys move focus and the stop with it. Order is by year column, then top to bottom, then left to right. Left and right go to the next column that has stones, to the stone nearest in height. Up and down move within the column. Home and End go to the first and last stone. Enter selects (opens the card). The skip link to the table stays before the chart.
 Choices made in task 8 (the scale, lane and off-scale bullets are replaced by task 8b below):
-- **Files built.** `index.html`, `main.ts`, `router.ts`, `copy.ts`, `format.ts`, `html.ts`, `register.ts`, `views/churchyard.ts`, `svg/{scale,headstone,bands}.ts`, `styles/{tokens,base,churchyard}.css`, `fonts/`. `state.ts`, the other views, `content.ts`, `markdown.ts`, `print.css` come in their own tasks. Until then `#/table`, `#/sat/<id>`, `#/census` and `#/method` show "This page is not built yet." The `Table` nav item is also lit for a ledger page.
+- **Files built.** `index.html`, `main.ts`, `router.ts`, `copy.ts`, `format.ts`, `html.ts`, `register.ts`, `views/churchyard.ts`, `svg/{scale,headstone,bands}.ts`, `styles/{tokens,base,churchyard}.css`, `fonts/`. `state.ts`, the other views, `content.ts`, `markdown.ts`, `print.css` come in their own tasks. Until then `/sexton/table`, `/sexton/sat/<id>`, `/sexton/census` and `/sexton/method` show "This page is not built yet." The `Table` nav item is also lit for a ledger page.
 - **Register at build time.** `scripts/register-source.ts` picks `data/register.json`, or the fixture with `sample: true`. A Vite plugin in `vite.config.ts` emits it as `register.json` and serves it in dev. The page fetches `${BASE_URL}register.json` and nothing else. `index.html` has an empty-data icon (`data:,`) so the browser asks for no favicon.
 - **Not in this task.** Filters and search (task 11), and the "show unmarked bones" switch. Rocket bodies, debris and objects with no verdict are not drawn.
 - **Scale and size.** y runs from −300 to +450 km at 0.8 px per km. A stone is 14 × 19 units, one column per launch year is 22 units wide, with one empty column at each end of the range. Below 600 px wide the columns cover five years and the in-chart band names and the 18 March label are dropped. The legend carries the full band labels at every width. The page redraws when the screen crosses 600 px, and keeps the selected stone.
@@ -383,8 +380,8 @@ Choices made in task 8 (the scale, lane and off-scale bullets are replaced by ta
 - **Off-scale.** A stone above +450 sits near the top edge with "▲ +1,914 km" above it. A stone below −300 sits near the bottom edge with "▼ −386 km" under it.
 - **Glyphs.** Buried: upright stone on a ground line. Uncertain: "?" carved in it. Shallow grave: the stone sunk and cut off at the ground line, a low mound over its base. Unquiet: outlined, no fill, no ground line. Restless: an upright stone with a crack line, which I added so it differs from "buried" even when the tilt is only 1°. Fallen: lying on its side on the base line. Moss is clipped to the stone: four steps cover 15, 30, 50 and 75% of its height. Under 10 years is step 1. No launch date means no moss.
 - **Sway.** Only stones with e above `iadc.eccentricityMax` sway. `--sway-angle` is 1° at 0.003 and 4° at 0.03, and 8 s per cycle, out of phase by NORAD id. The tilt is always drawn. The animation runs only inside `prefers-reduced-motion: no-preference`.
-- **Selection.** A click or Enter on a stone selects it (lantern outline) and fills the card under the chart. It does not change the hash. The card's "Open the ledger" link goes to `#/sat/<id>`. The stone links still carry that `href`.
-- **Skip links.** One at the top of the page ("Skip to main content", handled in script because `#main` would read as a route) and one before the chart ("Skip the churchyard drawing and go to the table view"). The second goes to `#/table`, which is a placeholder until task 11.
+- **Selection.** A click or Enter on a stone selects it (lantern outline) and fills the card under the chart. It does not change the address. The card's "Open the ledger" link goes to `/sexton/sat/<id>`. The stone links still carry that `href`.
+- **Skip links.** One at the top of the page ("Skip to main content", handled in script so that focus moves to the main element) and one before the chart ("Skip the churchyard drawing and go to the table view"). The second goes to `/sexton/table`.
 - **Numbers in the serif.** IM FELL English has old-style figures. A 7 drops below the line in "ECHOSTAR 7". So digits in names and headings are wrapped in `<span class="num">` and set in the sans. Stones carry no numbers, only the "?" carving, and off-scale values are in the sans.
 - **p display.** `format.ts` has the rule from 5.6: GP to 0.1 km, SATCAT to whole km, and 2 decimals when rounding would reach a band edge. Task 12 adds the tests it names.
 - **Moss tests.** The card says "Launch year from the international designator. Moss is not shown." for a stone placed by designator year.
@@ -415,7 +412,7 @@ Choices made in task 11:
 - **Table.** Sort buttons in the headers, `aria-sort` on the sorted column only (ascending first, a second press reverses), missing values last, ties by NORAD id. A status line (`role="status"`) gives the count and the sort. The table sits in a keyboard-focusable scroll region, because it is wider than a phone. Only objects with a verdict link to a ledger.
 ### 5.6 Ledger (R7)
 
-The ledger is `#/sat/<norad>` and has these sections, in this order:
+The ledger is `/sexton/sat/<norad>` and has these sections, in this order:
 
 1. **Name, NORAD, international designator, owner, launch date, era badge.** If the launch date is unknown, it says "unknown", with no badge.
 2. **The verdict in plain words.** For example: "Unquiet: its perigee is +110.4 km above GEO, inside the protected zone (±200 km). Its perigee is below the IADC disposal threshold under the stated assumptions."
@@ -446,7 +443,7 @@ Choices made in task 12:
 - **Status source.** Four cases: SATCAT status (one line); SATCAT payload with no status and the GPZ table's status used (the sentence in section 7, with the table code, such as PAY-); no SATCAT entry; SATCAT and table disagree (both shown, SATCAT used).
 - **Off-scale and high-ground objects.** The numbers are the register values. A note says the churchyard counts the object at the edge (beyond +1,000 or −300 km), or draws it on the compressed high ground (above +400 km), and that the drawn position is not the value.
 - **Download.** `sexton-<norad>.json` holds `sample`, `snapshot`, `config` and `record`, pretty-printed.
-- **Print.** The page title, nav, buttons and chart are hidden. A serif "Exhumation report: NORAD n" heads the page. Only `http` links print their address after the link text, because a `#/…` address means nothing on paper. The footer (print only) lists the snapshot date and each source file's SHA-256.
+- **Print.** The page title, nav, buttons and chart are hidden. A serif "Exhumation report: NORAD n" heads the page. Only `http` links print their address after the link text, because a relative address means nothing on paper. The footer (print only) lists the snapshot date and each source file's SHA-256.
 - **Retirement date.** The context section says only that we know the launch date and current orbit, not when a satellite retired. Tests check that no sentence about retiring carries a year, for all 696 real ledgers.
 ### 5.7 Census page (R5.3–R5.5)
 
@@ -490,7 +487,7 @@ Choices made in task 14:
 - **Language check.** `data/cases` is in `SCAN_DIRS`. A test copies the script into a temporary tree with a bad case file for each stem, and checks exit 1 and the file name. `npm test` ends with the same script, so a banned stem in a real case file fails it.
 ### 5.9 Methodology page (R9)
 
-`docs/methodology.md` is bundled as raw text and rendered at `#/method`. It contains:
+`docs/methodology.md` is bundled as raw text and rendered at `/sexton/method`. It contains:
 
 - every formula in 2.6–2.7, with the config values;
 - the near-GEO filter and why it was chosen;
@@ -632,10 +629,10 @@ Sections 10 to 15 were written before any of their tasks started. What they say 
 **Operator data.** One committed file, `data/operators.json`: `{ "schema": 1, "entries": [ { "norad", "operator", "sourceUrl", "sourceTitle", "openedOn" } ] }`, sorted by NORAD id. `scripts/build-register.ts` joins it by NORAD id and adds `operator` (string or `null`) and `operatorSource` (URL or `null`) to each retired payload on or after 18 March 2002, and nothing to any other record. Without an entry, `operator` is `null` and the page says "operator not sourced". The operator name is the one in the source, not a guess. No inference from the satellite's name, the owner code or the launch site. A source counts only if someone opened it and wrote the date. Accepted sources: an operator's own site, an FCC or ITU filing, an agency notice. Filling the file is a separate task, done with the owner (task 24a), and the file may start empty. The register `schema` goes to 2 when the fields are added, and the loader is checked for both.
 **Guard test.** `test/operators.test.ts` reads `data/operators.json` and the register: every non-null operator has an http(s) `sourceUrl` and an `openedOn` date; every entry's NORAD id is a retired payload on or after 18 March 2002; no entry is a duplicate; no record outside the 131 has an operator. A fast-check property builds registers with random entries and checks the same rule on the join.
 **Built (2026-11-27).** The register stays at schema 1: the operator fields are optional and additive, as `causes` is. A post-rule retired payload has `operator`, `operatorRelation` and `operatorSource` (all null when no source was opened); no other record has them. `scripts/build-register.ts` reads `operators.json` from the folder that holds the cases folder and stops the build on a bad entry or on an id that is not a post-rule retired payload. `src/engine/parish.ts` (`parishOf`, `parishGroups`) loads with the parish view; `operatorCoverage` is in `src/engine/operator-coverage.ts` so the census does not load the rest. The page text is in `src/ui/parish-copy.ts` and the view in `src/ui/views/parish.ts`, both loaded on first open, to keep the main chunk under 100 kB (99.75 kB). The table has an `operator=` query key and a removable pill, and no select. The owner "unknown" has no retired payload in the 2026-11-22 register, so its page says so; a register with one gets the full page titled "Owner not given".
-**Route.** `#/parish` lists the groups in two blocks, "Operator (sourced)" and "SATCAT owner (country or organisation)", each in alphabetical order, each with its retired-payload count. `#/parish/op/<name>` is an operator and `#/parish/owner/<code>` an owner code (both through `encodeURIComponent`). The nav gets one item, "Parish". Hash routes follow 5.1. A payload with a sourced operator appears on the operator page and, because its SATCAT owner is still its owner, on its owner-code page as well. The two kinds are never merged, and the owner-code page says how many of its payloads have a sourced operator.
+**Route.** `/sexton/parish` lists the groups in two blocks, "Operator (sourced)" and "SATCAT owner (country or organisation)", each in alphabetical order, each with its retired-payload count. `/sexton/parish/op/<name>` is an operator and `/sexton/parish/owner/<code>` an owner code (both through `encodeURIComponent`). The nav gets one item, "Parish". Hash routes follow 5.1. A payload with a sourced operator appears on the operator page and, because its SATCAT owner is still its owner, on its owner-code page as well. The two kinds are never merged, and the owner-code page says how many of its payloads have a sourced operator.
 **Pure part.** `src/engine/parish.ts` exports `parishOf(records, group, config)` where `group` is `{ kind: 'operator' | 'owner', key }`. It returns counts by verdict (all six, zeros kept), borderline, era, orbit source, the group's retired payloads sorted by NORAD id, and the GP epoch range. It also exports `operatorCoverage(records, config)`, `{ sourced, of }`, for the census line. A property test checks the owner counts against `census.byOwner[code]` for every code in a generated register (R13.13) and the operator counts against a direct count. The owner "unknown" is the code with no SATCAT owner.
 **Census line.** The census page gets "operator sourced for n of 131", from `operatorCoverage`, with 131 computed (retired payloads launched on or after 18 March 2002), never typed.
-**Page.** Built like the ledger and census: pure string builders in `src/ui/views/parish.ts`, text in `copy.ts`. Section order: what the group is (the "Operator (sourced)" label with each payload's source link, or the "SATCAT owner (country or organisation)" label with the code exactly as given), the counts with the assumptions line beside them (reusing `assumptionsLine`), the rows, what the register cannot see, the voluntary-guidelines and FCC-scope sentences, downloads. Counts link to `#/table?owner=<code>&verdict=<v>`, which `state.ts` already parses (5.5). The table has no operator filter today. Operator-page counts link to `#/table?operator=<name>&verdict=<v>`, so task 24 adds an `operator` query key to `state.ts` (5.5) and its round-trip test.
+**Page.** Built like the ledger and census: pure string builders in `src/ui/views/parish.ts`, text in `copy.ts`. Section order: what the group is (the "Operator (sourced)" label with each payload's source link, or the "SATCAT owner (country or organisation)" label with the code exactly as given), the counts with the assumptions line beside them (reusing `assumptionsLine`), the rows, what the register cannot see, the voluntary-guidelines and FCC-scope sentences, downloads. Counts link to `/sexton/table?owner=<code>&verdict=<v>`, which `state.ts` already parses (5.5). The table has no operator filter today. Operator-page counts link to `/sexton/table?operator=<name>&verdict=<v>`, so task 24 adds an `operator` query key to `state.ts` (5.5) and its round-trip test.
 **Wording.** No ranking, no score, no "most" or "least", no share column on the index. The index shows counts only, so it cannot be read as a league table. Verdicts use `verdictCopy` and the language.md phrase. Years are labelled "since launch".
 **Downloads.** CSV and JSON built in the browser from the register, as the ledger's JSON is. The CSV carries the snapshot date, the C_R·A/m range and ±25 km as columns on every row, plus `data_age`, `operator` and `operator_source`. Print uses `print.css`.
 **Unverified.**
@@ -682,7 +679,7 @@ Sections 10 to 15 were written before any of their tasks started. What they say 
 
 **Unverified.**
 - (Verified 2026-11-27.) axe-core's API documentation (doc/API.md, "Axe-core Tags") lists `wcag22aa` as WCAG 2.2 Level AA, and the installed `axe.js` contains it. If a run rejects it, use `wcag21aa` and say so.
-- (Verified 2026-11-27.) `ag-grid-community` 36.3.0, which `#/table` loads on wider screens, passes axe in all three browsers at the three sizes.
+- (Verified 2026-11-27.) `ag-grid-community` 36.3.0, which `/sexton/table` loads on wider screens, passes axe in all three browsers at the three sizes.
 - That all three browsers install on the runner image the other workflows use. `.github/workflows/e2e.yml` has not been run. It installs them with `npx playwright install --with-deps chromium firefox webkit`.
 - The run time. Locally on an Apple-silicon Mac: the whole suite (240 tests across three browsers) in about 1.1 minutes; the axe specs alone in 46 s; the census spike (9 tests) in 10 s. The runner will be slower.
 

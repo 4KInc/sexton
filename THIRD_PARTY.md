@@ -47,7 +47,7 @@ Direct dependencies (from `package.json`):
 | Package | Version | Licence | Used for | In the shipped site |
 | --- | --- | --- | --- | --- |
 | marked | 18.2.1 | MIT | Rendering the methodology and case files | Yes |
-| ag-grid-community | 36.3.0 (exact) | MIT | The desktop table (Community features only; loaded on `#/table` over 600 px). Brings `ag-stack` 36.3.0 and `ag-charts-types` 14.3.0, both MIT | Yes |
+| ag-grid-community | 36.3.0 (exact) | MIT | The desktop table (Community features only; loaded on `/sexton/table` over 600 px). Brings `ag-stack` 36.3.0 and `ag-charts-types` 14.3.0, both MIT | Yes |
 | @modelcontextprotocol/sdk | 1.32.2 | MIT | The MCP server in `scripts/mcp/` | No |
 | zod | 4.6.7 | MIT | MCP tool input schemas | No |
 | vite | 8.3.8 | MIT | Build | No |

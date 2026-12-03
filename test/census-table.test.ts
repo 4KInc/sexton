@@ -43,7 +43,7 @@ describe('the table', () => {
       expect(row).toContain(`<span class="chip-word">${verdictCopy(v, config).word}</span>`);
       expect(row).toMatch(/aria-hidden="true"/);
     }
-    expect(rowHtml(retired, config)).toContain('<th scope="row" role="rowheader"><a href="#/sat/');
+    expect(rowHtml(retired, config)).toContain('<th scope="row" role="rowheader"><a href="/sexton/sat/');
   });
   it('keeps its header in view, rules its rows with hairlines (no stripes), and lifts the row under the pointer', () => {
     const t = css('table.css');

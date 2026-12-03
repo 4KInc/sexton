@@ -10,7 +10,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const real = JSON.parse(readFileSync(join(ROOT, 'data/register.json'), 'utf8')) as UiRegister;
 const text = (html: string): string => html.replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/\s+/g, ' ');
 const post = real.records.filter((r) => r.operator !== undefined);
-describe('the operator on #/sat/<id>', () => {
+describe('the operator on /sexton/sat/<id>', () => {
   it('shows it for each of the 131 post-rule retired payloads: the name, the relation and the source link, or "operator not sourced"', () => {
     expect(post).toHaveLength(131);
     for (const r of post) {

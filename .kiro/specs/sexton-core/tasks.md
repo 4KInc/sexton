@@ -146,7 +146,7 @@ Rough budget: tasks 1–8 on day 1–2, 9–11 on day 2–3, 12–18 on day 3–
 
 - [x] 15. Methodology page
   - Write `docs/methodology.md` (design 5.9): formulas, config values, filter, status mapping, limits, the FCC scope, the font licence, credit to Roberts, sources with checked links or "LINK NEEDED", and "What we do not say".
-  - Render it at `#/method`.
+  - Render it at `/sexton/method`.
   - Test: every number in the config appears in the file (it's read and matched).
   - _Requirements: 9.1–9.4, 3.8, 5.4_
 
@@ -208,7 +208,7 @@ Task 22, the final audit, was written before these. Each new page (tasks 24 and 
     - the "unknown" owner; a group with no retired payloads; the result does not depend on record order.
   - _Requirements: 13.2, 13.3, 13.5, 13.11, 13.13_
 - [x] 24. Parish pages
-  - `views/parish.ts`, the `#/parish`, `#/parish/op/<name>` and `#/parish/owner/<code>` routes, the nav item, an `operator` query key in `state.ts`, text in `copy.ts`, CSV and JSON downloads, print CSS, and the census line "operator sourced for n of 131" (design 10).
+  - `views/parish.ts`, the `/sexton/parish`, `/sexton/parish/op/<name>` and `/sexton/parish/owner/<code>` routes, the nav item, an `operator` query key in `state.ts`, text in `copy.ts`, CSV and JSON downloads, print CSS, and the census line "operator sourced for n of 131" (design 10).
   - Owner-code groups are labelled "SATCAT owner (country or organisation)", operator groups "Operator (sourced)". Counts link to the filtered table. The assumptions line, snapshot date and data age sit beside every count.
   - Tests:
     - a link from every count lands on a table with that count of rows;
@@ -241,7 +241,7 @@ Task 22, the final audit, was written before these. Each new page (tasks 24 and 
   - _Requirements: 14.6, 14.7, 14.8_
 - [x] 27. Browser checks: spike and dependency approval
   - The owner approved `@playwright/test`, `@axe-core/playwright` and `axe-core` on 2026-11-27, dev only (design 12). They are pinned exactly and recorded in THIRD_PARTY.md under "Development only (not in dist/)". Check that `npm run build` leaves no MPL-2.0 code in `dist/`.
-  - Run one spec on `#/census` in all three browsers, with axe. Check axe-core's docs for the `wcag22aa` tag. If it is not supported, use `wcag21aa` and say so in the journal and README. Record GO or NO-GO and the run time in the journal.
+  - Run one spec on `/sexton/census` in all three browsers, with axe. Check axe-core's docs for the `wcag22aa` tag. If it is not supported, use `wcag21aa` and say so in the journal and README. Record GO or NO-GO and the run time in the journal.
   - _Requirements: 15.1, 15.3, 15.9_
 
 - [x] 28. Browser checks: the suite

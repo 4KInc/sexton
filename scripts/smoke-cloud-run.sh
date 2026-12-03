@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checks a deployed copy of Sexton. Usage: ./scripts/smoke-cloud-run.sh https://your-service-url
+# Checks a deployed copy of Sexton (clean paths: /sexton/, /sexton/table, /sexton/sat/27378). Usage: ./scripts/smoke-cloud-run.sh https://your-service-url
 # Exits non-zero if any check fails. It only reads: GET and HEAD requests.
 set -u
 
@@ -50,8 +50,13 @@ else
   expect "/sexton/$JS cache" "$(header "$BASE/sexton/$JS" cache-control)" 'max-age=31536000'
 fi
 
-# 6. A path that does not exist is a 404.
-expect "a missing path is a 404" "$(status "$BASE/sexton/this-path-does-not-exist")" '^404$'
+# 6. A deep link loads the app: the page for one satellite is the home page's HTML, with a 200.
+expect "/sexton/sat/27378 status" "$(status "$BASE/sexton/sat/27378")" '^200$'
+expect "/sexton/sat/27378 content type" "$(header "$BASE/sexton/sat/27378" content-type)" '^text/html'
+
+# 7. A file that does not exist is a 404, never the home page.
+expect "a missing file is a 404" "$(status "$BASE/sexton/assets/no-such-file.js")" '^404$'
+expect "a missing data file is a 404" "$(status "$BASE/sexton/no-such-file.json")" '^404$'
 
 if [ "$fail" -ne 0 ]; then
   echo "Smoke check FAILED." >&2

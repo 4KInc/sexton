@@ -125,6 +125,8 @@ describe('renderMarkdown', () => {
     expect(isSafeHref('http://a.test')).toBe(true);
     expect(isSafeHref('HTTPS://a.test')).toBe(true);
     expect(isSafeHref('#/sat/27378')).toBe(true);
+    expect(isSafeHref('/sexton/sat/27378')).toBe(true);
+    expect(isSafeHref('/other/path')).toBe(false);
     expect(isSafeHref('javascript:x')).toBe(false);
     expect(isSafeHref('data:text/html,x')).toBe(false);
     expect(renderMarkdown('[x](#/sat/27378)')).toContain('<a href="#/sat/27378">x</a>');

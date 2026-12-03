@@ -39,7 +39,7 @@ describe('the built index.html', () => {
     }
   });
   it('links to the method page, the register and the repository', () => {
-    expect(html).toContain('href="/sexton/#/method"');
+    expect(html).toContain('href="/sexton/method"');
     expect(html).toContain('href="/sexton/register.json"');
     expect(html).toContain('github.com/4KInc/sexton/blob/main/data/register.json');
     expect(html).toContain('href="https://github.com/4KInc/sexton"');

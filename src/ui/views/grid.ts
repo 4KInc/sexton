@@ -1,11 +1,12 @@
 // The desktop table as an AG Grid Community grid (redesign 4, step B). Loaded by dynamic import() only when
-// #/table opens wider than 600 px; the HTML table stays for phones, print, and as the fallback if this fails to load.
+// /sexton/table opens wider than 600 px; the HTML table stays for phones, print, and as the fallback if this fails to load.
 // The grid only draws: the set comes from applyFilters and the order from orderRows (grid-rows.ts). A header click
 // is passed back to table.ts, which writes sort= into the address and hands the grid its new rows.
 // Modules: AG Grid's core already holds the client-side row model, sorting, column resize, pinning and keyboard
 // navigation. RowStyleModule adds getRowClass (the story row's lantern border), CellStyleModule adds cellClass (mono
 // numbers), ColumnApiModule adds getColumnState and applyColumnState (the sort in the header), PaginationModule pages
 // the rows (Sexton draws its own pager under the grid, shared with the HTML table). Nothing else is registered.
+import { hrefOf } from '../base.ts';
 import { CellStyleModule, ColumnApiModule, createGrid, ModuleRegistry, PaginationModule, RowStyleModule, themeQuartz } from 'ag-grid-community';
 import type { CellKeyDownEvent, ColDef, GridApi, ICellRendererParams, RowClickedEvent, SortChangedEvent, SortDirection } from 'ag-grid-community';
 import { TABLE } from '../copy.ts';
@@ -67,7 +68,7 @@ export interface GridHandle {
 const nameCell = (p: ICellRendererParams<GridRow>): string => {
   const r = p.data;
   if (r === undefined) return '';
-  return r.ledger ? `<a class="grid-name" href="#/sat/${r.norad}" tabindex="-1">${esc(r.name)}</a>` : `<span class="grid-name">${esc(r.name)}</span>`;
+  return r.ledger ? `<a class="grid-name" href="${hrefOf(`sat/${r.norad}`)}" tabindex="-1">${esc(r.name)}</a>` : `<span class="grid-name">${esc(r.name)}</span>`;
 };
 const borderlineCell = (p: ICellRendererParams<GridRow>): string => {
   const b = p.data?.borderline;

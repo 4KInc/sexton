@@ -1,6 +1,6 @@
 # Methodology
 
-This page lists every formula, constant, assumption and source behind Sexton, and what Sexton cannot see. It is shown on the site at `#/method`.
+This page lists every formula, constant, assumption and source behind Sexton, and what Sexton cannot see. It is shown on the site at `/sexton/method`.
 
 ## At a glance
 

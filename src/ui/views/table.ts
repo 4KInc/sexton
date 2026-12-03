@@ -1,4 +1,6 @@
 // The table view (design 5.5, R6.9): the same filtered set as the churchyard, as a real <table>.
+import { hrefOf } from '../base.ts';
+import { navigate } from '../router.ts';
 import type { Config } from '../../engine/config.ts';
 import type { SatRecord } from '../../engine/types.ts';
 import {
@@ -64,7 +66,7 @@ export function verdictCell(r: SatRecord, config: Config): string {
 export function rowHtml(r: SatRecord, config: Config): string {
   const v = r.verdict;
   const decimals = r.orbitSource.kind === 'GP' ? 1 : 0;
-  const name = v.kind === 'verdict' ? `<a href="#/sat/${r.norad}">${esc(r.name)}</a>` : esc(r.name);
+  const name = v.kind === 'verdict' ? `<a href="${hrefOf(`sat/${r.norad}`)}">${esc(r.name)}</a>` : esc(r.name);
   const borderline = v.kind === 'verdict' ? (v.borderline ? TABLE.yes : TABLE.no) : TABLE.notApplicable;
   const td = (value: string, cls = ''): string => `<td role="cell"${cls}>${value}</td>`;
   const num = ' class="num-cell"';
@@ -298,7 +300,7 @@ export function mountTable(root: HTMLElement, reg: { records: SatRecord[]; confi
           paging: { ...paging(), page: tablePage(shown, state.sort, plain, paging()).page },
           onSort: onGridSort,
           onOpen: (norad) => {
-            window.location.hash = `#/sat/${norad}`;
+            navigate(hrefOf(`sat/${norad}`));
           },
         });
         // The grid is named by the caption above it, as the HTML table is by its <caption>.

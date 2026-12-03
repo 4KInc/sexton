@@ -1,6 +1,7 @@
 // The census page (design 5.7, R5.3-R5.5). Pure string builders plus mountCensus.
 // Every number comes from register.census, except the GPZ-table status count, which is counted from
 // the records (the census has no field for it, design 2.8). Every share shows its denominator.
+import { hrefOf } from '../base.ts';
 import type { Config } from '../../engine/config.ts';
 import type { Census, SatRecord, VerdictName } from '../../engine/types.ts';
 import { CENSUS, CENSUS_TILES, HERO, CHURCHYARD_INTRO, HEADLINE, METHOD_SECTIONS, NOTES, snapshotLabel, CAUSES, assumptionsLine, TERMS, VERDICT_ORDER, verdictCopy } from '../copy.ts';
@@ -227,7 +228,7 @@ export function causesHtml(reg: Pick<UiRegister, 'records' | 'config' | 'causes'
 /** "Operator sourced for n of 131", with both numbers counted from the records, and a link to the parish register. */
 export function operatorCoverageHtml(records: readonly SatRecord[]): string {
   const k = operatorCoverage(records);
-  return `<p data-operators="coverage">${esc(CENSUS.operatorCoverage(k.sourced, k.of))} <a href="#/parish">The parish register</a></p>`;
+  return `<p data-operators="coverage">${esc(CENSUS.operatorCoverage(k.sourced, k.of))} <a href="${hrefOf('parish')}">The parish register</a></p>`;
 }
 /** The first thing on the census page: the group launched on or after the rule date, with the older group as context. */
 export function headlineHtml(records: readonly SatRecord[], config: Config, date = ''): string {

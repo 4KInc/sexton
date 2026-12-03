@@ -7,13 +7,13 @@ import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { FILTERS, TABLE, VERDICT_ORDER } from '../src/ui/copy.ts';
 import type { UiRegister } from '../src/ui/register.ts';
-import { parseHash } from '../src/ui/router.ts';
+import { parseHash, parseHref } from '../src/ui/router.ts';
 import {
   applyFilters,
   DEFAULT_SORT,
   drawnInChurchyard,
   ERA_FILTERS,
-  hashFor,
+  hrefFor,
   NO_FILTERS,
   normalizeQ,
   OWNER_NONE,
@@ -54,20 +54,20 @@ describe('filters and search round-trip through the hash query', () => {
   it('property: state -> hash -> router -> state gives the same state, for either view', () => {
     fc.assert(
       fc.property(arbState, fc.constantFrom('' as const, 'table' as const), (state, path) => {
-        const route = parseHash(hashFor(path, state));
+        const route = parseHref(hrefFor(path, state));
         expect(route.name).toBe(path === '' ? 'churchyard' : 'table');
         expect(parseState(route.query)).toEqual({ filters: canon(state.filters), sort: state.sort });
       }),
     );
   });
   it('the empty state is the bare route, with no "?"', () => {
-    expect(hashFor('', stateOf(NO_FILTERS))).toBe('#/');
-    expect(hashFor('table', stateOf(NO_FILTERS))).toBe('#/table');
+    expect(hrefFor('', stateOf(NO_FILTERS))).toBe('/sexton/');
+    expect(hrefFor('table', stateOf(NO_FILTERS))).toBe('/sexton/table');
   });
   it('search text with &, #, %, +, =, ?, spaces and non-ASCII survives', () => {
     for (const q of ['a&b=c', '50% #1', 'x+y', 'what?', 'ÉCHO étoile', 'sp ace', '"quoted"', '<b>']) {
-      const hash = hashFor('table', stateOf(withFilters({ q, owner: q })));
-      expect(parseFilters(parseHash(hash).query)).toMatchObject({ q, owner: q });
+      const hash = hrefFor('table', stateOf(withFilters({ q, owner: q })));
+      expect(parseFilters(parseHref(hash).query)).toMatchObject({ q, owner: q });
     }
   });
   it('search is trimmed and its spaces collapsed, so the address stays tidy', () => {
@@ -269,8 +269,8 @@ describe('the churchyard and the table show the same filtered set', () => {
   it('property: the views agree when the filters come back from an address', () => {
     fc.assert(
       fc.property(arbState, (state) => {
-        const viaChurchyard = parseState(parseHash(hashFor('', state)).query).filters;
-        const viaTable = parseState(parseHash(hashFor('table', state)).query).filters;
+        const viaChurchyard = parseState(parseHref(hrefFor('', state)).query).filters;
+        const viaTable = parseState(parseHref(hrefFor('table', state)).query).filters;
         expect(norads(applyFilters(all, viaChurchyard))).toEqual(norads(applyFilters(all, viaTable)));
         expect(norads(applyFilters(all, viaTable))).toEqual(norads(applyFilters(all, state.filters)));
       }),
@@ -280,7 +280,7 @@ describe('the churchyard and the table show the same filtered set', () => {
     const on = chartSvg(reg, false, null, drawnInChurchyard(applyFilters(all, withFilters({ bones: true }))));
     expect(on).toContain('class="bone" data-norad="4511"');
     expect(on).toContain('unmarked bones (rocket body)');
-    expect(on).not.toContain('href="#/sat/4511"');
+    expect(on).not.toContain('href="/sexton/sat/4511"');
     expect(chartSvg(reg, false)).not.toContain('class="bone"');
   });
   it('the legend explains the bones marker', () => {
@@ -317,9 +317,9 @@ describe('table view', () => {
     expect(html.match(/<tr data-norad/g)!.length).toBe(all.length);
   });
   it('only objects with a verdict link to a ledger', () => {
-    expect(html).toContain('<a href="#/sat/27378">ECHOSTAR 7</a>');
-    expect(html).not.toContain('href="#/sat/858"');
-    expect(html).not.toContain('href="#/sat/4511"');
+    expect(html).toContain('<a href="/sexton/sat/27378">ECHOSTAR 7</a>');
+    expect(html).not.toContain('href="/sexton/sat/858"');
+    expect(html).not.toContain('href="/sexton/sat/4511"');
   });
   it('escapes names that hold markup', () => {
     const evil = structuredClone(all);

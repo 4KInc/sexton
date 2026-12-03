@@ -1,5 +1,5 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import type { Plugin } from 'vite';
 import type { Register } from './src/engine/types.ts';
@@ -43,6 +43,34 @@ function registerPlugin(): Plugin {
   };
 }
 
+/** The routes with a fixed path. GitHub Pages has no fallback to the home page, so each gets its own copy of index.html (a 200, not a 404). */
+export const FIXED_ROUTES = ['table', 'census', 'method', 'parish'] as const;
+/**
+ * After a build that writes files: <route>/index.html for each fixed route, and 404.html for every other path (a ledger at sat/<NORAD>, an
+ * operator or owner page, a mistyped address). GitHub Pages serves 404.html for those, and the app reads the path and draws the right page.
+ * Every copy is the same file, so the page without JavaScript is the same on all of them.
+ */
+function routeCopiesPlugin(): Plugin {
+  let outDir = 'dist';
+  let write = true;
+  return {
+    name: 'sexton-route-copies',
+    apply: 'build',
+    configResolved(config) {
+      outDir = resolve(config.root, config.build.outDir);
+      write = config.build.write !== false;
+    },
+    closeBundle() {
+      const index = join(outDir, 'index.html');
+      // A build that stopped (a bad case file) wrote no index.html, and its own error is the one to show.
+      if (!write || !existsSync(index)) return;
+      for (const to of [...FIXED_ROUTES.map((r) => join(outDir, r, 'index.html')), join(outDir, '404.html')]) {
+        mkdirSync(dirname(to), { recursive: true });
+        copyFileSync(index, to);
+      }
+    },
+  };
+}
 /** Stops the build, naming the file, when a case file in data/cases/ is bad. SEXTON_CASES_DIR is for tests. */
 function casesPlugin(): Plugin {
   let root = process.cwd();
@@ -63,5 +91,5 @@ function casesPlugin(): Plugin {
 }
 export default defineConfig({
   base: BASE,
-  plugins: [registerPlugin(), casesPlugin()],
+  plugins: [registerPlugin(), casesPlugin(), routeCopiesPlugin()],
 });

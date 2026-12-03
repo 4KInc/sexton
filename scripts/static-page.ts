@@ -96,7 +96,7 @@ ${limits.map((l) => `<li>${esc(l)}</li>`).join('\n')}
 <nav class="static-links" aria-labelledby="static-links-h">
 <h2 id="static-links-h">Sources and data</h2>
 <ul>
-<li><a href="${esc(base)}#/method">The method page</a></li>
+<li><a href="${esc(base)}method">The method page</a></li>
 <li><a href="${esc(base)}register.json">The register, data/register.json</a> (<a href="${REPO_URL}/blob/main/data/register.json" rel="noopener">on GitHub</a>)</li>
 <li><a href="${REPO_URL}" rel="noopener">The code and data on GitHub</a></li>
 </ul>

@@ -44,7 +44,7 @@ describe('the ledger entry', () => {
   });
   it('links each caveat to its method section, and only to headings that exist', () => {
     const ids = new Set(headingsOf(methodHtml()).map((e) => e.id));
-    const links = [...page.matchAll(/href="#\/method\?s=([^"]+)"/g)].map((m) => m[1]!);
+    const links = [...page.matchAll(/href="\/sexton\/method\?s=([^"]+)"/g)].map((m) => m[1]!);
     expect(links).toEqual([METHOD_SECTIONS.iadc, METHOD_SECTIONS.gp, METHOD_SECTIONS.status]);
     for (const id of links) expect(ids.has(id), id).toBe(true);
     for (const m of page.matchAll(/<p class="chart-note-mono">([^]*?)<\/p>/g)) expect(findHits(m[1]!.replace(/<[^>]*>/g, ' '), 'ledger-note')).toEqual([]);

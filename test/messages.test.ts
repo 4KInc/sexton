@@ -15,7 +15,7 @@ describe('the messages', () => {
   it('not found: "No stone stands at this address." with a link back to the churchyard', () => {
     const html = notFoundHtml();
     expect(text(html)).toBe('No stone stands at this address. Back to the churchyard');
-    expect(html).toContain('<a href="#/">Back to the churchyard</a>');
+    expect(html).toContain('<a href="/sexton/">Back to the churchyard</a>');
   });
   it('the register did not load: "The register would not rise. Try again in a moment." with a Try again button', () => {
     const html = loadErrorHtml();
@@ -24,9 +24,9 @@ describe('the messages', () => {
     expect(html).toContain('role="alert"');
   });
   it('a page did not load: "This page stayed in the ground. Check the connection, then try again." with a Try again link to the same address', () => {
-    const html = viewLoadErrorHtml('#/sat/27378');
+    const html = viewLoadErrorHtml('/sexton/sat/27378');
     expect(text(html)).toBe('This page stayed in the ground. Check the connection, then try again. Try again');
-    expect(html).toContain('<a href="#/sat/27378" data-retry>Try again</a>');
+    expect(html).toContain('<a href="/sexton/sat/27378" data-retry>Try again</a>');
   });
   it('no match: "No stones match these filters." with a Clear all button', () => {
     const html = emptyFiltersHtml('table-empty');
@@ -40,8 +40,8 @@ describe('the messages', () => {
       expect(text(html)).toBe('No stone carries NORAD 999999999. Go to the table Back to the churchyard');
       // The id is a reading: its digits are wrapped for the mono face, not drawn in IM Fell's old-style figures.
       expect(html).toContain('No stone carries NORAD <span class="num">999999999</span>.');
-      expect(html).toContain('<a href="#/table">Go to the table</a>');
-      expect(html).toContain('<a href="#/">Back to the churchyard</a>');
+      expect(html).toContain('<a href="/sexton/table">Go to the table</a>');
+      expect(html).toContain('<a href="/sexton/">Back to the churchyard</a>');
     }
   });
   it('a number in a message is set in Plex Mono with tabular figures', () => {
@@ -55,7 +55,7 @@ describe('the messages', () => {
     expect(main).toContain('withSansDigits(visibleHeading(route))');
   });
   it('every message passes the language check', () => {
-    for (const html of [notFoundHtml(), loadErrorHtml(), viewLoadErrorHtml('#/method'), emptyFiltersHtml('x'), noStoneHtml(1)]) expect(findHits(text(html), 'messages')).toEqual([]);
+    for (const html of [notFoundHtml(), loadErrorHtml(), viewLoadErrorHtml('/sexton/method'), emptyFiltersHtml('x'), noStoneHtml(1)]) expect(findHits(text(html), 'messages')).toEqual([]);
   });
   it('the views use them: the router for an unknown address and a failed load, both lists for an empty result, wired to Clear all', () => {
     const main = read('src/ui/main.ts');

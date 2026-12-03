@@ -1,6 +1,7 @@
 // The ledger: one page per retired payload (design 5.6, R7). The page is a string built by pure
 // functions, so tests can read it without a DOM. Sections follow design 5.6.
 // The sentences live in ../ledger-text.ts, which the MCP server shares.
+import { hrefOf } from '../base.ts';
 import { noStoneHtml } from '../messages.ts';
 import { EXTERNAL, perigeeAside } from '../external.ts';
 import type { SatRecord } from '../../engine/types.ts';
@@ -141,7 +142,7 @@ export function ledgerPageHtml(reg: UiRegister, norad: number, cases: ReadonlyMa
   if (r === undefined) return noStoneHtml(norad);
   if (!isRetired(r)) {
     const reason = r.verdict.kind === 'no verdict' ? r.verdict.reason : `unmarked bones, ${r.status}`;
-    return `<p>${esc(LEDGER.noLedger(r.name, r.norad, reason))}</p><p><a href="#/table">${esc(LEDGER.back)}</a></p>`;
+    return `<p>${esc(LEDGER.noLedger(r.name, r.norad, reason))}</p><p><a href="${hrefOf('table')}">${esc(LEDGER.back)}</a></p>`;
   }
   return ledgerHtml(r, reg, cases);
 }

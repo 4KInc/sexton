@@ -1,5 +1,7 @@
 // The churchyard view (design 5.4, R6). The chart is a string of SVG, built by pure functions,
 // so tests can read it without a DOM. Colours come only from CSS classes.
+import { hrefOf } from '../base.ts';
+import { navigate } from '../router.ts';
 import type { Config } from '../../engine/config.ts';
 import type { SatRecord, VerdictName } from '../../engine/types.ts';
 import {
@@ -33,7 +35,7 @@ import { postRuleSummary } from '../../engine/headline.ts';
 import { formatCount, formatP, formatSigned, MINUS, spokenKm } from '../format.ts';
 import { esc, withSansDigits } from '../html.ts';
 import type { UiRegister } from '../register.ts';
-import { applyFilters, drawnInChurchyard, hasFilters, hashFor, NO_FILTERS, parseState } from '../state.ts';
+import { applyFilters, drawnInChurchyard, hasFilters, hrefFor, NO_FILTERS, parseState } from '../state.ts';
 import type { ViewState } from '../state.ts';
 import { badgeHtml, glyphSvg } from './badge.ts';
 import { fineHtml } from './fine.ts';
@@ -248,7 +250,7 @@ function stoneSvg(r: RetiredRecord, config: Config, pos: Pos, selected: number |
   const flick = story ? ` style="--flicker:${(3 + ((r.norad * 7) % 7) / 2).toFixed(1)}s;--flicker-delay:-${(((r.norad * 13) % 50) / 10).toFixed(1)}s"` : '';
   const ring = story ? `<circle class="story-halo" cx="0" cy="${-LAYOUT.stoneHeight / 2}" r="${LAYOUT.stoneHeight * 1.5}"/>` : '';
   return (
-    `<a class="${cls}" href="#/sat/${r.norad}" data-norad="${r.norad}" tabindex="${tabStop === r.norad ? 0 : -1}" aria-label="${esc(label)}">` +
+    `<a class="${cls}" href="${hrefOf(`sat/${r.norad}`)}" data-norad="${r.norad}" tabindex="${tabStop === r.norad ? 0 : -1}" aria-label="${esc(label)}">` +
     `<g class="${posCls}"${flick} transform="translate(${f(pos.x)} ${f(pos.y)})">` +
     `<rect class="hit" x="${-hw}" y="${-LAYOUT.stoneHeight - 2}" width="${2 * hw}" height="${LAYOUT.stoneHeight + 3}"/>` +
     ring +
@@ -409,7 +411,7 @@ export function cardHtml(r: RetiredRecord | undefined, config: Config): string {
     (epitaph === null ? '' : `<p class="card-epitaph">${esc(epitaph)}</p>`) +
     `<dl class="card-data">${rows.map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join('')}</dl>` +
     `<ul class="card-notes">${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` +
-    `<p class="card-actions"><a class="button button--primary" href="#/sat/${r.norad}">${esc(CARD.ledger)}</a> <button type="button" class="button button--quiet" data-clear>${esc(CARD.close)}</button></p>`
+    `<p class="card-actions"><a class="button button--primary" href="${hrefOf(`sat/${r.norad}`)}">${esc(CARD.ledger)}</a> <button type="button" class="button button--quiet" data-clear>${esc(CARD.close)}</button></p>`
   );
 }
 
@@ -441,7 +443,7 @@ export function heroHtml(reg: UiRegister): string {
   return (
     `<div class="hero"><div class="hero-top"><p class="kicker">${esc(HERO.kicker)}</p>` +
     `<button type="button" class="sound-toggle" id="sound-toggle" data-sound-toggle role="switch" aria-checked="false" title="${esc(SOUND.hint)}"><span class="sound-mark" aria-hidden="true"></span>${esc(SOUND.label)}</button></div>` +
-    `<p class="headline"><a class="headline-link" href="#/census">` +
+    `<p class="headline"><a class="headline-link" href="${hrefOf('census')}">` +
     `<span class="headline-figure">${esc(HERO.headlineFigure(s.inOrNearZone, s.postRule))}</span>` +
     `<span class="headline-label">${HERO.headlineLabelPhrases.map((p) => `<span class="headline-phrase">${esc(p)}</span>`).join(' ')}</span></a></p>` +
     `<p class="headline-sub">${esc(HERO.headlineSub)}</p>${fine}</div>`
@@ -517,13 +519,13 @@ export function mountChurchyard(root: HTMLElement, reg: UiRegister, narrow: bool
     `<div class="toolbar">` +
     filtersHtml(reg.records, state.filters, config, false) +
     `<p class="status visually-hidden" id="chart-status" role="status"></p>` +
-    (hasStones ? `<a class="skip-link skip-link--inline" id="skip-table" href="#/table">${esc(SITE.skipToTable)}</a>${compactLegendHtml(config)}` : '') +
+    (hasStones ? `<a class="skip-link skip-link--inline" id="skip-table" href="${hrefOf('table')}">${esc(SITE.skipToTable)}</a>${compactLegendHtml(config)}` : '') +
     (hasStones ? `<div id="tour-start-host" class="toolbar-tour-start"></div>` : '') +
     `<button type="button" class="button button--quiet toolbar-guide" data-open-guide>${esc(HERO.guideHint)}</button>` +
     `</div>` +
     (hasStones
       ? `<div class="stage-head"><div class="stage-lead"><div id="tour-host"></div><p class="stage-caption">${esc(HERO.caption)}</p></div></div>` +
-        (narrow ? `<p class="chart-note">${esc(CHART.scrollNote)} <a id="scroll-table" href="#/table">${esc(CHART.scrollLink)}</a>.</p>` : '') +
+        (narrow ? `<p class="chart-note">${esc(CHART.scrollNote)} <a id="scroll-table" href="${hrefOf('table')}">${esc(CHART.scrollLink)}</a>.</p>` : '') +
         `<div class="plot"><div class="chart-wrap${narrow ? ' chart-wrap--scroll' : ''}" id="chart-host"${narrow ? ` role="region" aria-label="${esc(CHART.scrollRegion)}"` : ''}></div>` +
         `<div class="tip" id="stone-tip" hidden aria-hidden="true"></div>` +
         emptyFiltersHtml('chart-empty') +
@@ -600,8 +602,8 @@ export function mountChurchyard(root: HTMLElement, reg: UiRegister, narrow: bool
       card.innerHTML = cardHtml(selected === null ? undefined : byId.get(selected), config);
       placeCard();
     }
-    if (skip !== null) skip.href = hashFor('table', state);
-    if (scrollLink !== null) scrollLink.href = hashFor('table', state);
+    if (skip !== null) skip.href = hrefFor('table', state);
+    if (scrollLink !== null) scrollLink.href = hrefFor('table', state);
   };
   draw();
   const unwire = wireFilters(
@@ -721,7 +723,7 @@ export function mountChurchyard(root: HTMLElement, reg: UiRegister, narrow: bool
   // card's button opens the ledger. A click with a modifier key keeps the link's own behaviour.
   const openLedger = (norad: number): void => {
     remembered = norad;
-    window.location.hash = `#/sat/${norad}`;
+    navigate(hrefOf(`sat/${norad}`));
   };
   const onClick = (event: MouseEvent): void => {
     const target = event.target as Element;

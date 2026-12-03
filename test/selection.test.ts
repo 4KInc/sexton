@@ -23,7 +23,7 @@ describe('selecting a stone', () => {
   it('a plain click selects and does not follow the link; a double-click opens; Escape clears; modified clicks keep the link', () => {
     expect(source).toMatch(/event\.preventDefault\(\);\s*select\(Number\(link\.dataset\['norad'\]\)\);/);
     expect(source).toMatch(/root\.addEventListener\('dblclick', onDblClick\)/);
-    expect(source).toMatch(/window\.location\.hash = `#\/sat\/\$\{norad\}`/);
+    expect(source).toMatch(/navigate\(hrefOf\(`sat\/\$\{norad\}`\)\)/);
     expect(source).toMatch(/event\.key === 'Escape'[\s\S]*select\(null\)/);
     expect(source).toMatch(/event\.ctrlKey \|\| event\.metaKey \|\| event\.shiftKey \|\| event\.altKey \|\| event\.button !== 0/);
   });
@@ -34,7 +34,7 @@ describe('selecting a stone', () => {
     expect(CARD.empty).toMatch(/Enter again/);
   });
   it('the card keeps a real button to the ledger', () => {
-    expect(source).toContain('class="button button--primary" href="#/sat/');
+    expect(source).toContain('class="button button--primary" href="${hrefOf(`sat/');
   });
 });
 describe('the first screen', () => {

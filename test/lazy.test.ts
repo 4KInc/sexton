@@ -6,7 +6,7 @@ import { loadFailedHtml, runLazy } from '../src/ui/lazy.ts';
 describe('runLazy', () => {
   const run = async (load: () => Promise<() => () => void>, current = true) => {
     const seen = { done: 0, fail: [] as string[] };
-    await runLazy(load, () => current, () => void seen.done++, (html) => void seen.fail.push(html), '#/method');
+    await runLazy(load, () => current, () => void seen.done++, (html) => void seen.fail.push(html), '/sexton/method');
     return seen;
   };
   it('mounts the view when the code loads', async () => {
@@ -20,7 +20,7 @@ describe('runLazy', () => {
     expect(seen.done).toBe(0);
     expect(seen.fail).toHaveLength(1);
     expect(seen.fail[0]).toContain(SITE.viewLoadError);
-    expect(seen.fail[0]).toMatch(/<a href="#\/method" data-retry>Try again<\/a>/);
+    expect(seen.fail[0]).toMatch(/<a href="\/sexton\/method" data-retry>Try again<\/a>/);
     expect(seen.fail[0]).toContain('role="alert"');
   });
   it('does nothing, on success or failure, when the reader has moved on', async () => {
@@ -29,7 +29,7 @@ describe('runLazy', () => {
   });
   it('escapes the address in the link, and falls back to the churchyard', () => {
     expect(loadFailedHtml('#/a"b')).not.toContain('"b"');
-    expect(loadFailedHtml('')).toContain('href="#/"');
+    expect(loadFailedHtml('')).toContain('href="/sexton/"');
   });
   it('the app loads the ledger and the method page through it', () => {
     const main = readFileSync(new URL('../src/ui/main.ts', import.meta.url), 'utf8');

@@ -21842,6 +21842,11 @@ function parseCaseFile(file, text) {
 		body
 	};
 }
+// src/ui/base.ts
+/** "/sexton/": every page of the site lives under it, on GitHub Pages and on Cloud Run. */
+var BASE = "/sexton/";
+/** An address inside the site: hrefOf('') is "/sexton/", hrefOf('table', 'owner=US') is "/sexton/table?owner=US". */
+var hrefOf = (path, query = "") => `${BASE}${path}${query === "" ? "" : `?${query}`}`;
 // src/engine/config.ts
 var iadc = {
 	baseKm: 235,
@@ -22033,6 +22038,7 @@ var SITE = {
 		table: "← Back to table"
 	}
 };
+hrefOf(""), hrefOf("table"), hrefOf("census"), hrefOf("parish"), hrefOf("method");
 var CHURCHYARD_INTRO = {
 	lead: "Each stone is a retired satellite, as tall as its perigee above GEO. The road is the protected zone: a stone standing on it has not been raised out of the zone.",
 	voluntary: "The IADC guidelines are voluntary. The FCC minimum-perigee rule (47 CFR § 25.283) applies only to satellites the FCC authorizes, launched on or after 18 March 2002.",
@@ -22162,7 +22168,7 @@ var LEDGER = {
 		"Sexton, a register of retired geostationary satellites.",
 		`${name}, NORAD ID ${norad}.`,
 		`${snapshotLabel(snapshotDate)}.`,
-		`${SITE.url}#/sat/${norad}`
+		`${SITE.url}sat/${norad}`
 	],
 	citeNote: "A verdict holds only under the Assumptions above and for the data of this snapshot. Cite them with it.",
 	/** The readings strip takes short values only. The sentence is in the Assumptions section. */

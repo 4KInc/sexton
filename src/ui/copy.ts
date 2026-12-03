@@ -1,6 +1,7 @@
 // All user-facing strings, in one place (design 5.2). The language check reads this file.
 // Rules: .kiro/steering/language.md. No retirement dates. Churchyard words are always paired
 // with their plain technical meaning.
+import { hrefOf } from './base.ts';
 import { CONFIG } from '../engine/config.ts';
 import type { Config } from '../engine/config.ts';
 import { inclinedDeg, outsideBandFraction } from '../engine/inclination.ts';
@@ -29,11 +30,11 @@ export const SITE = {
 } as const;
 
 export const NAV = [
-  { href: '#/', label: 'Churchyard', route: 'churchyard' },
-  { href: '#/table', label: 'Table', route: 'table' },
-  { href: '#/census', label: 'Census', route: 'census' },
-  { href: '#/parish', label: 'Parish', route: 'parish' },
-  { href: '#/method', label: 'Method', route: 'method' },
+  { href: hrefOf(''), label: 'Churchyard', route: 'churchyard' },
+  { href: hrefOf('table'), label: 'Table', route: 'table' },
+  { href: hrefOf('census'), label: 'Census', route: 'census' },
+  { href: hrefOf('parish'), label: 'Parish', route: 'parish' },
+  { href: hrefOf('method'), label: 'Method', route: 'method' },
 ] as const;
 
 export const PAGE_TITLES = {
@@ -392,7 +393,7 @@ export const LEDGER = {
     'Sexton, a register of retired geostationary satellites.',
     `${name}, NORAD ID ${norad}.`,
     `${snapshotLabel(snapshotDate)}.`,
-    `${SITE.url}#/sat/${norad}`,
+    `${SITE.url}sat/${norad}`,
   ],
   citeNote: 'A verdict holds only under the Assumptions above and for the data of this snapshot. Cite them with it.',
   /** The readings strip takes short values only. The sentence is in the Assumptions section. */

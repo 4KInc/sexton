@@ -1,6 +1,7 @@
 // The parish register (R13, design 10): one operator or one SATCAT owner code, its retired payloads by verdict.
 // Pure string builders plus mountParish. Every number comes from `parishOf` and the register; the words are in parish-copy.ts.
 // The two kinds of group are never merged, and nothing here ranks, scores or compares groups.
+import { hrefOf } from '../base.ts';
 import type { EraPart, Group, ParishPage, ParishPart } from '../../engine/parish.ts';
 import { CAUSE_CATEGORIES } from '../../engine/causes.ts';
 import { operatorOfOwner, ownerCodeOf } from '../../engine/operator-owners.ts';
@@ -13,18 +14,18 @@ import { esc } from '../html.ts';
 import { PARISH } from '../parish-copy.ts';
 import type { ParishScope } from '../router.ts';
 import type { UiRegister } from '../register.ts';
-import { DEFAULT_SORT, hashFor, NO_FILTERS, OWNER_NONE } from '../state.ts';
+import { DEFAULT_SORT, hrefFor, NO_FILTERS, OWNER_NONE } from '../state.ts';
 import type { EraFilter, Filters } from '../state.ts';
 
 /** The address of a parish page. The name or code goes through encodeURIComponent, so any character is safe. */
 export const parishHash = (scope: ParishScope, key = ''): string =>
-  scope === 'index' ? '#/parish' : `#/parish/${scope === 'operator' ? 'op' : 'owner'}/${encodeURIComponent(key)}`;
+  scope === 'index' ? hrefOf('parish') : hrefOf(`parish/${scope === 'operator' ? 'op' : 'owner'}/${encodeURIComponent(key)}`);
 const groupOf = (scope: Exclude<ParishScope, 'index'>, key: string): Group => ({ kind: scope, key });
 /** What the page calls a group: the operator's name, the owner code as given, or "Owner not given". */
 const titleOf = (g: Group): string => (g.kind === 'owner' && g.key === OWNER_NOT_GIVEN ? PARISH.notGiven : g.key);
 /** The table filters that select exactly this group. */
 const groupFilters = (g: Group): Partial<Filters> => (g.kind === 'operator' ? { operator: g.key } : { owner: g.key === OWNER_NOT_GIVEN ? OWNER_NONE : g.key });
-const tableLink = (g: Group, extra: Partial<Filters>): string => hashFor('table', { filters: { ...NO_FILTERS, ...groupFilters(g), ...extra }, sort: DEFAULT_SORT });
+const tableLink = (g: Group, extra: Partial<Filters>): string => hrefFor('table', { filters: { ...NO_FILTERS, ...groupFilters(g), ...extra }, sort: DEFAULT_SORT });
 const orbitDecimals = (r: SatRecord): number => (r.orbitSource.kind === 'GP' ? 1 : 0);
 
 /** The list of groups: operators first, then SATCAT owner codes, each alphabetical, with counts only. */
@@ -124,7 +125,7 @@ function rowsHtml(page: ParishPage): string {
     .map((r) => {
       const v = r.verdict.verdict;
       return (
-        `<tr><th scope="row"><a href="#/sat/${r.norad}">${esc(r.name)}</a>${inclinedCell(r)}</th><td class="mono">${r.norad}</td><td class="mono">${esc(r.launchDate ?? R.unknownLaunch)}</td>` +
+        `<tr><th scope="row"><a href="${hrefOf(`sat/${r.norad}`)}">${esc(r.name)}</a>${inclinedCell(r)}</th><td class="mono">${r.norad}</td><td class="mono">${esc(r.launchDate ?? R.unknownLaunch)}</td>` +
         `<td>${esc(verdictShort(v))}</td><td class="num-cell">${esc(formatSigned(r.pKm, orbitDecimals(r)))}</td><td>${esc(dataAge(r))}</td><td>${operatorCell(r, page.group)}</td></tr>`
       );
     })

@@ -259,7 +259,7 @@ describe('churchyard chart on the fixture register', () => {
     expect(svg).not.toContain('data-norad="4511"'); // rocket body
   });
   it('each link goes to the ledger and has a spoken label', () => {
-    expect(svg).toContain('href="#/sat/27378"');
+    expect(svg).toContain('href="/sexton/sat/27378"');
     expect(svg).toContain('aria-label="ECHOSTAR 7, unquiet, perigee plus 110.4 kilometres above GEO"');
     expect(svg).toContain('aria-label="FIXTURE FALLEN, fallen, perigee minus 386 kilometres, below GEO, off the drawn scale"');
     expect(svg).toContain('aria-label="FIXTURE EDGE P247, uncertain, perigee plus 247 kilometres above GEO, borderline"');
@@ -313,7 +313,7 @@ describe('churchyard chart on the fixture register', () => {
     expect([...seen].sort()).toEqual(['buried', 'fallen', 'restless', 'shallow', 'uncertain', 'unquiet']);
   });
   it('the selected stone is marked', () => {
-    expect(chartSvg(fixture, false, 27378)).toMatch(/class="stone-link selected" href="#\/sat\/27378"/);
+    expect(chartSvg(fixture, false, 27378)).toMatch(/class="stone-link selected" href="\/sexton\/sat\/27378"/);
     expect(svg).not.toContain('selected');
   });
   it('the narrow chart has the same year columns at its natural size, and drops the in-chart labels', () => {
@@ -497,7 +497,7 @@ describe('selection card and legend', () => {
     expect(html).toContain('GP mean elements, epoch 2026-11-20 12:07 UTC');
     expect(html).toContain('C_R·A/m from 0.012 to 0.045');
     expect(html).toContain('±25 km');
-    expect(html).toContain('href="#/sat/27378"');
+    expect(html).toContain('href="/sexton/sat/27378"');
   });
   it('a SATCAT stone says the element date is not given, and p is in whole km', () => {
     const r = retiredPayloads(fixture.records).find((x) => x.norad === 90002)!;

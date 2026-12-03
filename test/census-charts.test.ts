@@ -72,7 +72,7 @@ describe('caveats where they apply', () => {
   it('puts one short mono note under each chart, with a link to its method section', () => {
     expect(notes).toHaveLength(4);
     for (const n of notes) {
-      expect(n).toMatch(/Method <a href="#\/method\?s=m-[a-z0-9-]+" aria-label="Method, section m-[a-z0-9-]+">§<\/a>$/);
+      expect(n).toMatch(/Method <a href="\/sexton\/method\?s=m-[a-z0-9-]+" aria-label="Method, section m-[a-z0-9-]+">§<\/a>$/);
       expect(n).not.toContain('%');
     }
     // In page order: the headline chart, the verdict chart, the era chart, the owner table.
@@ -84,7 +84,7 @@ describe('caveats where they apply', () => {
   it('links only to headings that exist on the method page', () => {
     const ids = new Set(headingsOf(methodHtml()).map((e) => e.id));
     for (const id of Object.values(METHOD_SECTIONS)) expect(ids.has(id), id).toBe(true);
-    for (const m of html.matchAll(/href="#\/method\?s=([^"]+)"/g)) expect(ids.has(m[1]!), m[1]).toBe(true);
+    for (const m of html.matchAll(/href="\/sexton\/method\?s=([^"]+)"/g)) expect(ids.has(m[1]!), m[1]).toBe(true);
   });
   it('opens the method page at that section, after the router has moved focus to the page heading', () => {
     const src = read('src/ui/views/method.ts');

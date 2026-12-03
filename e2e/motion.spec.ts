@@ -7,7 +7,7 @@ test.use({ reducedMotion: 'reduce' });
 for (const route of ROUTES) {
   test(`reduced motion: no animation is running on ${route.name}`, async ({ page }) => {
     await page.setViewportSize(VIEWPORTS[0]!);
-    await open(page, route.hash, { keepIntro: true });
+    await open(page, route.path, { keepIntro: true });
     await page.waitForTimeout(500);
     const running = await page.evaluate(() => document.getAnimations().map((a) => `${(a.effect as KeyframeEffect | null)?.target?.tagName ?? '?'}.${(a.effect as KeyframeEffect | null)?.target?.className ?? ''} ${a.playState}`));
     expect(running, `animations still on ${route.name}`).toEqual([]);

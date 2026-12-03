@@ -46,7 +46,7 @@ try {
       ws.send(JSON.stringify({ id: i, method, params }));
     });
   await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: SCALE, mobile: false });
-  await send('Page.navigate', { url: `${site.replace(/\/?$/, '/')}#/?cover=1` });
+  await send('Page.navigate', { url: `${site.replace(/\/?$/, '/')}?cover=1` });
   await sleep(3500);
   const res = await send('Runtime.evaluate', {
     returnByValue: true,

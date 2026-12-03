@@ -11,13 +11,13 @@ export async function runLazy(
   isCurrent: () => boolean,
   done: (stop: () => void) => void,
   fail: (html: string) => void,
-  hash: string,
+  href: string,
 ): Promise<void> {
   let mount: () => () => void;
   try {
     mount = await load();
   } catch {
-    if (isCurrent()) fail(loadFailedHtml(hash));
+    if (isCurrent()) fail(loadFailedHtml(href));
     return;
   }
   if (isCurrent()) done(mount());

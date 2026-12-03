@@ -5,12 +5,13 @@
 //  - an image becomes its alt text. The site loads nothing from other hosts.
 import { Marked } from 'marked';
 import type { Tokens } from 'marked';
+import { BASE } from './base.ts';
 import { esc } from './html.ts';
 
 /** Case-file headings sit under the section's h2 and the case title's h3, so # becomes h4. */
 export const HEADING_SHIFT = 3;
 
-const SAFE_HREF = /^(https?:\/\/|#)/i;
+const SAFE_HREF = new RegExp(`^(https?://|#|${BASE})`, 'i');
 
 /** True when a link address is one the site keeps. */
 export const isSafeHref = (href: string): boolean => SAFE_HREF.test(href);

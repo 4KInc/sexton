@@ -100,7 +100,7 @@ describe('polish step 4: a citable ledger', () => {
     const cite = text(html.slice(html.indexOf('id="ledger-cite"')));
     expect(cite).toContain('ECHOSTAR 7, NORAD ID 27378.');
     expect(cite).toContain('CelesTrak snapshot, 22 Nov 2026.');
-    expect(cite).toContain('https://4kinc.github.io/sexton/#/sat/27378');
+    expect(cite).toContain('https://4kinc.github.io/sexton/sat/27378');
     expect(cite).toContain('±25 km');
   });
   it('the permalink is the ledger route, so the router resolves it to the same satellite', () => {

@@ -13,9 +13,9 @@ import { NAV, PAGE_HEADINGS, PAGE_TITLES, SITE } from './copy.ts';
 import { esc, withSansDigits } from './html.ts';
 import { isRegister } from './register.ts';
 import type { UiRegister } from './register.ts';
-import { navRouteOf, parseHash, QUERY_EVENT, startRouter } from './router.ts';
+import { currentHref, currentRoute, navRouteOf, QUERY_EVENT, startRouter } from './router.ts';
 import type { Route } from './router.ts';
-import { hashFor, parseState } from './state.ts';
+import { hrefFor, parseState } from './state.ts';
 import { mountCensus } from './views/census.ts';
 import { mountChurchyard } from './views/churchyard.ts';
 import { runLazy } from './lazy.ts';
@@ -37,7 +37,7 @@ function el<T extends HTMLElement>(id: string): T {
 function navHref(item: (typeof NAV)[number], route: Route): string {
   if (item.route !== 'churchyard' && item.route !== 'table') return item.href;
   if (route.name !== 'churchyard' && route.name !== 'table') return item.href;
-  return hashFor(item.route === 'table' ? 'table' : '', parseState(route.query));
+  return hrefFor(item.route === 'table' ? 'table' : '', parseState(route.query));
 }
 function renderNav(route: Route): void {
   const current = navRouteOf(route);
@@ -79,7 +79,8 @@ function lazyView(view: HTMLElement, id: number, load: () => Promise<() => () =>
     () => id === renderId,
     (stop) => {
       stopView = stop;
-      markTitle(parseHash(window.location.hash), view);
+      markTitle(currentRoute(), view);
+      revealFragment();
     },
     (html) => {
       view.innerHTML = html;
@@ -88,8 +89,22 @@ function lazyView(view: HTMLElement, id: number, load: () => Promise<() => () =>
         window.location.reload();
       });
     },
-    window.location.hash,
+    currentHref(),
   );
+}
+/** An address with a #fragment moves to that element, and opens any folded <details> around it, so a link to a note opens the note. */
+function revealFragment(): void {
+  let id = window.location.hash.slice(1);
+  try {
+    id = decodeURIComponent(id);
+  } catch {
+    return;
+  }
+  if (id === '' || id.startsWith('/')) return;
+  const target = document.getElementById(id);
+  if (target === null) return;
+  for (let d = target.closest('details'); d !== null; d = d.parentElement?.closest('details') ?? null) d.open = true;
+  target.scrollIntoView();
 }
 function renderRoute(reg: UiRegister, route: Route, isFirst: boolean): void {
   stopView?.();
@@ -98,14 +113,14 @@ function renderRoute(reg: UiRegister, route: Route, isFirst: boolean): void {
   const main = el('main');
   document.title = `${heading(route)} · ${SITE.title}`;
   renderNav(route);
-  // `#/?cover=1` is a capture-only flag for a screenshot (the Devpost cover): the churchyard draws a compact
+  // `/sexton/?cover=1` is a capture-only flag for a screenshot (the Devpost cover): the churchyard draws a compact
   // title over the bare chart instead, so the site header is hidden here too. It never changes the page when
   // the flag is absent, and nothing but this check reads it outside the churchyard view.
   document.querySelector('.site-header')?.classList.toggle('visually-hidden', route.name === 'churchyard' && route.query.get('cover') === '1');
   if (route.name === 'churchyard' || route.name === 'table') lastList = { name: route.name, query: route.query };
   const back =
     route.name === 'sat'
-      ? `<p class="back-link"><a href="${esc(hashFor(lastList.name === 'table' ? 'table' : '', parseState(lastList.query)))}">${esc(SITE.backTo[lastList.name])}</a></p>`
+      ? `<p class="back-link"><a href="${esc(hrefFor(lastList.name === 'table' ? 'table' : '', parseState(lastList.query)))}">${esc(SITE.backTo[lastList.name])}</a></p>`
       : '';
   main.innerHTML = `<h1 id="page-title" tabindex="-1">${withSansDigits(visibleHeading(route))}</h1>${back}<div id="view"></div>`;
   const view = el('view');
@@ -133,6 +148,7 @@ function renderRoute(reg: UiRegister, route: Route, isFirst: boolean): void {
   markTitle(route, view);
   // After a navigation, move keyboard and screen-reader focus to the new page title.
   if (!isFirst) el('page-title').focus({ preventScroll: false });
+  revealFragment();
 }
 
 async function boot(): Promise<void> {
@@ -161,11 +177,15 @@ async function boot(): Promise<void> {
   banner.textContent = reg.sample ? SITE.sampleBanner : '';
   el('skip-main').textContent = SITE.skipToMain;
   startRouter((route, isFirst) => renderRoute(reg, route, isFirst));
-  // Filters and sort change the hash without a redraw, so the nav links are rebuilt here.
-  window.addEventListener(QUERY_EVENT, () => renderNav(parseHash(window.location.hash)));
+  // Filters and sort change the address without a redraw, so the nav links are rebuilt here.
+  window.addEventListener(QUERY_EVENT, () => renderNav(currentRoute()));
+  // A link to a #fragment on the page opens the folded note around it. (An old #/... address is turned into a path by the router.)
+  window.addEventListener('hashchange', () => {
+    if (!window.location.hash.startsWith('#/')) revealFragment();
+  });
   // Redraw when the screen crosses the phone width, because the columns change.
   window.matchMedia(NARROW).addEventListener('change', () => {
-    if (window.matchMedia(NARROW).matches !== drawnNarrow) renderRoute(reg, parseHash(window.location.hash), true);
+    if (window.matchMedia(NARROW).matches !== drawnNarrow) renderRoute(reg, currentRoute(), true);
   });
 }
 

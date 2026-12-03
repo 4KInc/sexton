@@ -14,7 +14,7 @@ describe('the churchyard headline', () => {
   const s = postRuleSummary(real.records);
   it('says the zone count and the post-rule count once, as one sentence, linked to the census', () => {
     const html = heroHtml(real);
-    expect(html).toContain(`<a class="headline-link" href="#/census">`);
+    expect(html).toContain(`<a class="headline-link" href="/sexton/census">`);
     expect(html).toContain(`<span class="headline-figure">${s.inOrNearZone} of ${s.postRule}</span>`);
     expect(html).toContain('in or near the protected zone');
     expect(html).toContain('Below the IADC disposal threshold, under the stated assumptions.');

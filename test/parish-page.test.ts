@@ -11,8 +11,8 @@ import { parseCsv } from '../src/engine/csv.ts';
 import { NAV, VERDICT_ORDER } from '../src/ui/copy.ts';
 import { PARISH } from '../src/ui/parish-copy.ts';
 import type { UiRegister } from '../src/ui/register.ts';
-import { parseHash } from '../src/ui/router.ts';
-import { applyFilters, hashFor, parseFilters, parseState, toQuery } from '../src/ui/state.ts';
+import { parseHash, parseHref, parsePath } from '../src/ui/router.ts';
+import { applyFilters, hrefFor, parseFilters, parseState, toQuery } from '../src/ui/state.ts';
 import { operatorCoverageHtml } from '../src/ui/views/census.ts';
 import { parishCsv, parishFileName, parishHash, parishIndexHtml, parishJson, parishPageHtml } from '../src/ui/views/parish.ts';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -25,14 +25,14 @@ describe('routes', () => {
   it('every operator name and owner code in the real register round-trips through the address', () => {
     expect(all.length).toBeGreaterThan(50);
     for (const g of all) {
-      const route = parseHash(parishHash(g.scope, g.key));
+      const route = parseHref(parishHash(g.scope, g.key));
       expect(route, `${g.scope} ${g.key}`).toMatchObject({ name: 'parish', scope: g.scope, key: g.key });
     }
   });
   it('property: any name round-trips, including slashes, question marks, hashes, percent signs and spaces', () => {
     fc.assert(
       fc.property(fc.string({ minLength: 1 }), fc.constantFrom('operator' as const, 'owner' as const), (key, scope) => {
-        const route = parseHash(parishHash(scope, key));
+        const route = parseHref(parishHash(scope, key));
         return route.name === 'parish' && route.scope === scope && route.key === key;
       }),
     );
@@ -43,7 +43,7 @@ describe('routes', () => {
   });
   it('the nav has one Parish item, after the census', () => {
     expect(NAV.map((n) => n.label)).toEqual(['Churchyard', 'Table', 'Census', 'Parish', 'Method']);
-    expect(NAV.find((n) => n.route === 'parish')!.href).toBe('#/parish');
+    expect(NAV.find((n) => n.route === 'parish')!.href).toBe('/sexton/parish');
   });
 });
 
@@ -73,7 +73,7 @@ describe('every group page', () => {
         expect(ms.length, `${g.key} ${v}`).toBe(parts.length);
         ms.forEach((m, i) => {
           expect(m[2]).toBe(fmt(parts[i]!.byVerdict[v], parts[i]!.total));
-          const query = new URLSearchParams(m[1]!.replace(/^#\/table\??/, '').replace(/&amp;/g, '&'));
+          const query = new URLSearchParams(m[1]!.replace(/^\/sexton\/table\??/, '').replace(/&amp;/g, '&'));
           expect(applyFilters(real.records, parseFilters(query)).length, `${g.key} ${v} part ${i}`).toBe(parts[i]!.byVerdict[v]);
         });
       }
@@ -86,7 +86,7 @@ describe('every group page', () => {
       const want = { before: page.era.beforeRule, after: page.era.onOrAfterRule, unknown: page.era.unknown };
       for (const [era, n] of Object.entries(want)) {
         const m = new RegExp(`<a href="([^"]+)" data-parish-era="${era}">`).exec(html);
-        const query = new URLSearchParams(m![1]!.replace(/^#\/table\??/, '').replace(/&amp;/g, '&'));
+        const query = new URLSearchParams(m![1]!.replace(/^\/sexton\/table\??/, '').replace(/&amp;/g, '&'));
         expect(applyFilters(real.records, parseFilters(query)).length, `${g.key} ${era}`).toBe(n);
       }
     }
@@ -142,7 +142,7 @@ describe('every group page', () => {
     expect(parishIndexHtml(withOne)).toContain('Owner not given');
     const none = parishPageHtml(real, 'owner', 'NO-SUCH');
     expect(text(none)).toContain('The register has no retired payloads for SATCAT owner (country or organisation): NO-SUCH.');
-    expect(none).toContain('href="#/parish"');
+    expect(none).toContain('href="/sexton/parish"');
   });
 });
 
@@ -192,7 +192,7 @@ describe('the downloads', () => {
 describe('the census coverage line', () => {
   it('reads "Operator sourced for 57 of 131", with both numbers counted from the records', () => {
     expect(text(operatorCoverageHtml(real.records))).toContain('Operator sourced for 57 of 131 retired payloads launched on or after 18 March 2002.');
-    expect(operatorCoverageHtml(real.records)).toContain('href="#/parish"');
-    expect(hashFor('table', parseState(new URLSearchParams('operator=JAXA')))).toBe('#/table?operator=JAXA');
+    expect(operatorCoverageHtml(real.records)).toContain('href="/sexton/parish"');
+    expect(hrefFor('table', parseState(new URLSearchParams('operator=JAXA')))).toBe('/sexton/table?operator=JAXA');
   });
 });

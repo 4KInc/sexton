@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { NAV, PAGE_TITLES, VERDICT_ORDER, verdictCopy } from '../src/ui/copy.ts';
 import { methodHtml } from '../src/ui/views/method.ts';
-import { parseHash } from '../src/ui/router.ts';
+import { parseHref } from '../src/ui/router.ts';
 import type { UiRegister } from '../src/ui/register.ts';
 import { stoneBody } from '../src/ui/svg/headstone.ts';
 import { cardHtml, chartSvg, introHtml as churchyardIntro, legendHtml, retiredPayloads } from '../src/ui/views/churchyard.ts';
@@ -281,7 +281,7 @@ describe('page titles', () => {
   });
   it('each nav link goes to a route whose title is the link text', () => {
     for (const item of NAV) {
-      const route = parseHash(item.href);
+      const route = parseHref(item.href);
       expect(route.name).toBe(item.route);
       expect(PAGE_TITLES[route.name]).toBe(item.label);
     }
@@ -434,7 +434,7 @@ describe('the churchyard drawing', () => {
       const label = attr(m[0], 'aria-label') ?? '';
       expect(label, m[0]).toMatch(/perigee/);
       expect(VERDICT_ORDER.some((v) => label.includes(`, ${v},`)), label).toBe(true);
-      expect(attr(m[0], 'href')).toMatch(/^#\/sat\/\d+$/);
+      expect(attr(m[0], 'href')).toMatch(/^\/sexton\/sat\/\d+$/);
     }
   });
   it('the decoration is hidden from screen readers, and the stones are not', () => {

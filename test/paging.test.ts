@@ -5,7 +5,7 @@ import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import type { UiRegister } from '../src/ui/register.ts';
 import { parseHash } from '../src/ui/router.ts';
-import { DEFAULT_PAGING, DEFAULT_SORT, firstPage, NO_FILTERS, PAGE_SIZES, pageSlice, parsePaging, parseState, toQuery, hashFor } from '../src/ui/state.ts';
+import { DEFAULT_PAGING, DEFAULT_SORT, firstPage, NO_FILTERS, PAGE_SIZES, pageSlice, parsePaging, parseState, toQuery, hrefFor } from '../src/ui/state.ts';
 import type { PageSize, ViewState } from '../src/ui/state.ts';
 import { pagerHtml, tableHtml, tablePage, viewOf } from '../src/ui/views/table.ts';
 const ROOT = process.cwd();
@@ -68,14 +68,14 @@ describe('page= and size= in the address', () => {
       fc.property(fc.integer({ min: 1, max: 999 }), fc.constantFrom<PageSize>(...PAGE_SIZES), fc.constantFrom('', 'owner=US', 'verdict=unquiet&sort=e&dir=desc'), (page, size, extra) => {
         const base = parseState(new URLSearchParams(extra));
         const state: ViewState = { ...base, paging: { page, size } };
-        const route = parseHash(hashFor('table', state));
+        const route = parseHash(hrefFor('table', state));
         expect(parsePaging(route.query)).toEqual({ page, size });
         expect(parseState(route.query)).toEqual(base);
       }),
     );
   });
   it('the churchyard\'s addresses never carry a page', () => {
-    expect(hashFor('', parseState(new URLSearchParams('owner=US&page=3&size=25')))).toBe('#/?owner=US');
+    expect(hrefFor('', parseState(new URLSearchParams('owner=US&page=3&size=25')))).toBe('/sexton/?owner=US');
   });
 });
 describe('a change of filter, search or sort goes back to page 1', () => {
