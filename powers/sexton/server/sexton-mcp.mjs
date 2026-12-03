@@ -22357,15 +22357,15 @@ function ledgerText(r, reg, caseFile) {
 }
 // src/ui/parish-copy.ts
 var PARISH = {
-	indexLead: "The retired payloads of one operator or one SATCAT owner code, each with its verdicts. The lists are in alphabetical order and show counts only.",
+	indexLead: "The retired payloads of one operator or one SATCAT owner code, each with its verdicts; the lists are alphabetical and show counts only.",
 	operators: {
 		heading: "Operator (sourced)",
-		note: "An operator is named here only where a source that was opened names it. For every other payload the page says \"operator not sourced\". No operator is worked out from a satellite’s name or its owner code.",
+		note: "An operator is named only where a source that was opened names it; every other payload says \"operator not sourced\", and none is worked out from a name or an owner code.",
 		none: "No operator has been sourced yet."
 	},
 	owners: {
 		heading: "SATCAT owner (country or organisation)",
-		note: "The code exactly as SATCAT gives it. A code may name a country or an organisation, and not the operator. No code is turned into a name here."
+		note: "Codes are shown exactly as SATCAT gives them; a code may name a country or an organisation, not the operator."
 	},
 	notGiven: "Owner not given",
 	groupCount: (n) => `${formatCount(n)} retired ${n === 1 ? "payload" : "payloads"}`,

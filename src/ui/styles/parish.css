@@ -2,50 +2,76 @@
 .parish {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-3);
-  max-width: 76rem;
+  gap: var(--space-2);
+}
+.parish > .lead,
+.parish-block > p {
+  max-width: none;
+  margin: 0;
 }
 .parish-block {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-2);
+  gap: var(--space-1);
 }
+.parish-block h2 {
+  margin: 0;
+  font-size: var(--fs-20);
+}
+/* The operators fill the full width in columns, alphabetical down each column: 4 at 1440, 2 at 768, 1 at 390. The owner codes are
+   shorter and denser: 8, 4 and 2. */
 .parish-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-  gap: var(--space-1) var(--space-3);
+  column-count: 4;
+  column-gap: var(--space-4);
   margin: 0;
   padding: 0;
+  max-width: none;
   list-style: none;
 }
+.parish-list--owners {
+  column-count: 8;
+  column-gap: var(--space-3);
+}
+/* A name and its count share one line. The name is cut with an ellipsis (its full text is in the link's title). */
 .parish-list li {
   display: flex;
-  flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
-  gap: var(--space-2);
+  gap: var(--space-1);
+  min-width: 0;
+  break-inside: avoid;
   border-bottom: 1px solid var(--rule);
-  padding: var(--space-1) 0;
+  padding: 4px 0;
 }
 .parish-list a {
-  overflow-wrap: anywhere;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .parish-count {
+  flex: none;
   color: var(--bone-muted);
+  text-align: right;
   white-space: nowrap;
 }
-.parish-assumptions,
-.parish-caveats,
-.parish-note {
-  max-width: 60rem;
-  color: var(--bone-soft);
+@media (max-width: 1199px) {
+  .parish-list {
+    column-count: 2;
+  }
+  .parish-list--owners {
+    column-count: 4;
+  }
 }
-.parish-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-.parish-rows th[scope='row'] {
-  white-space: nowrap;
+@media (max-width: 599px) {
+  .parish-list {
+    column-count: 1;
+  }
+  .parish-list--owners {
+    column-count: 2;
+    column-gap: var(--space-2);
+  }
 }
 @media print {
   .parish-actions {

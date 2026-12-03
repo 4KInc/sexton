@@ -9,7 +9,7 @@ import { OWNER_NOT_GIVEN, parishGroups, parishOf } from '../../engine/parish.ts'
 import type { SatRecord, VerdictName } from '../../engine/types.ts';
 import { assumptionsLine, CHURCHYARD_INTRO, dataAge, inclinedNote, PAGE_TITLES, SITE, snapshotLabel, VERDICT_ORDER, verdictCopy } from '../copy.ts';
 import { csvLine, safeText } from '../csv.ts';
-import { formatSigned } from '../format.ts';
+import { formatCount, formatSigned } from '../format.ts';
 import { esc } from '../html.ts';
 import { PARISH } from '../parish-copy.ts';
 import type { ParishScope } from '../router.ts';
@@ -31,8 +31,14 @@ const orbitDecimals = (r: SatRecord): number => (r.orbitSource.kind === 'GP' ? 1
 /** The list of groups: operators first, then SATCAT owner codes, each alphabetical, with counts only. */
 export function parishIndexHtml(reg: UiRegister): string {
   const { operators, owners } = parishGroups(reg.records);
-  const item = (scope: 'operator' | 'owner', key: string, count: number): string =>
-    `<li><a href="${esc(parishHash(scope, key))}">${esc(scope === 'owner' && key === OWNER_NOT_GIVEN ? PARISH.notGiven : key)}</a> <span class="mono parish-count">${esc(PARISH.groupCount(count))}</span></li>`;
+  // One line each: the name (cut with an ellipsis when it is long, its full text in `title`) and the count, right-aligned.
+  // An owner code is short, so its count is the number alone, with the rest of the words for a screen reader.
+  const item = (scope: 'operator' | 'owner', key: string, count: number): string => {
+    const name = scope === 'owner' && key === OWNER_NOT_GIVEN ? PARISH.notGiven : key;
+    const words = PARISH.groupCount(count);
+    const shown = scope === 'owner' ? `${esc(formatCount(count))}<span class="visually-hidden"> ${esc(words.slice(formatCount(count).length + 1))}</span>` : esc(words);
+    return `<li><a href="${esc(parishHash(scope, key))}" title="${esc(name)}">${esc(name)}</a> <span class="mono parish-count">${shown}</span></li>`;
+  };
   const ops =
     operators.length === 0 ? `<p>${esc(PARISH.operators.none)}</p>` : `<ul class="parish-list" data-parish="operators">${operators.map((o) => item('operator', o.key, o.count)).join('')}</ul>`;
   return (

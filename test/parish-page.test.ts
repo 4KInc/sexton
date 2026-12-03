@@ -11,7 +11,7 @@ import { parseCsv } from '../src/engine/csv.ts';
 import { NAV, VERDICT_ORDER } from '../src/ui/copy.ts';
 import { PARISH } from '../src/ui/parish-copy.ts';
 import type { UiRegister } from '../src/ui/register.ts';
-import { parseHash, parseHref, parsePath } from '../src/ui/router.ts';
+import { parseHash, parseHref } from '../src/ui/router.ts';
 import { applyFilters, hrefFor, parseFilters, parseState, toQuery } from '../src/ui/state.ts';
 import { operatorCoverageHtml } from '../src/ui/views/census.ts';
 import { parishCsv, parishFileName, parishHash, parishIndexHtml, parishJson, parishPageHtml } from '../src/ui/views/parish.ts';
@@ -194,5 +194,37 @@ describe('the census coverage line', () => {
     expect(text(operatorCoverageHtml(real.records))).toContain('Operator sourced for 57 of 131 retired payloads launched on or after 18 March 2002.');
     expect(operatorCoverageHtml(real.records)).toContain('href="/sexton/parish"');
     expect(hrefFor('table', parseState(new URLSearchParams('operator=JAXA')))).toBe('/sexton/table?operator=JAXA');
+  });
+});
+
+describe('the list layout (task 3)', () => {
+  const html = parishIndexHtml(real);
+  it('gives every list link a title with its full name, in alphabetical order', () => {
+    const links = [...html.matchAll(/<li><a href="([^"]+)" title="([^"]*)">([^<]*)<\/a>/g)];
+    expect(links.length).toBeGreaterThan(50);
+    for (const m of links) expect(m[2], m[1]).toBe(m[3]);
+    const ops = [...html.slice(html.indexOf('data-parish="operators"'), html.indexOf('id="parish-owners"')).matchAll(/title="([^"]*)"/g)].map((m) => m[1]!);
+    expect(ops).toEqual(groups.operators.map((o) => o.key));
+    const owners = [...html.slice(html.indexOf('data-parish="owners"')).matchAll(/title="([^"]*)"/g)].map((m) => m[1]!);
+    expect(owners).toEqual(groups.owners.map((o) => (o.key === OWNER_NOT_GIVEN ? PARISH.notGiven : o.key)));
+  });
+  it('shows an owner count as the number alone, with the other words for a screen reader, and an operator count in full', () => {
+    expect(html).toMatch(/<span class="mono parish-count">181<span class="visually-hidden"> retired payloads<\/span><\/span>/);
+    expect(html).toMatch(/<span class="mono parish-count">1 retired payload<\/span>/);
+  });
+  it('has one sentence in the lead and in each note', () => {
+    for (const t of [PARISH.indexLead, PARISH.operators.note, PARISH.owners.note]) expect(t.match(/[.!?](\s|$)/g)?.length, t).toBe(1);
+    expect(PARISH.indexLead).toContain('SATCAT owner code');
+    expect(PARISH.operators.note).toMatch(/only where a source that was opened names it/);
+    expect(PARISH.owners.note).toMatch(/exactly as SATCAT gives them/);
+  });
+  it('sets the operators in 4, 2 and 1 columns and the owner codes in 8, 4 and 2, across the full width', () => {
+    const css = readFileSync(join(ROOT, 'src/ui/styles/parish.css'), 'utf8');
+    expect(css).toMatch(/\.parish-list \{[^}]*column-count: 4;[^}]*max-width: none;/);
+    expect(css).toMatch(/\.parish-list--owners \{\s*column-count: 8;/);
+    expect(css).toMatch(/max-width: 1199px\) \{\s*\.parish-list \{\s*column-count: 2;\s*\}\s*\.parish-list--owners \{\s*column-count: 4;/);
+    expect(css).toMatch(/max-width: 599px\) \{\s*\.parish-list \{\s*column-count: 1;\s*\}\s*\.parish-list--owners \{\s*column-count: 2;/);
+    expect(css).toMatch(/text-overflow: ellipsis;/);
+    expect(css).not.toMatch(/max-width: 76rem/);
   });
 });

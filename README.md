@@ -44,7 +44,7 @@ The IADC guidelines are voluntary. The FCC rule (47 CFR § 25.283) applies only 
 - [AG Grid Community](https://www.ag-grid.com/) 36.3.0 (MIT) for the desktop table. It loads only when `/sexton/table` opens wider than 600 px. Phones, print and a failed load get the plain HTML table.
 - [marked](https://marked.js.org/) (MIT) renders the method page and the case files.
 - Fonts: IM FELL English, IBM Plex Sans and IBM Plex Mono, self-hosted, SIL Open Font License 1.1.
-- Tests: Vitest and fast-check. `npm test` runs <!-- count:tests -->1301<!-- /count --> tests in <!-- count:files -->64<!-- /count --> files, then the language check.
+- Tests: Vitest and fast-check. `npm test` runs <!-- count:tests -->1305<!-- /count --> tests in <!-- count:files -->64<!-- /count --> files, then the language check.
 
 Every package and its licence is in [THIRD_PARTY.md](THIRD_PARTY.md).
 
@@ -132,7 +132,7 @@ GitHub Pages is the main site. The Cloud Run copy is a second copy of the same b
 **What it sends.**
 - Every response, including redirects and errors, carries `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin`.
 - HTML is sent with `Cache-Control: no-cache`. Files in `/sexton/assets/` have hashed names and are kept for one year.
-- `/` redirects (302) to `/sexton/`, and `/sexton` redirects (301) to `/sexton/`. Any other missing path is a 404.
+- `/` redirects (302) to `/sexton/`, and `/sexton` redirects (301) to `/sexton/`. A path that is not a file, such as `/sexton/sat/27378`, gets the home page (200), so deep links and reloads work. A missing file (an asset, `register.json`, an image) is a 404.
 - Text, CSS, JavaScript, JSON and SVG are compressed with gzip.
 
 **Deploy.** It needs `gcloud`, already logged in, in a project where Cloud Run and Cloud Build can be used. The service is public (`--allow-unauthenticated`), runs 0 to 2 instances with 256 MiB, and is named `sexton`.
@@ -141,7 +141,7 @@ PROJECT=your-gcp-project ./scripts/deploy-cloud-run.sh
 ```
 The script stops if `PROJECT` is unset. `REGION` defaults to `us-central1`. It runs `npm run build`, stages the Dockerfile, `deploy/nginx.conf` and `dist/` in a temporary folder (only these three paths: see [.gcloudignore](.gcloudignore)), runs `gcloud run deploy`, and prints the revision and the service address.
 
-**Check it.** Give the address the script printed to the smoke check. It tests the two redirects, the HTML, `register.json`, `og-cover.png`, one hashed asset's cache header and a 404, and exits non-zero if any fails.
+**Check it.** Give the address the script printed to the smoke check. It tests the two redirects, the HTML, `register.json`, `og-cover.png`, one hashed asset's cache header, a deep link (`/sexton/sat/27378` is 200 HTML) and a 404 for a missing file, and exits non-zero if any fails.
 ```
 ./scripts/smoke-cloud-run.sh SERVICE_URL
 ```
