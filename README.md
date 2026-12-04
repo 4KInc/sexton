@@ -1,4 +1,4 @@
-# Sexton
+# Graveyard Orbit, by Sexton
 
 **A public register of retired geostationary satellites, drawn as a churchyard: one stone per satellite, showing whether it was raised into the graveyard orbit.**
 
