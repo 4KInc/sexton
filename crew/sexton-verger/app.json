@@ -1,0 +1,33 @@
+{
+  "name": "sexton-verger",
+  "version": "0.1.0",
+  "displayName": "Sexton Verger",
+  "description": "Answers from the Sexton register of retired geostationary satellites, through its five MCP tools: one register check against the README, or one satellite by NORAD id. Read-only.",
+  "author": "Sexton",
+  "iconPath": "assets/icon.png",
+  "agents": [
+    "agents/verger.json"
+  ],
+  "skills": [
+    "skills/verger"
+  ],
+  "tags": [
+    "space-debris",
+    "geo",
+    "register"
+  ],
+  "crons": [
+    {
+      "name": "sexton-verger-weekly",
+      "cron_expr": "0 3 * * 1",
+      "agent": "verger",
+      "enabled": false,
+      "silent": true,
+      "persistent_session": false,
+      "message": "Weekly register check. Run one register check: call census once, read the README's \"## The headline number\" and \"## Census\" sections in the Sexton checkout, compare every number that both state, and end with exactly one final line: REGISTER MATCH, REGISTER DIFFERS or INCOMPLETE, in the forms of the verger skill."
+    }
+  ],
+  "permissions": {
+    "cron": true
+  }
+}
