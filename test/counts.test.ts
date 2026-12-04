@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { PROPS_FILE, ROOT, STAMPED_FILES, format, measureTests, propertyCalls, propertyTable, stampProps, staticCounts, statedCounts } from '../scripts/counts.ts';
+import { PROPS_FILE, ROOT, STAMPED_FILES, format, measureTests, propertyCalls, propertyTable, stampProps, stampedFiles, staticCounts, statedCounts } from '../scripts/counts.ts';
 import type { CountKey } from '../scripts/counts.ts';
 import { TOOL_NAMES } from '../scripts/mcp/server.ts';
 const counting = process.env['SEXTON_COUNTING'] === '1';
@@ -12,7 +12,8 @@ describe('stated counts', () => {
   const measured = staticCounts();
   const stated = statedCounts();
   it('every stamped file holds at least one marked count, and every key is known', () => {
-    for (const file of STAMPED_FILES) expect(stated.some((s) => s.file === file), `${file} has no <!-- count:KEY --> mark`).toBe(true);
+    expect(stampedFiles().slice(0, 2)).toEqual(['README.md', 'docs/kiro-usage.md']);
+    for (const file of stampedFiles()) expect(stated.some((s) => s.file === file), `${file} has no <!-- count:KEY --> mark`).toBe(true);
     for (const s of stated) expect(Object.keys({ ...measured, tests: 0 }), `${s.file}: unknown key ${s.key}`).toContain(s.key);
   });
   it('every stated static count equals the measured one', () => {
@@ -43,7 +44,7 @@ describe('stated counts', () => {
     for (const name of TOOL_NAMES) expect(bundle, `the power's server lacks ${name}`).toContain(`server.registerTool("${name}"`);
   });
   it('no test count is typed outside a mark (the dated CI run is history, not a current count)', () => {
-    for (const file of STAMPED_FILES) {
+    for (const file of stampedFiles()) {
       const marked = readFileSync(join(ROOT, file), 'utf8').replace(/<!-- count:[^>]*-->[^<]*<!-- \/count -->/g, 'N');
       for (const line of marked.split('\n')) {
         if (line.includes('45353477849') || line.includes('46768818545')) continue;

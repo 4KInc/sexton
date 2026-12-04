@@ -2,13 +2,17 @@
 // Docs hold each count as <!-- count:KEY -->VALUE<!-- /count -->. KEY may end in :word ("five") or :Word ("Five") for a count written as a word.
 // scripts/stamp-counts.ts writes the values. test/counts.test.ts fails when a stated value differs from the measured one.
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 /** Files that carry stamped counts, relative to the root. */
 export const STAMPED_FILES = ['README.md', 'docs/kiro-usage.md', 'docs/devpost-draft.md', 'docs/video-shot-list.md'];
+/** The stamped files present under root. The Devpost draft and the video shot list are kept local (not in git), so a fresh clone has only the first two. */
+export function stampedFiles(root: string = ROOT): string[] {
+  return STAMPED_FILES.filter((file) => existsSync(join(root, file)));
+}
 export type CountKey = 'tests' | 'files' | 'props' | 'propFiles' | 'tools' | 'hooks' | 'hookFiles' | 'steering' | 'specFiles' | 'tasks' | 'tasksDone';
 export type Counts = Record<CountKey, number>;
 export type StaticCounts = Omit<Counts, 'tests'>;
@@ -80,7 +84,7 @@ export interface Stated {
 /** Every marked count in the stamped files. */
 export function statedCounts(root: string = ROOT): Stated[] {
   const found: Stated[] = [];
-  for (const file of STAMPED_FILES) {
+  for (const file of stampedFiles(root)) {
     for (const m of readFileSync(join(root, file), 'utf8').matchAll(MARK)) found.push({ file, key: m[1]!, style: m[2], text: m[3]! });
   }
   return found;

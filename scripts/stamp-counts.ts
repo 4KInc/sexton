@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isMain } from './is-main.ts';
-import { PROPS_FILE, ROOT, STAMPED_FILES, measureTests, propertyTable, stamp, stampProps, staticCounts } from './counts.ts';
+import { PROPS_FILE, ROOT, measureTests, propertyTable, stamp, stampProps, stampedFiles, staticCounts } from './counts.ts';
 import type { Counts } from './counts.ts';
 export function main(root: string = ROOT): number {
   const measured = measureTests(root);
@@ -13,7 +13,7 @@ export function main(root: string = ROOT): number {
     console.error(`stamp-counts: Vitest ran ${measured.files} test files but test/ holds ${counts.files}. Nothing was changed.`);
     return 1;
   }
-  for (const file of STAMPED_FILES) {
+  for (const file of stampedFiles(root)) {
     const path = join(root, file);
     const before = readFileSync(path, 'utf8');
     let after = stamp(before, counts);

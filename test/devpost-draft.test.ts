@@ -1,5 +1,5 @@
 // The Devpost draft and the blog outline (round 3, task 6): short, sourced, and with numbers that match the register.
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -14,10 +14,14 @@ import { PAGE_HEADINGS, SITE, TOUR } from '../src/ui/copy.ts';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = (p: string): string => readFileSync(join(ROOT, p), 'utf8');
 const register = JSON.parse(read('data/register.json')) as Register;
-const draft = read('docs/devpost-draft.md');
-const outline = read('docs/blog-outline.md');
+// The draft and the outline are kept local (not in git). In a clone without them these tests are skipped, not removed, so the test count stays the same.
+const local = (p: string): string => (existsSync(join(ROOT, p)) ? read(p) : '');
+const draft = local('docs/devpost-draft.md');
+const outline = local('docs/blog-outline.md');
+const noDraft = draft === '';
+const noOutline = outline === '';
 const methodology = read('docs/methodology.md');
-describe('docs/devpost-draft.md', () => {
+describe.skipIf(noDraft)('docs/devpost-draft.md', () => {
   it('is under 700 words and names the category', () => {
     expect(draft.split(/\s+/).filter(Boolean).length).toBeLessThan(700);
     expect(draft).toContain('Costume Contest');
@@ -46,7 +50,7 @@ describe('docs/devpost-draft.md', () => {
     expect(findHits(outline, 'blog-outline')).toEqual([]);
   });
 });
-describe('the draft follows the Devpost form', () => {
+describe.skipIf(noDraft)('the draft follows the Devpost form', () => {
   it('has the form headings in order', () => {
     const headings = [...draft.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
     expect(headings.slice(0, 7)).toEqual(['Inspiration', 'What it does', 'How we built it (with Kiro)', 'Challenges we ran into', 'Accomplishments', 'What we learned', "What's next"]);
@@ -79,7 +83,7 @@ describe('the draft follows the Devpost form', () => {
     expect(draft).toContain('"Mind the road." and "These I keep lit."');
   });
 });
-describe('the draft after the final review', () => {
+describe.skipIf(noDraft)('the draft after the final review', () => {
   const section = (name: string): string => new RegExp(`## ${name}\\n([\\s\\S]*?)(?=\\n## |$)`).exec(draft)?.[1] ?? '';
   it('puts the TODO for the author\'s own words at the top of Inspiration, above the facts', () => {
     const inspiration = section('Inspiration');
@@ -113,7 +117,7 @@ describe('the draft after the final review', () => {
     expect(methodology).toContain('Roberts');
   });
 });
-describe('npm run devpost:plain', () => {
+describe.skipIf(noDraft)('npm run devpost:plain', () => {
   it('resolves every count mark to its plain number and keeps the Markdown', () => {
     const plain = plainDevpost(draft);
     expect(plain).not.toMatch(/<!--|-->/);
@@ -140,7 +144,7 @@ describe('npm run devpost:plain', () => {
     expect(read('.gitignore').split('\n')).toContain('dist-docs/');
   });
 });
-describe('docs/blog-outline.md', () => {
+describe.skipIf(noOutline)('docs/blog-outline.md', () => {
   it('mentions the Kiroween 2026 hackathon', () => {
     expect(outline).toContain('Kiroween 2026 hackathon');
   });
