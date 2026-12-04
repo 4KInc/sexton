@@ -1,4 +1,4 @@
-// The README's media: the recorded opening and three stills, saved in docs/img/, and the video line for the owner.
+// The README's media: the recorded opening and three stills, saved in docs/img/, and the video line (the YouTube demo).
 import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +10,7 @@ describe('README top media', () => {
     const lines = readme.split('\n').filter((l) => l !== '');
     const i = lines.findIndex((l) => l.startsWith('**Live site:**'));
     expect(i).toBeGreaterThan(0);
-    expect(lines[i + 1]).toBe('Video: TODO(owner)');
+    expect(lines[i + 1]).toBe('Video: https://youtu.be/kTUCk83Lw3A');
     expect(lines[i + 2]).toContain('](docs/img/opening.gif)');
   });
   it('keeps the GIF under 3 MB and the GIF header intact', () => {

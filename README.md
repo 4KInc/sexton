@@ -4,7 +4,7 @@
 
 **Live site:** https://4kinc.github.io/sexton/ · Cloud Run copy: https://sexton-lwmxdereeq-uc.a.run.app/sexton/
 
-Video: TODO(owner)
+Video: https://youtu.be/kTUCk83Lw3A
 
 ![The opening, recorded from the live site with ?demo=1: the lanterns light in launch order while the headline counts up to 36 of 131](docs/img/opening.gif)
 
