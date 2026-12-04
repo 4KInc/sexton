@@ -1,0 +1,33 @@
+{
+  "startedAt": "2026-11-29T00:33:38.560Z",
+  "complete": true,
+  "entries": [
+    {
+      "file": "gpz.csv",
+      "url": "https://celestrak.org/NORAD/elements/gp.php?SPECIAL=GPZ&FORMAT=csv",
+      "fetchedAt": "2026-11-29T00:33:38.560Z",
+      "httpStatus": 200,
+      "contentEncoding": "gzip",
+      "bytes": 117354,
+      "sha256": "84f7419891b3a59aac331c04e7a30e8905d946ed957be5f446b67a31964ce183"
+    },
+    {
+      "file": "table-gpz.csv",
+      "url": "https://celestrak.org/NORAD/elements/table.php?SPECIAL=gpz&FORMAT=csv",
+      "fetchedAt": "2026-11-29T00:33:39.185Z",
+      "httpStatus": 200,
+      "contentEncoding": "gzip",
+      "bytes": 777250,
+      "sha256": "c1e6284f4f3890a2a6e4d3de4564ff5f356a9d7aa3dc0e8ce3e75552ae06a058"
+    },
+    {
+      "file": "satcat.csv",
+      "url": "https://celestrak.org/pub/satcat.csv",
+      "fetchedAt": "2026-11-29T00:33:39.729Z",
+      "httpStatus": 200,
+      "contentEncoding": null,
+      "bytes": 6812131,
+      "sha256": "82e9c72c50ef54395b1ff51b08ad642464d8978b71f25d30284650a442fd748e"
+    }
+  ]
+}
