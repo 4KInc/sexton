@@ -38,7 +38,7 @@ export function parishIndexHtml(reg: UiRegister): string {
   // payloads". A name too long for its cell is cut with an ellipsis (its full text is in `title`).
   const item = (scope: 'operator' | 'owner', key: string, count: number): string => {
     const name = scope === 'owner' && key === OWNER_NOT_GIVEN ? PARISH.notGiven : key;
-    return `<li><a class="parish-row" href="${esc(parishHash(scope, key))}" title="${esc(name)}" aria-label="${esc(`${name}, ${PARISH.groupCount(count)}`)}"><span class="parish-name">${esc(name)}</span><span class="mono parish-count">${esc(formatCount(count))}</span></a></li>`;
+    return `<li><a class="parish-row" href="${esc(parishHash(scope, key))}" title="${esc(name)}" aria-label="${esc(`${name}, ${PARISH.groupCount(count)}`)}"><span class="parish-name">${esc(name)}</span> <span class="mono parish-count">${esc(formatCount(count))}</span></a></li>`;
   };
   const unit = `<p class="parish-unit" aria-hidden="true">${esc(PARISH.countLabel)}</p>`;
   const ops =

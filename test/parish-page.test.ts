@@ -209,8 +209,8 @@ describe('the list layout (task 3)', () => {
     expect(owners).toEqual(groups.owners.map((o) => (o.key === OWNER_NOT_GIVEN ? PARISH.notGiven : o.key)));
   });
   it('shows every count as the number alone, with the other words for a screen reader, inside the same link as the name', () => {
-    expect(html).toContain('aria-label="US, 181 retired payloads"><span class="parish-name">US</span><span class="mono parish-count">181</span>');
-    expect(html).toContain('aria-label="NASA, 1 retired payload"><span class="parish-name">NASA</span><span class="mono parish-count">1</span>');
+    expect(html).toContain('aria-label="US, 181 retired payloads"><span class="parish-name">US</span> <span class="mono parish-count">181</span>');
+    expect(html).toContain('aria-label="NASA, 1 retired payload"><span class="parish-name">NASA</span> <span class="mono parish-count">1</span>');
     expect(html).not.toMatch(/<span class="mono parish-count">\d+ retired/);
     expect(html).not.toContain('visually-hidden');
   });

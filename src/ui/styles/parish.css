@@ -155,12 +155,21 @@
   min-width: 0;
 }
 /* Compact tables on a group page: one line per row. */
+/* Each row is 24 px tall and each link in it is a 24 px target (WCAG 2.2, 2.5.8), so the page is compact and still easy to hit. */
 .parish--group .parish-table th,
 .parish--group .parish-table td {
-  padding-top: 2px;
-  padding-bottom: 2px;
+  padding-top: 0;
+  padding-bottom: 0;
   font-size: var(--fs-13);
-  line-height: 1.25;
+  line-height: 24px;
+}
+.parish--group .parish-table a {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.parish--group .parish-table .incl-note {
+  line-height: 1.3;
 }
 /* The tables' captions say what the heading above already says, and every table sits in a region with the same words as its label, so
    on a group page they are kept for a screen reader and not drawn. */
