@@ -2,7 +2,7 @@
 
 **A public register of retired geostationary satellites, drawn as a churchyard: one stone per satellite, showing whether it was raised into the graveyard orbit.**
 
-**Live site:** https://4kinc.github.io/sexton/
+**Live site:** https://4kinc.github.io/sexton/ · Cloud Run copy: https://sexton-lwmxdereeq-uc.a.run.app/sexton/
 
 Video: TODO(owner)
 
@@ -126,6 +126,8 @@ npm run test:e2e     # browser checks (see below); needs `npx playwright install
 The site is static and never calls CelesTrak. It is deployed to GitHub Pages by [deploy.yml](.github/workflows/deploy.yml) after tests and build pass.
 ## Deploy (Cloud Run)
 GitHub Pages is the main site. The Cloud Run copy is a second copy of the same build, and it changes only when someone redeploys it.
+
+**Current copy.** https://sexton-lwmxdereeq-uc.a.run.app/sexton/, revision sexton-00003-ncd, deployed on 4 Dec 2026 from commit 345a625. A later commit that changes the site is not on it until someone runs the deploy script again.
 
 **The image.** [deploy/Dockerfile](deploy/Dockerfile) puts the built `dist/` into a pinned `nginxinc/nginx-unprivileged` image under `/sexton/`, the same path as on Pages. [deploy/nginx.conf](deploy/nginx.conf) serves it on port 8080. Nothing is built inside the image.
 

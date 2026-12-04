@@ -86,12 +86,14 @@ describe('the deploy and smoke scripts', () => {
     expect(run.status).not.toBe(0);
     expect(run.stderr).toMatch(/PROJECT/);
   });
-  it('hold no project ID, account or service address', () => {
+  it('hold no project ID, account or service address (the README may name the public short address)', () => {
     for (const f of [...files, 'README.md']) {
-      const text = read(f);
+      const raw = read(f);
+      const text = f === 'README.md' ? raw.split('https://sexton-lwmxdereeq-uc.a.run.app').join('') : raw;
       expect(text, f).not.toMatch(/\.run\.app/);
-      expect(text, f).not.toMatch(/quick-catcher/);
-      expect(text, f).not.toMatch(/[\w.+-]+@[\w-]+\.[\w.]+/);
+      expect(raw, f).not.toMatch(/sexton-\d{6,}\./);
+      expect(raw, f).not.toMatch(/quick-catcher/);
+      expect(raw, f).not.toMatch(/[\w.+-]+@[\w-]+\.[\w.]+/);
     }
   });
 });
