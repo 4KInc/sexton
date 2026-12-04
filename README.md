@@ -196,6 +196,8 @@ In Kiro, put this in `.kiro/settings/mcp.json`. Other MCP clients use the same `
 }
 ```
 
+It is also on npm as [`@blockintelai/sexton-mcp`](https://www.npmjs.com/package/@blockintelai/sexton-mcp) (0.1.0): the same bundled server as the Kiro power, with the 22 Nov 2026 register inside, no dependencies, Node 20 or later. Outside this repository, use `"command": "npx"` and `"args": ["-y", "@blockintelai/sexton-mcp"]`.
+
 The replies carry the same assumptions as the site: a C_R·A/m range and a ±25 km mean-element uncertainty. The IADC guidelines are voluntary. The register only sees objects still near GEO.
 
 ## Install the Sexton power
