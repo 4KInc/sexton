@@ -62,3 +62,55 @@ test('every link reads as its name and its count, shows the count as a bare numb
   await expect(page.locator('.parish-unit').first()).toHaveText('Retired payloads');
   expect(await page.locator('.parish-row').evaluateAll((rows) => rows.filter((r) => /Retired payloads/.test((r as HTMLElement).innerText)).length)).toBe(0);
 });
+// A group page (task 3): the verdict summary, then the payloads in a compact table paged like the table page.
+test('parish/owner/US at 1440 is under about two screens, with the summary and the first payloads on the first screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page, 'parish/owner/US');
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  expect(height, `${height} px tall`).toBeLessThanOrEqual(1800);
+  for (const sel of ['[data-parish-part="onOrAfter"]', '.parish-rows tbody tr']) {
+    const box = await page.locator(sel).first().boundingBox();
+    expect(box!.y, sel).toBeLessThan(900);
+  }
+  await expect(page.locator('.parish-rows tbody tr')).toHaveCount(50);
+  const hrefs = await page.locator('.parish-rows tbody th a[href^="/sexton/sat/"]').evaluateAll((a) => a.map((x) => x.getAttribute('href')));
+  expect(hrefs).toHaveLength(50);
+  expect(await page.locator('.parish-rows thead th').allInnerTexts()).toEqual(['Name', 'NORAD id', 'Verdict', 'Perigee above GEO (km)']);
+});
+test('the pager pages the payloads, keeps page= and size= in the address, and a reload or a direct load shows the same page', async ({ page }) => {
+  await open(page, 'parish/owner/US');
+  // From the keyboard (a click does not focus a button in Safari): focus stays on "Next" while the rows change.
+  await page.locator('button[data-page="next"]').focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/sexton\/parish\/owner\/US\?page=2$/);
+  await expect(page.locator('#pager-range')).toHaveText('Rows 51\u2013100 of 181');
+  await expect(page.locator('button[data-page="next"]')).toBeFocused();
+  await page.locator('#page-size').selectOption('25');
+  await expect(page).toHaveURL(/\?size=25$/);
+  await expect(page.locator('.parish-rows tbody tr')).toHaveCount(25);
+  await page.locator('button[data-page="next"]').click();
+  await expect(page).toHaveURL(/\?page=2&size=25$/);
+  await page.reload();
+  await expect(page.locator('#pager-range')).toHaveText('Rows 26\u201350 of 181');
+  await open(page, 'parish/owner/US?page=4&size=50');
+  await expect(page.locator('#pager-range')).toHaveText('Rows 151\u2013181 of 181');
+  await page.locator('#page-size').selectOption('all');
+  await expect(page.locator('.parish-rows tbody tr')).toHaveCount(181);
+  await expect(page).toHaveURL(/\?size=all$/);
+  await open(page, 'parish/owner/US?size=7&page=abc');
+  await expect(page.locator('.parish-rows tbody tr')).toHaveCount(50);
+});
+test('on a phone the group page is one column about four screens tall at most, with no sideways scroll', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, 'parish/owner/US');
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  expect(height, `${height} px tall`).toBeLessThanOrEqual(Math.round(4.2 * 844));
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+test('a small operator page shows all its payloads, a pager that says so, and the source link of each', async ({ page }) => {
+  await open(page, 'parish/op/Intelsat');
+  await expect(page.locator('.parish-rows tbody tr')).toHaveCount(4);
+  await expect(page.locator('#pager-range')).toHaveText('Rows 1\u20134 of 4');
+  await expect(page.locator('.parish-rows .row-source')).toHaveCount(4);
+  await expect(page.locator('.parish-rows tbody th a[href^="/sexton/sat/"]')).toHaveCount(4);
+});

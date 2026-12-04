@@ -137,8 +137,8 @@ function renderRoute(reg: UiRegister, route: Route, isFirst: boolean): void {
     stopView = mountCensus(view, reg);
   } else if (route.name === 'parish') {
     // The parish pages carry their own text, so they load when first opened.
-    const { scope, key } = route;
-    lazyView(view, id, () => import('./views/parish.ts').then((m) => () => m.mountParish(view, reg, scope, key)));
+    const { scope, key, query } = route;
+    lazyView(view, id, () => import('./views/parish.ts').then((m) => () => m.mountParish(view, reg, scope, key, query)));
   } else if (route.name === 'method') {
     const { query } = route;
     lazyView(view, id, () => import('./views/method.ts').then((m) => () => m.mountMethod(view, query)));

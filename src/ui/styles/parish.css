@@ -106,3 +106,108 @@
   font-weight: 400;
   color: var(--bone-muted);
 }
+
+/* A group's page: the verdict summary on the left and the roster of payloads on the right, so the first screen holds both, and the page is about
+   as tall as one page of the table. One column below 900 px. */
+.parish-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-2) var(--space-4);
+  align-items: start;
+}
+.parish-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  min-width: 0;
+}
+.parish-summary > p,
+.parish-summary h2,
+.parish-summary h3,
+.parish-summary ul {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.parish-summary h2 {
+  font-size: var(--fs-16);
+}
+.parish-summary h3 {
+  margin-top: 4px;
+  font-size: var(--fs-14);
+}
+/* The era and orbit-source lists run along one line. */
+.parish-summary ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+.parish-summary .parish-part {
+  margin-top: var(--space-1);
+}
+.parish-side {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.parish-roster {
+  min-width: 0;
+}
+/* Compact tables on a group page: one line per row. */
+.parish--group .parish-table th,
+.parish--group .parish-table td {
+  padding-top: 2px;
+  padding-bottom: 2px;
+  font-size: var(--fs-13);
+  line-height: 1.25;
+}
+/* The tables' captions say what the heading above already says, and every table sits in a region with the same words as its label, so
+   on a group page they are kept for a screen reader and not drawn. */
+.parish--group .parish-table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.parish-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 var(--space-2);
+}
+.parish-details > p {
+  grid-column: 1 / -1;
+  margin: 0 0 4px;
+}
+.parish-details h3,
+.parish-details ul {
+  margin: 0;
+}
+.parish-rows .num-head,
+.parish-rows .num-cell {
+  text-align: right;
+}
+.parish-rows tbody th {
+  font-weight: 400;
+}
+.row-source {
+  margin-left: 6px;
+  color: var(--bone-muted);
+  font-size: var(--fs-12);
+}
+@media (max-width: 900px) {
+  .parish-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media print {
+  .parish-layout {
+    display: block;
+  }
+  .parish-roster .pager {
+    display: none;
+  }
+}

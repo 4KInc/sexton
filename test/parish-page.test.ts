@@ -8,11 +8,11 @@ import { describe, expect, it } from 'vitest';
 import { findHits } from '../scripts/check-language.ts';
 import { OWNER_NOT_GIVEN, parishGroups, parishOf } from '../src/engine/parish.ts';
 import { parseCsv } from '../src/engine/csv.ts';
-import { NAV, VERDICT_ORDER } from '../src/ui/copy.ts';
+import { NAV, VERDICT_ORDER, verdictCopy } from '../src/ui/copy.ts';
 import { PARISH } from '../src/ui/parish-copy.ts';
 import type { UiRegister } from '../src/ui/register.ts';
 import { parseHash, parseHref } from '../src/ui/router.ts';
-import { applyFilters, hrefFor, parseFilters, parseState, toQuery } from '../src/ui/state.ts';
+import { applyFilters, DEFAULT_PAGING, hrefFor, PAGE_SIZES, parseFilters, parseState, toQuery } from '../src/ui/state.ts';
 import { operatorCoverageHtml } from '../src/ui/views/census.ts';
 import { parishCsv, parishFileName, parishHash, parishIndexHtml, parishJson, parishPageHtml } from '../src/ui/views/parish.ts';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -131,7 +131,7 @@ describe('every group page', () => {
     const op = parishPageHtml(real, 'operator', 'Intelsat');
     const page = parishOf(real.records, { kind: 'operator', key: 'Intelsat' });
     expect(page.total).toBe(4);
-    expect(op.match(/rel="noopener noreferrer">Operator source</g)).toHaveLength(4);
+    expect(op.match(/class="row-source" href="[^"]+" rel="noopener noreferrer" title="[^"]*">Operator source</g)).toHaveLength(4);
     expect(text(op)).toContain('4 retired payloads launched on or after 18 March 2002 are here because a source that was opened names this operator.');
   });
   it('the unknown owner has a page, titled "Owner not given", and a group with no payload gets one sentence and a link to the list', () => {
@@ -233,5 +233,49 @@ describe('the list layout (task 3)', () => {
     expect(css).toMatch(/max-width: 599px\) \{\s*\.parish-list \{\s*grid-template-columns: minmax\(0, 1fr\);\s*\}\s*\.parish-list--owners \{\s*grid-template-columns: repeat\(2,/);
     expect(css).toMatch(/text-overflow: ellipsis;/);
     expect(css).not.toMatch(/max-width: 76rem/);
+  });
+});
+
+describe('a group page, compact (task 3)', () => {
+  const us = parishOf(real.records, { kind: 'owner', key: 'US' });
+  it('lists one row per payload with four columns: name (a link to its ledger), NORAD id, verdict and perigee', () => {
+    const html = parishPageHtml(real, 'owner', 'US');
+    const table = html.slice(html.indexOf('<table class="register-table parish-table parish-rows"'), html.indexOf('</table>', html.indexOf('<table class="register-table parish-table parish-rows"')));
+    expect(table.match(/<th scope="col"/g)).toHaveLength(4);
+    expect(table.match(/<tr><th scope="row">/g)).toHaveLength(us.total);
+    for (const h of [PARISH.rows.name, PARISH.rows.norad, PARISH.rows.verdict, PARISH.rows.p]) expect(table).toContain(`>${h}</th>`);
+    for (const r of us.rows) expect(table, String(r.norad)).toContain(`<a href="/sexton/sat/${r.norad}">`);
+    expect(table).not.toContain(PARISH.rows.age);
+    expect(table).not.toContain(PARISH.rows.launch);
+  });
+  it('shows only one page of rows when it is given a page, and keeps a ledger link on every row it shows', () => {
+    const rowsOf = (h: string): number => h.slice(h.indexOf('parish-rows')).match(/<tr><th scope="row">/g)?.length ?? 0;
+    const page2 = parishPageHtml(real, 'owner', 'US', { page: 2, size: 25 });
+    expect(rowsOf(page2)).toBe(25);
+    expect(page2).toContain(`<a href="/sexton/sat/${us.rows[25]!.norad}">`);
+    expect(page2).not.toContain(`<a href="/sexton/sat/${us.rows[0]!.norad}">`);
+    expect(page2).toContain('Rows 26\u201350 of 181');
+    expect(rowsOf(parishPageHtml(real, 'owner', 'US', { page: 1, size: 'all' }))).toBe(us.total);
+    expect(rowsOf(parishPageHtml(real, 'owner', 'US', DEFAULT_PAGING))).toBe(50);
+  });
+  it('has the table page\'s pager, with its page sizes 25, 50, 100 and all', () => {
+    const html = parishPageHtml(real, 'owner', 'US', DEFAULT_PAGING);
+    expect(html).toContain('<nav class="pager" id="pager"');
+    for (const s of ['25', '50', '100', 'All']) expect(html).toMatch(new RegExp(`<option value="[^"]+"[^>]*>${s}</option>`));
+    expect(html).toContain('data-page="next"');
+  });
+  it('keeps the verdict summary before the payloads, with its counts, the assumptions and the data age', () => {
+    const html = parishPageHtml(real, 'owner', 'US', DEFAULT_PAGING);
+    expect(html.indexOf('data-parish-part="onOrAfter"')).toBeLessThan(html.indexOf('data-parish-roster'));
+    expect(html.indexOf('data-parish="assumptions"')).toBeLessThan(html.indexOf('data-parish-roster'));
+    expect(html).toContain('Data age:');
+    expect(PAGE_SIZES).toEqual([25, 50, 100, 'all']);
+  });
+  it('pairs each verdict word with its meaning once on a page that has several parts', () => {
+    const html = parishPageHtml(real, 'owner', 'US', DEFAULT_PAGING);
+    for (const v of VERDICT_ORDER) {
+      const meaning = verdictCopy(v, real.config).meaning;
+      expect(html.split(meaning).length - 1, v).toBe(1);
+    }
   });
 });

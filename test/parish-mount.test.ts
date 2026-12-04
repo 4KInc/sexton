@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import type { UiRegister } from '../src/ui/register.ts';
+import { QUERY_EVENT } from '../src/ui/router.ts';
 import { mountParish, parishCsv } from '../src/ui/views/parish.ts';
 const ROOT = process.cwd();
 const real = JSON.parse(readFileSync(join(ROOT, 'data/register.json'), 'utf8')) as UiRegister;
@@ -42,6 +43,50 @@ describe('mountParish', () => {
     expect(await (blob as unknown as Blob).text()).toBe(`\uFEFF${parishCsv(real, 'operator', 'JAXA')}`);
     stop();
     vi.restoreAllMocks();
+  });
+  it('draws the page the address asks for (page= and size=), and keeps them in the address when the pager is used', () => {
+    const view = page();
+    window.history.replaceState(null, '', '/sexton/parish/owner/US?page=2&size=25');
+    const stop = mountParish(view, real, 'owner', 'US', new URLSearchParams('page=2&size=25'));
+    const rows = (): number => view.querySelectorAll('.parish-rows tbody tr').length;
+    expect(rows()).toBe(25);
+    expect(view.querySelector('#pager-range')!.textContent).toBe('Rows 26\u201350 of 181');
+    let queries = 0;
+    window.addEventListener(QUERY_EVENT, () => queries++);
+    view.querySelector<HTMLButtonElement>('button[data-page="next"]')!.click();
+    expect(window.location.search).toBe('?page=3&size=25');
+    expect(view.querySelector('#pager-range')!.textContent).toBe('Rows 51\u201375 of 181');
+    view.querySelector<HTMLButtonElement>('button[data-page="prev"]')!.click();
+    view.querySelector<HTMLButtonElement>('button[data-page="prev"]')!.click();
+    expect(window.location.search).toBe('?size=25');
+    // The pager is drawn again after each change, so the select is looked up each time.
+    const pick = (value: string): void => {
+      const select = view.querySelector<HTMLSelectElement>('#page-size')!;
+      select.value = value;
+      select.dispatchEvent(new window.Event('change', { bubbles: true }));
+    };
+    pick('100');
+    expect(rows()).toBe(100);
+    expect(window.location.search).toBe('?size=100');
+    pick('50');
+    expect(window.location.search).toBe('');
+    pick('all');
+    expect(rows()).toBe(181);
+    expect(window.location.search).toBe('?size=all');
+    expect(queries).toBeGreaterThan(3);
+    stop();
+  });
+  it('falls back to the first 50 rows for a bad page or size, and draws every row while the page prints', () => {
+    const view = page();
+    const stop = mountParish(view, real, 'owner', 'US', new URLSearchParams('page=zzz&size=7'));
+    expect(view.querySelectorAll('.parish-rows tbody tr')).toHaveLength(50);
+    window.dispatchEvent(new window.Event('beforeprint'));
+    expect(view.querySelectorAll('.parish-rows tbody tr')).toHaveLength(181);
+    expect(view.querySelector('#pager')).toBeNull();
+    window.dispatchEvent(new window.Event('afterprint'));
+    expect(view.querySelectorAll('.parish-rows tbody tr')).toHaveLength(50);
+    expect(view.querySelector('#pager')).not.toBeNull();
+    stop();
   });
   it('the list needs no listener', () => {
     const view = page();
